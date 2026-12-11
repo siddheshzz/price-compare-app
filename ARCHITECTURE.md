@@ -40,7 +40,7 @@ mounts routers, CORS from Settings, opt-in scheduler.
 | config | `app/config.py` | `Settings` from env (DB URL, CORS, HTTP politeness, scheduler) — single env-reading point | anything in `app/` |
 | domain | `app/domain/` | Extraction format, `parse_title`, `validate`, pure `compute_consensus` | fastapi, sqlalchemy, httpx, bs4 (test-enforced in `tests/test_modular.py`) |
 | ports | `app/ports/` | `RetailerAdapter` Protocol (`search`, `fetch_product`), `RetailerBlocked` | concrete retailers, frameworks |
-| adapters | `app/adapters/` | `HttpFetcher` (injectable, polite delays); Amazon/Flipkart/Apple/Girias parsers + adapter classes; `registry.build_registry(settings)` | application/api |
+| adapters | `app/adapters/` | `HttpFetcher`/`BrowserFetcher` (injectable, polite delays); per-retailer parsers + adapter classes (Amazon, Flipkart, Apple, Girias, Vijay Sales, OnePlus, Sangeetha, Poorvika, Tata CLiQ, Bajaj, Samsung); `registry.build_registry(settings)` | application/api |
 | infrastructure | `app/infrastructure/` | SQLAlchemy models, engine/session, repositories (all querying in one place) | api, adapters |
 | application | `app/application/` | Use-case services: record/compare prices, discovery, community submissions, refresh loop | concrete adapters (registry injected; test-enforced), fastapi |
 | api | `app/api/` | Routers per resource, pydantic DTOs, `get_db`/`get_registry` dependencies, CORS | retailer modules directly |
@@ -122,7 +122,9 @@ Run everything with `bash scripts/check.sh` (also in CI, `.github/workflows/ci.y
 
 ## Known POC limits (honest)
 
-Single-process scheduler (no distributed locking), SQLite only, retailer
-adapters are HTML parsers (no public APIs were observed in M0), Vijay Sales
-needs a browser spike before an adapter exists, Croma/Reliance Digital are
-Consensus-only (403 + robots). See `docs/FEASIBILITY.md`.
+Single-process scheduler (no distributed locking), SQLite only. Eleven
+retailers have live adapters (see `docs/VENDOR-RESEARCH.md` for how each
+was unlocked — site search JSON APIs where they exist, SSR data, or a
+browser-rendered adapter for Samsung). Croma/Reliance Digital remain
+Consensus/extension-only (403 + robots, Access Denied even in Chromium).
+See `docs/FEASIBILITY.md` (M0 snapshot) and `docs/VENDOR-RESEARCH.md`.

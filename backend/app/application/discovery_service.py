@@ -66,8 +66,10 @@ class DiscoveryService:
                         # pages) keep the card observation.
                         card_variant = self.prices.find_variant(parse_title(card.title))
                         fetched_variant = self.prices.find_variant(parse_title(fetched.title))
-                        if fetched_variant is not None and fetched_variant.id == (
-                            card_variant.id if card_variant else None
+                        if (
+                            fetched_variant is not None
+                            and fetched_variant.id == (card_variant.id if card_variant else None)
+                            and (fetched.price is not None or card.price is None)
                         ):
                             extractions = [fetched]
                 except RetailerBlocked:

@@ -68,3 +68,15 @@ labelled "saved real response tested", never "live tested".
 - M5 Consensus Hybrid (submissions, dedupe, consensus/confidence/disputed/expiry).
 - M6 APScheduler polling + store-health + stale (>12h) / hide (>48h) rules.
 - M7 (optional) browser extension — only if M1–M6 work.
+
+## Update — deep-dive browser spike (later session)
+
+The table above is the M0/M4 snapshot and is superseded by
+`docs/VENDOR-RESEARCH.md` after a Playwright/Chromium network-capture spike:
+Vijay Sales search is an Unbxd JSON API (`mdm.vijaysales.com/.../unbxd-search/v1`,
+callable via httpx — the GraphQL endpoint was not the search path), Samsung
+India renders via JS (browser adapter), and OnePlus (mallapi), Sangeetha
+(search/products API), Poorvika (SSR Next data), Tata CLiQ (search BFF) and
+Bajaj Electronics (server-rendered cards) all became live adapters. Croma
+and Reliance Digital return Access Denied even in Chromium and remain
+Consensus/extension-only. See VENDOR-RESEARCH.md for per-vendor evidence.

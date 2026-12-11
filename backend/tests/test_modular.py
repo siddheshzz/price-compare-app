@@ -45,6 +45,8 @@ def test_registry_builds_all_adapters_without_network():
         StoreName.SANGEETHA_MOBILES,
         StoreName.POORVIKA,
         StoreName.TATA_CLIQ,
+        StoreName.BAJAJ_ELECTRONICS,
+        StoreName.SAMSUNG_INDIA,
     }
     for name, adapter in registry.items():
         assert adapter.store_name == name

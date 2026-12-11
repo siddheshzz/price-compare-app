@@ -40,7 +40,22 @@ export const StoreName = {
   FLIPKART: "Flipkart",
   APPLE_INDIA: "Apple India",
   GIRIAS: "Girias",
+  VIJAY_SALES: "Vijay Sales",
+  ONEPLUS_INDIA: "OnePlus India",
+  SANGEETHA_MOBILES: "Sangeetha Mobiles",
+  POORVIKA: "Poorvika",
+  TATA_CLIQ: "Tata CLiQ",
+  BAJAJ_ELECTRONICS: "Bajaj Electronics",
+  SAMSUNG_INDIA: "Samsung India",
 } as const;
+
+/** Stores with live automated adapters, in display order. */
+export const DISCOVERABLE_STORES: string[] = [
+  StoreName.AMAZON_IN, StoreName.FLIPKART, StoreName.APPLE_INDIA, StoreName.GIRIAS,
+  StoreName.VIJAY_SALES, StoreName.ONEPLUS_INDIA, StoreName.SANGEETHA_MOBILES,
+  StoreName.POORVIKA, StoreName.TATA_CLIQ, StoreName.BAJAJ_ELECTRONICS,
+  StoreName.SAMSUNG_INDIA,
+];
 
 export const COMMUNITY_LABEL = "Community-reported";
 

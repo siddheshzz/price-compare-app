@@ -9,11 +9,14 @@ from ..config import Settings
 from ..ports.retailers import RetailerAdapter
 from .amazon import AmazonAdapter
 from .apple import AppleAdapter
+from .bajaj import BajajAdapter
+from .browser import BrowserFetcher
 from .flipkart import FlipkartAdapter
 from .girias import GiriasAdapter
 from .http import HttpFetcher
 from .oneplus import OnePlusAdapter
 from .poorvika import PoorvikaAdapter
+from .samsung import SamsungAdapter
 from .sangeetha import SangeethaAdapter
 from .tatacliq import TataCliqAdapter
 from .vijaysales import VijaySalesAdapter
@@ -31,5 +34,7 @@ def build_registry(settings: Settings) -> dict[str, RetailerAdapter]:
         SangeethaAdapter(http),
         PoorvikaAdapter(http),
         TataCliqAdapter(http),
+        BajajAdapter(http),
+        SamsungAdapter(BrowserFetcher(settings)),
     ]
     return {a.store_name: a for a in adapters}

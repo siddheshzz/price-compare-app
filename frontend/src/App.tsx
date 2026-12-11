@@ -7,7 +7,7 @@ import { Header, type Page } from "./components/Header";
 import { StoreStatusTable } from "./components/StoreStatusTable";
 import { useCatalogue } from "./hooks/useCatalogue";
 import { useCompare } from "./hooks/useCompare";
-import { StoreName } from "./lib/constants";
+import { DISCOVERABLE_STORES } from "./lib/constants";
 import { storageLabel } from "./lib/format";
 
 /** Composition only: filter state + pages. Data via hooks, UI via components. */
@@ -74,7 +74,7 @@ export default function App() {
             onStorage={setStorage} onColour={setColour}
             actions={page === "compare" ? (
               <>
-                {[StoreName.AMAZON_IN, StoreName.FLIPKART, StoreName.APPLE_INDIA, StoreName.GIRIAS].map((s) => (
+                {DISCOVERABLE_STORES.map((s) => (
                   <button key={s} onClick={() => runDiscovery(s)} disabled={busy || !variant}>
                     {busy ? "Working…" : `${s} discovery`}</button>))}
                 <button onClick={runRefresh} disabled={busy}>

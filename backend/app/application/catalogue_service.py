@@ -29,6 +29,8 @@ STORES = [
     (StoreName.SANGEETHA_MOBILES, AcquisitionMethod.PUBLIC_API, True),
     (StoreName.POORVIKA, AcquisitionMethod.HTML, True),
     (StoreName.TATA_CLIQ, AcquisitionMethod.PUBLIC_API, True),
+    (StoreName.BAJAJ_ELECTRONICS, AcquisitionMethod.HTML, True),
+    (StoreName.SAMSUNG_INDIA, AcquisitionMethod.BROWSER, True),
     (StoreName.CROMA, AcquisitionMethod.CONSENSUS_ONLY, False),
     (StoreName.RELIANCE_DIGITAL, AcquisitionMethod.CONSENSUS_ONLY, False),
 ]
