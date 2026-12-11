@@ -6,7 +6,7 @@ nav button, .filters button { padding: 6px 12px; border: 1px solid #b8c2cc; back
 nav button.active { background: #1f6feb; color: #fff; border-color: #1f6feb; }
 .filters { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; margin: 16px 0; }
 .filters label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
-.filters select { padding: 6px; border-radius: 6px; border: 1px solid #b8c2cc; }
+.filters select, .filters input { padding: 6px; border-radius: 6px; border: 1px solid #b8c2cc; }
 table { width: 100%; border-collapse: collapse; background: #fff; }
 th, td { padding: 9px 10px; border-bottom: 1px solid #e3e8ee; text-align: left; font-size: 14px; }
 .price { font-weight: 700; }

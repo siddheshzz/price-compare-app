@@ -97,6 +97,49 @@ def discover_flipkart(payload: DiscoverIn, db: Session = Depends(get_db)):
     return run(db, payload.query, payload.fetch_products)
 
 
+class CommunityIn(BaseModel):
+    variant_id: int
+    store_id: int
+    price: int
+    contributor: str = "anonymous"
+    product_url: str | None = None
+    seller: str | None = None
+    in_stock: bool = True
+
+
+@app.post("/community/submissions")
+def create_community_submission(payload: CommunityIn, db: Session = Depends(get_db)):
+    from .consensus import submit
+    try:
+        s = submit(db, variant_id=payload.variant_id, store_id=payload.store_id,
+                   price=payload.price, contributor=payload.contributor,
+                   product_url=payload.product_url, seller=payload.seller,
+                   in_stock=payload.in_stock)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    return {"id": s.id, "status": s.status, "reason": getattr(s, "_reason", None)}
+
+
+@app.get("/community/consensus")
+def community_consensus(variant_id: int, store_id: int | None = None,
+                        db: Session = Depends(get_db)):
+    from .consensus import consensus_for
+    return consensus_for(db, variant_id, store_id)
+
+
+@app.get("/community/submissions")
+def community_submissions(variant_id: int, db: Session = Depends(get_db)):
+    from .consensus import expire_old
+    expire_old(db)
+    rows = (db.query(models.CommunitySubmission)
+            .filter_by(variant_id=variant_id)
+            .order_by(models.CommunitySubmission.submitted_at.desc()).all())
+    return [{"id": s.id, "store_id": s.store_id, "price": s.price,
+             "contributor": s.contributor, "seller": s.seller,
+             "product_url": s.product_url, "in_stock": s.in_stock,
+             "status": s.status, "submitted_at": s.submitted_at} for s in rows]
+
+
 @app.get("/compare")
 def compare(variant_id: int, db: Session = Depends(get_db)):
     """Latest accepted/flagged reading per store for a variant.

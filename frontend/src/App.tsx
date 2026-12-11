@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { api, inr, sourceLabel, type Product, type CompareRow, type StoreRow } from "./api";
+import { api, inr, sourceLabel, type Product, type CompareRow, type StoreRow, type ConsensusRow, type SubmissionRow } from "./api";
 
-type Page = "compare" | "stores";
+type Page = "compare" | "community" | "stores";
 
 function fmtTime(iso: string | null) {
   if (!iso) return "never";
@@ -21,6 +21,13 @@ export default function App() {
   const [colour, setColour] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [consensus, setConsensus] = useState<ConsensusRow[]>([]);
+  const [subs, setSubs] = useState<SubmissionRow[]>([]);
+  const [cStore, setCStore] = useState("");
+  const [cPrice, setCPrice] = useState("");
+  const [cWho, setCWho] = useState("");
+  const [cUrl, setCUrl] = useState("");
+  const [cSeller, setCSeller] = useState("");
 
   useEffect(() => {
     api.catalogue().then((cat) => {
@@ -47,6 +54,26 @@ export default function App() {
       .catch((e) => setError(String(e)));
   }, [variant?.id]);
 
+  useEffect(() => {
+    if (!variant || page !== "community") return;
+    api.consensus(variant.id).then(setConsensus).catch(() => {});
+    api.submissions(variant.id).then(setSubs).catch(() => {});
+  }, [variant?.id, page]);
+
+  async function submitCommunity(e: React.FormEvent) {
+    e.preventDefault();
+    if (!variant || !cStore || !cPrice) return;
+    const res = await api.submitCommunity({
+      variant_id: variant.id, store_id: Number(cStore), price: Number(cPrice),
+      contributor: cWho || "anonymous", product_url: cUrl || null,
+      seller: cSeller || null, in_stock: true,
+    });
+    setNotice(`Community submission: ${res.body.status ?? res.body.detail ?? res.status}` +
+      " (community-reported, not retailer-verified)");
+    setConsensus(await api.consensus(variant.id));
+    setSubs(await api.submissions(variant.id));
+  }
+
   async function runDiscovery() {
     if (!product || !storage) return;
     setBusy(true); setNotice(null);
@@ -68,6 +95,7 @@ export default function App() {
         <h1>Smartphone Price Comparison <span className="poc">POC · India</span></h1>
         <nav>
           <button className={page === "compare" ? "active" : ""} onClick={() => setPage("compare")}>Compare</button>
+          <button className={page === "community" ? "active" : ""} onClick={() => setPage("community")}>Community</button>
           <button className={page === "stores" ? "active" : ""} onClick={() => setPage("stores")}>Store status</button>
         </nav>
       </header>
@@ -127,6 +155,53 @@ export default function App() {
                 </tr>
               ))}
               {rows.length === 0 && <tr><td colSpan={7}>No readings yet for this variant (older than 48h are hidden). Run discovery above.</td></tr>}
+            </tbody>
+          </table>
+        </>
+      ) : page === "community" ? (
+        <>
+          <p className="variant-line">Consensus Hybrid for: {product?.brand} {product?.model}
+            {variant ? ` · ${variant.storage_gb} GB` : ""} (pick the variant on the Compare tab).
+            Community-reported — <b>not retailer-verified</b>.</p>
+          {notice && <p className="notice">{notice}</p>}
+          <table>
+            <thead><tr><th>Store</th><th>Consensus price</th><th>Observations</th><th>Confidence</th><th>Status</th><th>Last reported</th></tr></thead>
+            <tbody>
+              {consensus.map((c) => (
+                <tr key={c.store_id}><td>{c.store}</td><td className="price">{inr(c.consensus_price)}</td>
+                  <td>{c.agreeing} of {c.observations} agree</td><td>{c.confidence}</td>
+                  <td>{c.status === "disputed" ? <span className="flag">⚑ disputed</span> : c.status}</td>
+                  <td>{fmtTime(c.last_reported_at)}</td></tr>
+              ))}
+              {consensus.length === 0 && <tr><td colSpan={6}>No community observations yet — be the first below.</td></tr>}
+            </tbody>
+          </table>
+
+          <h2>Submit an observation</h2>
+          <form className="filters" onSubmit={submitCommunity}>
+            <label>Store<select required value={cStore} onChange={(e) => setCStore(e.target.value)}>
+              <option value="">Select store</option>
+              {stores.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+            <label>Observed price (₹)<input required inputMode="numeric" value={cPrice}
+              onChange={(e) => setCPrice(e.target.value)} placeholder="74999" /></label>
+            <label>Your handle<input value={cWho} onChange={(e) => setCWho(e.target.value)}
+              placeholder="one vote per handle" /></label>
+            <label>Product URL<input value={cUrl} onChange={(e) => setCUrl(e.target.value)}
+              placeholder="https://…" /></label>
+            <label>Seller<input value={cSeller} onChange={(e) => setCSeller(e.target.value)} /></label>
+            <button type="submit" disabled={!variant}>Submit</button>
+          </form>
+
+          <h2>Recent submissions</h2>
+          <table>
+            <thead><tr><th>Contributor</th><th>Price</th><th>Store</th><th>Status</th><th>Submitted</th></tr></thead>
+            <tbody>
+              {subs.map((s) => (
+                <tr key={s.id}><td>{s.contributor}</td><td>{inr(s.price)}</td>
+                  <td>{stores.find((x) => x.id === s.store_id)?.name ?? s.store_id}</td>
+                  <td>{s.status}</td><td>{fmtTime(s.submitted_at)}</td></tr>
+              ))}
+              {subs.length === 0 && <tr><td colSpan={5}>None yet.</td></tr>}
             </tbody>
           </table>
         </>

@@ -18,7 +18,25 @@ async function get<T>(path: string): Promise<T> {
   return r.json();
 }
 
+export interface ConsensusRow {
+  store: string; store_id: number; consensus_price: number | null;
+  observations: number; agreeing: number; confidence: string; status: string;
+  last_reported_at: string | null; label: string;
+}
+export interface SubmissionRow {
+  id: number; store_id: number; price: number; contributor: string | null;
+  seller: string | null; product_url: string | null; in_stock: boolean;
+  status: string; submitted_at: string;
+}
+
 export const api = {
+  consensus: (variantId: number) => get<ConsensusRow[]>(`/community/consensus?variant_id=${variantId}`),
+  submissions: (variantId: number) => get<SubmissionRow[]>(`/community/submissions?variant_id=${variantId}`),
+  submitCommunity: (body: Record<string, unknown>) =>
+    fetch(`${BASE}/community/submissions`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).then(async (r) => ({ status: r.status, body: await r.json() })),
   catalogue: () => get<Product[]>("/catalogue"),
   stores: () => get<StoreRow[]>("/stores"),
   compare: (variantId: number) => get<CompareRow[]>(`/compare?variant_id=${variantId}`),
