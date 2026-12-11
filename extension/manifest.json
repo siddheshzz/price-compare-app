@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Price Compare POC — observed price sender",
+  "version": "0.1.0",
+  "description": "Sends the product info visible on an open Amazon.in/Flipkart product page to your local POC backend (/readings, source=browser).",
+  "permissions": ["activeTab"],
+  "action": { "default_popup": "popup.html", "default_title": "Send observed price to local POC" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.amazon.in/*", "https://www.flipkart.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
