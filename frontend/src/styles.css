@@ -10,6 +10,9 @@ nav button.active { background: #1f6feb; color: #fff; border-color: #1f6feb; }
 table { width: 100%; border-collapse: collapse; background: #fff; }
 th, td { padding: 9px 10px; border-bottom: 1px solid #e3e8ee; text-align: left; font-size: 14px; }
 .price { font-weight: 700; }
+.store-link { color: #0969da; font-weight: 600; text-decoration: none; }
+.store-link:hover { text-decoration: underline; }
+.store-link:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
 .off { color: #1a7f37; font-weight: normal; font-size: 12px; }
 .dim { opacity: .62; } .flag { color: #9a6700; } .stale { color: #8250df; }
 .src { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #eaeef2; }
