@@ -1,0 +1,80 @@
+{
+  "Samsung aisearch": {
+    "status": 200,
+    "len": 400906,
+    "links": [
+      {
+        "t": "Find your Galaxy",
+        "h": "/in/mobile/find-your-galaxy/"
+      },
+      {
+        "t": "Galaxy Forever Galaxy Forever",
+        "h": "/in/galaxy-forever/"
+      },
+      {
+        "t": "Galaxy Z Fold8 Ultra",
+        "h": "/in/smartphones/galaxy-z-fold8-ultra/"
+      },
+      {
+        "t": "Galaxy Z Fold8",
+        "h": "/in/smartphones/galaxy-z-fold8/"
+      },
+      {
+        "t": "Galaxy Z Flip8",
+        "h": "/in/smartphones/galaxy-z-flip8/"
+      }
+    ]
+  },
+  "Bajaj search": {
+    "status": 200,
+    "len": 182742,
+    "links": []
+  },
+  "Girias search": {
+    "status": 200,
+    "len": 228560,
+    "links": [
+      {
+        "t": "GALAXY S25 (12/512) (S931BQ) - MOBILE PHONE - SAMSUNG - 27114 SAMSUNG ₹ 1,04,999 Get instant cash-back of ₹ 5,500",
+        "h": "/product/mobiles-laptops--and--accessories/samsung/smartphones/galaxy-s-25-12-512-s-931-bq-mobile-phone-samsung/67e51cdfb5fc4ce5754dea4d"
+      },
+      {
+        "t": "GALAXY S25 (12/256) (S931BC) - MOBILE PHONE - SAMSUNG - 27113 SAMSUNG ₹ 90,999 7 % off ₹ 84,999 Get instant cash-back of ₹ 4,000",
+        "h": "/product/mobiles-laptops--and--accessories/samsung/smartphones/galaxy-s-25-12-256-s-931-bc-mobile-phone-samsung/67e2a5f0afcc000fd17af096"
+      },
+      {
+        "t": "GALAXY S25 (8/128) (S931BB) - MOBILE PHONE - SAMSUNG - 27112 SAMSUNG ₹ 84,999 12 % off ₹ 74,999 Get instant cash-back of ₹ 3,500",
+        "h": "/product/mobiles-laptops--and--accessories/samsung/smartphones/galaxy-s-25-8-128-s-931-bb-mobile-phone-samsung/67e2a4a7afcc000fd17aee43"
+      }
+    ]
+  },
+  "OnePlus store": {
+    "status": 200,
+    "len": 307238,
+    "links": []
+  },
+  "Sangeetha home": {
+    "status": 200,
+    "len": 28327,
+    "links": []
+  },
+  "Poorvika home": {
+    "status": 200,
+    "len": 505987,
+    "links": []
+  },
+  "Apple search guess": {
+    "status": 200,
+    "len": 226927,
+    "links": [
+      {
+        "t": "iPhone",
+        "h": "https://www.apple.com/in/iphone/"
+      },
+      {
+        "t": "iPhone",
+        "h": "https://www.apple.com/in/iphone/"
+      }
+    ]
+  }
+}

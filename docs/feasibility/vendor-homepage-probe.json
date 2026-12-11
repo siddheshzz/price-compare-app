@@ -1,0 +1,171 @@
+{
+  "Samsung India (shop)": {
+    "home_url": "https://shop.samsung.com/in",
+    "status": 200,
+    "final": "https://www.samsung.com/in/",
+    "len": 470108,
+    "title": "Samsung India | Mobile | Tablets | TV | Home Appliances",
+    "blocked": false,
+    "markers": {
+      "json_ld": true,
+      "next_data": false,
+      "initial_state": false,
+      "rupee": false
+    },
+    "search_forms": [
+      {
+        "action": "",
+        "inputs": [
+          "search"
+        ]
+      }
+    ],
+    "search_links_sample": [
+      "/in/aisearch/?searchvalue=mobile#support",
+      "/in/aisearch/?searchvalue=mobile#support"
+    ]
+  },
+  "Apple India": {
+    "home_url": "https://www.apple.com/in/shop",
+    "status": 200,
+    "final": "https://www.apple.com/in/store",
+    "len": 632923,
+    "title": "Apple Store Online - Apple (IN)",
+    "blocked": false,
+    "markers": {
+      "json_ld": true,
+      "next_data": false,
+      "initial_state": false,
+      "rupee": true
+    },
+    "search_forms": [
+      {
+        "action": "/in/search",
+        "inputs": [
+          "src",
+          "type",
+          "page",
+          "locale"
+        ]
+      }
+    ],
+    "search_links_sample": [
+      "/in/search"
+    ]
+  },
+  "OnePlus India": {
+    "home_url": "https://www.oneplus.in/store",
+    "status": 200,
+    "final": "https://www.oneplus.in/store",
+    "len": 307242,
+    "title": "OnePlus Official Store - Shop for OnePlus Products Online - OnePlus",
+    "blocked": false,
+    "markers": {
+      "json_ld": true,
+      "next_data": false,
+      "initial_state": false,
+      "rupee": true
+    },
+    "search_forms": [],
+    "search_links_sample": []
+  },
+  "Tata CLiQ": {
+    "home_url": "https://www.tatacliq.com",
+    "status": 200,
+    "final": "https://www.tatacliq.com",
+    "len": 14164,
+    "title": null,
+    "blocked": false,
+    "markers": {
+      "json_ld": true,
+      "next_data": false,
+      "initial_state": false,
+      "rupee": false
+    },
+    "search_forms": [],
+    "search_links_sample": []
+  },
+  "Poorvika": {
+    "home_url": "https://poorvika.com",
+    "status": 200,
+    "final": "https://poorvika.com",
+    "len": 505987,
+    "title": "Poorvika Online Shopping | Mobiles, Electronics & Home Appliances",
+    "blocked": false,
+    "markers": {
+      "json_ld": true,
+      "next_data": true,
+      "initial_state": false,
+      "rupee": true
+    },
+    "search_forms": [],
+    "search_links_sample": []
+  },
+  "Bajaj Electronics": {
+    "home_url": "https://www.bajajelectronics.com",
+    "status": 200,
+    "final": "https://www.bajajelectronics.com",
+    "len": 69033,
+    "title": "Bajaj Electronics",
+    "blocked": false,
+    "markers": {
+      "json_ld": false,
+      "next_data": false,
+      "initial_state": false,
+      "rupee": false
+    },
+    "search_forms": [
+      {
+        "action": "/product/search",
+        "inputs": [
+          "q"
+        ]
+      },
+      {
+        "action": "/product/search",
+        "inputs": [
+          "q"
+        ]
+      }
+    ],
+    "search_links_sample": []
+  },
+  "Sangeetha Mobiles": {
+    "home_url": "https://www.sangeethamobiles.com",
+    "status": 200,
+    "final": "https://www.sangeetha.com/",
+    "len": 28327,
+    "title": "Buy Mobile Phones & Accessories Online | Sangeetha Mobiles",
+    "blocked": false,
+    "markers": {
+      "json_ld": true,
+      "next_data": false,
+      "initial_state": false,
+      "rupee": false
+    },
+    "search_forms": [],
+    "search_links_sample": []
+  },
+  "Girias": {
+    "home_url": "https://www.giriasindia.com",
+    "status": 200,
+    "final": "https://www.giriasindia.com",
+    "len": 1082814,
+    "title": "Girias - Buy Home Appliances & Electronics at Best Price",
+    "blocked": false,
+    "markers": {
+      "json_ld": true,
+      "next_data": false,
+      "initial_state": false,
+      "rupee": true
+    },
+    "search_forms": [],
+    "search_links_sample": [
+      "https://www.giriasindia.com/search?q=COMBO",
+      "https://www.giriasindia.com/search?q=apple",
+      "https://www.giriasindia.com/search?q=apple",
+      "https://www.giriasindia.com/search?q=apple",
+      "https://www.giriasindia.com/search?q=iphone+18"
+    ]
+  }
+}

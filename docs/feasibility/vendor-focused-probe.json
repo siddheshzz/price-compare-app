@@ -1,0 +1,41 @@
+{
+  "girias_product": {
+    "url": "https://www.giriasindia.com/product/mobiles-laptops--and--accessories/samsung/smartphones/galaxy-s-25-12-256-s-931-bc-mobile-phone-samsung/67e2a5f0afcc000fd17af096",
+    "status": 200,
+    "labels": "MRP Price: ₹ 90,999 Girias Price: ₹ 91,499",
+    "title": "GALAXY S25 (12/256) (S931BC) - MOBILE PHONE - SAMSUNG | Girias - Buy Home Appliances & Electronics at Best Price"
+  },
+  "girias_search_card_bytes": 4226,
+  "apple": {
+    "url": "https://www.apple.com/in/shop/buy-iphone/iphone-18-pro",
+    "status": 200,
+    "variant_count": 32,
+    "sample": [
+      [
+        "iPhone 18 Pro Max 1TB Burgundy",
+        "254900.00",
+        "MJY04"
+      ],
+      [
+        "iPhone 18 Pro Max 1TB Glacier",
+        "254900.00",
+        "MJY14"
+      ],
+      [
+        "iPhone 18 Pro Max 256GB Silver",
+        "179900.00",
+        "MJXP4"
+      ]
+    ],
+    "unique_prices": [
+      "164900.00",
+      "179900.00",
+      "189900.00",
+      "204900.00",
+      "239900.00",
+      "254900.00",
+      "314900.00",
+      "329900.00"
+    ]
+  }
+}
