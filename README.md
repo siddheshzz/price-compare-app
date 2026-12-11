@@ -2,10 +2,19 @@
 
 Mini "Skyscanner for smartphones" POC. See `AGENT.md` for the brief,
 `docs/FEASIBILITY.md` for the Milestone 0 investigation (what actually works),
-and `ARCHITECTURE.md` for the modular production-grade layout
+`docs/VENDOR-RESEARCH.md` for the wider retailer research, and
+`ARCHITECTURE.md` for the modular production-grade layout
 (domain / ports / adapters / application / infrastructure / api; frontend
-api+hooks+components). **Clicking a store name in the comparison table opens
-that exact retailer listing** so you can verify the price yourself.
+api+hooks+components) and enforced coding standards (no magic strings —
+central `constants` enums both sides; Ruff + ESLint; `bash scripts/check.sh`).
+**Clicking a store name in the comparison table opens that exact retailer
+listing** so you can verify the price yourself.
+
+Automated live sources today: **Amazon.in, Flipkart, Apple India, Girias**
+(Girias prices are volatile and get flagged when inconsistent). Croma and
+Reliance Digital are Consensus/extension-only (403 + robots.txt); Vijay
+Sales, Samsung India, OnePlus India, Tata CLiQ, Poorvika, Bajaj Electronics
+and Sangeetha are documented needs-spike vendors in `docs/VENDOR-RESEARCH.md`.
 
 Built incrementally, one milestone per commit:
 
@@ -22,7 +31,8 @@ Built incrementally, one milestone per commit:
 
 ```bash
 pip install -r backend/requirements.txt
-python3 -m pytest backend/tests -q          # 36 tests (unit + saved-response + architecture)
+bash scripts/check.sh                         # FULL GATE: ruff + pytest + eslint + build
+python3 -m pytest backend/tests -q          # 43 tests (unit + saved-response + architecture)
 cd backend && uvicorn app.main:app --reload --port 8000
 # optional automation: ENABLE_SCHEDULER=1 PRICE_REFRESH_HOURS=6 uvicorn app.main:app --port 8000
 # GET /health  GET /catalogue  GET /stores  POST /readings  GET /compare?variant_id=N

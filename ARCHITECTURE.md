@@ -40,7 +40,7 @@ mounts routers, CORS from Settings, opt-in scheduler.
 | config | `app/config.py` | `Settings` from env (DB URL, CORS, HTTP politeness, scheduler) — single env-reading point | anything in `app/` |
 | domain | `app/domain/` | Extraction format, `parse_title`, `validate`, pure `compute_consensus` | fastapi, sqlalchemy, httpx, bs4 (test-enforced in `tests/test_modular.py`) |
 | ports | `app/ports/` | `RetailerAdapter` Protocol (`search`, `fetch_product`), `RetailerBlocked` | concrete retailers, frameworks |
-| adapters | `app/adapters/` | `HttpFetcher` (injectable, polite delays); Amazon/Flipkart parsers + adapter classes; `registry.build_registry(settings)` | application/api |
+| adapters | `app/adapters/` | `HttpFetcher` (injectable, polite delays); Amazon/Flipkart/Apple/Girias parsers + adapter classes; `registry.build_registry(settings)` | application/api |
 | infrastructure | `app/infrastructure/` | SQLAlchemy models, engine/session, repositories (all querying in one place) | api, adapters |
 | application | `app/application/` | Use-case services: record/compare prices, discovery, community submissions, refresh loop | concrete adapters (registry injected; test-enforced), fastapi |
 | api | `app/api/` | Routers per resource, pydantic DTOs, `get_db`/`get_registry` dependencies, CORS | retailer modules directly |
@@ -101,6 +101,24 @@ Adapters: saved-real-response + synthetic tests (`test_amazon.py`,
 `test_flipkart.py`) — never claim live from mocks. Services: fake-adapter
 injection (`test_scheduler.py`). Architecture rules: `test_modular.py`.
 API: `test_api.py` (TestClient round-trip).
+
+## Coding standards (enforced, not aspirational)
+
+Run everything with `bash scripts/check.sh` (also in CI, `.github/workflows/ci.yml`):
+
+- **No magic strings:** statuses, sources, store/brand/model names, conditions
+  and labels exist once in `domain/constants.py` (`StrEnum`s) and are imported
+  everywhere; the frontend mirrors them in `lib/constants.ts` (incl. endpoint
+  builders). `tests/test_modular.py` scans all production Python and fails on
+  any quoted enum value outside `constants.py`. Legitimate remaining strings:
+  CSS selectors inside adapters and human-readable copy in UI/error messages.
+- **Python:** Ruff lint (`E,F,I,UP,SIM,B`; line length 100) + `ruff format`,
+  configs in `backend/pyproject.toml`. Naming: `snake_case` modules/functions,
+  `PascalCase` classes, layering rules tested in `test_modular.py`.
+- **Frontend:** ESLint flat config (`typescript-eslint` recommended) +
+  `tsc --strict` build. Naming (test-enforced): `PascalCase.tsx` components,
+  `use*.ts` hooks, camelCase `api/`/`lib/` modules.
+- **Editor:** `.editorconfig` (UTF-8, LF, 4-space Python / 2-space TS).
 
 ## Known POC limits (honest)
 

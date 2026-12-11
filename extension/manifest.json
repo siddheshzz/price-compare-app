@@ -7,7 +7,10 @@
   "action": { "default_popup": "popup.html", "default_title": "Send observed price to local POC" },
   "content_scripts": [
     {
-      "matches": ["https://www.amazon.in/*", "https://www.flipkart.com/*"],
+      "matches": ["https://www.amazon.in/*", "https://www.flipkart.com/*",
+                  "https://www.croma.com/*", "https://www.reliancedigital.in/*",
+                  "https://www.vijaysales.com/*", "https://www.giriasindia.com/*",
+                  "https://www.apple.com/in/*"],
       "js": ["content.js"]
     }
   ]

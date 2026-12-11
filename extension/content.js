@@ -43,6 +43,37 @@ function extract() {
       external_product_id: sku,
     };
   }
+  // Generic fallback for other retailers (Croma, Reliance Digital,
+  // Vijay Sales, Girias, Apple India…): many product pages embed a
+  // JSON-LD Product with offers.price. This is the legitimate route for
+  // sites that block server-side fetching — the user's own browser
+  // already loaded the page; we only read what it displays.
+  const STORE_BY_HOST = [
+    ["croma", "Croma"], ["reliancedigital", "Reliance Digital"],
+    ["vijaysales", "Vijay Sales"], ["giriasindia", "Girias"],
+    ["apple.com", "Apple India"],
+  ];
+  const storeEntry = STORE_BY_HOST.find(([h]) => host.includes(h));
+  if (storeEntry) {
+    let item = null;
+    for (const sc of document.querySelectorAll('script[type="application/ld+json"]')) {
+      try {
+        const ld = JSON.parse(sc.textContent || "[]");
+        item = (Array.isArray(ld) ? ld : [ld]).find((x) => x && x["@type"] === "Product");
+      } catch (e) { /* try next block */ }
+      if (item) break;
+    }
+    const offers = item?.offers || {};
+    return {
+      title: clean(document.querySelector("h1")?.textContent) || clean(item?.name) || clean(document.title),
+      price: offers.price != null ? Number(offers.price) : null, mrp: null,
+      in_stock: String(offers.availability || "").endsWith("InStock") || null,
+      seller: (typeof offers.seller === "object" ? offers.seller?.name : offers.seller) || storeEntry[1],
+      condition: "new", source: "browser", store: storeEntry[1],
+      product_url: location.href,
+      external_product_id: item?.sku || null,
+    };
+  }
   return null;
 }
 

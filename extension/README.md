@@ -1,8 +1,12 @@
 # Optional browser extension (Milestone 7)
 
-Sends the product info *visible on the currently open* Amazon.in/Flipkart
-product page to the local backend (`POST /readings`, `source="browser"`).
-It performs no fetching of its own and never interacts with CAPTCHAs.
+Sends the product info *visible on the currently open* product page to the
+local backend (`POST /readings`, `source="browser"`). Dedicated extractors
+exist for Amazon.in/Flipkart; a generic JSON-LD extractor covers Croma,
+Reliance Digital, Vijay Sales, Girias and Apple India product pages — the
+legitimate route for sites that block server-side fetching, since the
+user's own browser already loaded the page. It performs no fetching of its
+own and never interacts with CAPTCHAs.
 
 ## Load it (Chrome/Edge/Brave)
 
