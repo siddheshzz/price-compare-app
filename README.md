@@ -11,7 +11,7 @@ Built incrementally, one milestone per commit:
 - [x] M3 React comparison dashboard — filters, per-store lowest-valid table, source labels, stale flags, store-status page; build + live API check passed
 - [x] M4 Additional retailers — Flipkart live tested (₹91,499 S25 256GB); Vijay Sales GraphQL observed, browser spike still needed (not tested); Croma/Reliance remain Consensus-only (403)
 - [x] M5 Consensus Hybrid (community submissions) — form, dedupe, one-vote-per-contributor consensus/confidence/disputed/expiry; 7 tests + live API check with sample data
-- [ ] M6 Basic automation (scheduler, store health, stale rules)
+- [x] M6 Basic automation (scheduler, store health, stale rules) — opt-in APScheduler (`ENABLE_SCHEDULER=1`), `POST /automate/refresh-now`, per-store health tracking; live refresh of 15 listings passed
 - [ ] M7 Optional browser extension
 
 ## Backend (M1+)

@@ -20,6 +20,11 @@ _db = SessionLocal()
 seed_catalogue(_db)
 _db.close()
 
+import os as _os
+if _os.environ.get("ENABLE_SCHEDULER") == "1":
+    from .scheduler import start_scheduler
+    start_scheduler()
+
 
 @app.get("/health")
 def health():
@@ -138,6 +143,12 @@ def community_submissions(variant_id: int, db: Session = Depends(get_db)):
              "contributor": s.contributor, "seller": s.seller,
              "product_url": s.product_url, "in_stock": s.in_stock,
              "status": s.status, "submitted_at": s.submitted_at} for s in rows]
+
+
+@app.post("/automate/refresh-now")
+def refresh_now(db: Session = Depends(get_db)):
+    from .scheduler import refresh_listings
+    return refresh_listings(db)
 
 
 @app.get("/compare")
