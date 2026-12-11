@@ -77,6 +77,17 @@ def _as_utc(dt):
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
+class DiscoverIn(BaseModel):
+    query: str = "Samsung Galaxy S25 256GB"
+    fetch_products: bool = True
+
+
+@app.post("/discover/amazon")
+def discover_amazon(payload: DiscoverIn, db: Session = Depends(get_db)):
+    from .discovery import discover_amazon as run
+    return run(db, payload.query, payload.fetch_products)
+
+
 @app.get("/compare")
 def compare(variant_id: int, db: Session = Depends(get_db)):
     """Latest accepted/flagged reading per store for a variant.

@@ -7,7 +7,7 @@ Built incrementally, one milestone per commit:
 
 - [x] M0 Feasibility investigation — `docs/FEASIBILITY.md`
 - [x] M1 Core backend (SQLite/schema, catalogue, validation, pytest) — `backend/`, 18 tests passing
-- [ ] M2 First real retailer (Amazon — see feasibility report)
+- [x] M2 First real retailer (Amazon — see feasibility report) — live tested 2026-12-11: 16 candidates → 6 saved, 10 look-alikes skipped
 - [ ] M3 React comparison dashboard
 - [ ] M4 Additional retailers (Flipkart; Vijay Sales spike; Croma/Reliance = Consensus-only unless access changes)
 - [ ] M5 Consensus Hybrid (community submissions)
