@@ -1,7 +1,7 @@
 """Composition root. create_app() wires layers together:
 
 config -> infrastructure (engine/seed) -> api routers (HTTP) -> application
-services -> domain + ports -> adapters (registered retail-
+services -> domain + ports -> adapters (registered retailers).
 
 Consumers: `uvicorn app.main:app`. Tests use `create_app(settings=...)` or
 the module-level `app`.

@@ -1,7 +1,11 @@
 # Indian Smartphone Price Comparison — POC
 
-Mini "Skyscanner for smartphones" POC. See `AGENT.md` for the brief and
-`docs/FEASIBILITY.md` for the Milestone 0 investigation (what actually works).
+Mini "Skyscanner for smartphones" POC. See `AGENT.md` for the brief,
+`docs/FEASIBILITY.md` for the Milestone 0 investigation (what actually works),
+and `ARCHITECTURE.md` for the modular production-grade layout
+(domain / ports / adapters / application / infrastructure / api; frontend
+api+hooks+components). **Clicking a store name in the comparison table opens
+that exact retailer listing** so you can verify the price yourself.
 
 Built incrementally, one milestone per commit:
 
@@ -18,12 +22,17 @@ Built incrementally, one milestone per commit:
 
 ```bash
 pip install -r backend/requirements.txt
-python3 -m pytest backend/tests -q          # 18 tests (M1)
+python3 -m pytest backend/tests -q          # 36 tests (unit + saved-response + architecture)
 cd backend && uvicorn app.main:app --reload --port 8000
+# optional automation: ENABLE_SCHEDULER=1 PRICE_REFRESH_HOURS=6 uvicorn app.main:app --port 8000
 # GET /health  GET /catalogue  GET /stores  POST /readings  GET /compare?variant_id=N
+# POST /discover/amazon | /discover/flipkart   POST /automate/refresh-now   /community/*
 npm install --prefix frontend && npm run dev --prefix frontend   # http://localhost:5173
 python3 scripts/run_amazon_live.py                                # live Amazon discovery
 ```
+
+See `ARCHITECTURE.md` for config env vars and how to add a retailer adapter
+(new adapter + one registry line; no service/router/UI changes).
 
 No paid APIs, no proxies,
 no CAPTCHA/anti-bot bypass; robots.txt-disallowed paths are not used.

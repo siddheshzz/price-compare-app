@@ -1,0 +1,110 @@
+# Architecture — production-grade modular POC
+
+Dependency rule: **arrows point inward**. Outer layers depend on inner ones;
+the domain knows nothing about frameworks, databases or retailers.
+
+```
+┌──────────────────────────── frontend (Vite/React/TS) ───────────────────────────┐
+│ types.ts · lib/format.ts                                                         │
+│ api/        client (base URL) · catalogue · prices · community   (HTTP only)     │
+│ hooks/      useCatalogue · useCompare · useCommunity               (state/data)  │
+│ components/ Header · Filters · ComparisonTable · CommunityPanel · … (UI only)    │
+│ App.tsx     composition + filter/page state only                                  │
+└─────────────────────────────────────┬────────────────────────────────────────────┘
+                                      │ HTTP/JSON (CORS from Settings)
+┌──────────────────────────── backend (FastAPI) ──────────────────────────────────┐
+│ api/          PRESENTATION: routers per resource, DTO schemas, dependencies     │
+│               (get_db, get_registry) — thin, no business logic                  │
+│      │                                                                          │
+│ application/ USE CASES: PriceService · DiscoveryService · CommunityService ·    │
+│      │        RefreshService · catalogue seeding                               │
+│      │   depends on: domain + ports + infrastructure.repositories               │
+│ domain/       PURE: Extraction format · title matching · validation ·           │
+│ ports/        consensus maths · RetailerAdapter Protocol · RetailerBlocked      │
+│      ▲                    ▲                                                      │
+│ adapters/    AmazonAdapter · FlipkartAdapter (search/fetch_product             │
+│ infrastructure/ models (SQLAlchemy) · database (engine) · repositories          │
+└─────────────────────────────────────────────────────────────────────────────────┘
+        ▲
+        │  adapters/registry.py — the ONLY store-name -> concrete-class mapping,
+        │  wired in the composition root (api.dependencies / main.create_app)
+
+main.create_app(settings) = composition root: builds engine, seeds catalogue,
+mounts routers, CORS from Settings, opt-in scheduler.
+```
+
+## Backend layers
+
+| Layer | Path | Responsibility | Must not import |
+|---|---|---|---|
+| config | `app/config.py` | `Settings` from env (DB URL, CORS, HTTP politeness, scheduler) — single env-reading point | anything in `app/` |
+| domain | `app/domain/` | Extraction format, `parse_title`, `validate`, pure `compute_consensus` | fastapi, sqlalchemy, httpx, bs4 (test-enforced in `tests/test_modular.py`) |
+| ports | `app/ports/` | `RetailerAdapter` Protocol (`search`, `fetch_product`), `RetailerBlocked` | concrete retailers, frameworks |
+| adapters | `app/adapters/` | `HttpFetcher` (injectable, polite delays); Amazon/Flipkart parsers + adapter classes; `registry.build_registry(settings)` | application/api |
+| infrastructure | `app/infrastructure/` | SQLAlchemy models, engine/session, repositories (all querying in one place) | api, adapters |
+| application | `app/application/` | Use-case services: record/compare prices, discovery, community submissions, refresh loop | concrete adapters (registry injected; test-enforced), fastapi |
+| api | `app/api/` | Routers per resource, pydantic DTOs, `get_db`/`get_registry` dependencies, CORS | retailer modules directly |
+
+Pragmatic note: application services receive repositories (infrastructure
+objects) via constructors. That keeps SQL out of services without a DI
+framework; swapping storage means rewriting `infrastructure/` only.
+
+## Request flows
+
+**Compare (read):** `ComparisonTable` (store name = link to `product_url`)
+← `useCompare` ← `GET /compare` ← `PriceService.get_compare` (repositories →
+latest reading per listing → one row per store, lowest valid first;
+stale >12h flagged, >48h hidden) ← SQLite.
+
+**Discovery (write):** button → `POST /discover/{store}` →
+`DiscoveryService` → `adapter.search(query)` → catalogue pre-filter
+(look-alikes skipped before extra requests) → capped `adapter.fetch_product`
+→ `PriceService.record_extraction` (domain validation) → append-only reading.
+
+**Automation:** `ENABLE_SCHEDULER=1` → APScheduler job →
+`RefreshService` re-fetches enabled listings via the registry, updates store
+health (`last_success_at`/`last_error`), one failure never kills the run.
+
+## Adding a retailer (the modular payoff)
+
+1. `app/adapters/<retailer>.py`: pure parsers `parse_search_cards(html)` /
+   `parse_product_html(html, url)` returning `Extraction`, plus a class
+   implementing `RetailerAdapter` (`search`, `fetch_product`) using the
+   injected `HttpFetcher`. Observe real pages first — never guess selectors
+   or endpoints (see `docs/FEASIBILITY.md` for the method).
+2. Register it: one line in `adapters/registry.py`.
+3. Seed the store row in `application/catalogue_service.STORES`.
+4. Tests: saved-real-response fixture test (labelled honestly) + synthetic
+   parser tests. No service/router/frontend changes needed — the store
+   appears in `/compare`, discovery, refresh and the UI automatically.
+
+## Frontend modules
+
+`types.ts` (contracts) · `lib/format.ts` (INR, source labels, dates) ·
+`api/` (one module per resource over a shared `client.ts`) · `hooks/`
+(data fetching/state) · `components/` (presentational; `ComparisonTable`
+store names link to the retailer listing) · `App.tsx` (composition only).
+
+## Configuration (env)
+
+| Var | Default | Meaning |
+|---|---|---|
+| `DATABASE_URL` | `sqlite:///<backend>/price_compare.db` | storage |
+| `CORS_ORIGINS` | `http://localhost:5173` | allowed frontend origins |
+| `RETAILER_DELAY_S` / `RETAILER_TIMEOUT_S` | `1.0` / `25` | polite fetch pacing |
+| `ENABLE_SCHEDULER` / `PRICE_REFRESH_HOURS` | off / `6` | periodic refresh |
+
+## Testing by layer
+
+Domain rules: `tests/test_validation.py`, `test_consensus.py` (pure).
+Adapters: saved-real-response + synthetic tests (`test_amazon.py`,
+`test_flipkart.py`) — never claim live from mocks. Services: fake-adapter
+injection (`test_scheduler.py`). Architecture rules: `test_modular.py`.
+API: `test_api.py` (TestClient round-trip).
+
+## Known POC limits (honest)
+
+Single-process scheduler (no distributed locking), SQLite only, retailer
+adapters are HTML parsers (no public APIs were observed in M0), Vijay Sales
+needs a browser spike before an adapter exists, Croma/Reliance Digital are
+Consensus-only (403 + robots). See `docs/FEASIBILITY.md`.
