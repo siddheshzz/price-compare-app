@@ -22,7 +22,7 @@ STORES = [
     ("Flipkart", "html", True),
     ("Croma", "consensus_only", False),
     ("Reliance Digital", "consensus_only", False),
-    ("Vijay Sales", "unknown_needs_browser_spike", None),
+    ("Vijay Sales", "graphql_observed_needs_browser_spike", None),
 ]
 
 

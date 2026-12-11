@@ -16,18 +16,21 @@ Scripts: `scripts/feasibility/probe.py`, `probe2_parse.py`, `probe3_products.py`
 | Flipkart | No public JSON API observed. Server-rendered search `GET /search?q=Samsung+Galaxy+S25` (200) and product pages (200) with JSON-LD `Product` (`offers.price`, `sku`, `color`, `availability`) **plus** `window.__INITIAL_STATE__`. | Yes, with a caveat — see below | robots.txt does not disallow `/search` for `*` | **Discovery via search HTML → product-page parser** (use visible selling price; JSON-LD price is unreliable, see caveat) |
 | Croma | None observed | No — `403 Access Denied` on homepage and search | robots.txt: `Disallow: /searchB` — we do not use that path further | **Consensus Hybrid candidate.** Do not bypass the 403. |
 | Reliance Digital | None observed | No — `403 Access Denied` on homepage and search | robots.txt broadly disallows `/*?*` query URLs | **Consensus Hybrid candidate.** Do not bypass the 403. |
-| Vijay Sales | No JSON API observed in initial HTML. Adobe AEM shell (200, ~39 KB) rendering "No products to display" for `/search?q=…`; results are JS-driven via clientlibs. | No (server HTML contains no products/prices) | robots.txt allows search crawling generally | **Needs a Playwright (real browser) spike** before any parser is written. Until then: Consensus Hybrid candidate. |
+| Vijay Sales | Adobe Commerce GraphQL (`/api/graphql`, storeView `vijay_sales`) named in the page config of the real search path `/search-listing?q=…` (observed M4). No query was sent or invented. | Not tested — no parser built | robots.txt allows search crawling generally | **Needs a browser Network-tab/Playwright spike** to observe the actual GraphQL search query before implementing. Until then: Consensus Hybrid candidate. Status: investigated, NOT tested. |
 
 ## Key caveats found by actually looking
 
-1. **Flipkart JSON-LD price ≠ selling price.** For
+1. **Flipkart prices need variant-card care (CORRECTED in M4).** For
    `Samsung Galaxy S25 5G (Navy, 256 GB)` (`pid=MOBHQCH6WUTZHHBH`, observed
-   2026-12-11): JSON-LD `offers.price = 91499` (₹91,499, which is the
-   struck-through MRP on the page), visible selling price ₹81,499, and an
-   "Up to ₹70,150" conditional offer (bank/exchange). Per AGENT.md §7 the
-   conditional "up to" price must be excluded from the base selling price.
-   → Parser must take the visible (non-struck, non-"up to") price, and we
-   record the JSON-LD discrepancy in tests.
+   2026-12-11): JSON-LD `offers.price = 91499` is in fact the **base selling
+   price** — it matches the 256GB variant card (struck MRP ₹1,14,999,
+   selling ₹91,499) and the "Pay ₹91,499 • No Cost EMI" line. The ₹81,499
+   seen first on the page belongs to the **128GB** variant card (MRP
+   ₹1,04,999), and "Up to ₹70,150" is a conditional exchange/bank offer,
+   excluded from the base price per AGENT.md §7. (The M0 draft misread
+   this; M4's deeper probe corrected it.) → Parser cross-checks JSON-LD
+   price against the current storage's variant card and refuses to guess
+   if they disagree.
 2. **Amazon search contains look-alikes.** `Galaxy S25 FE`, `S25 Ultra`,
    `Z Fold7`, OnePlus Nord etc. appear for an "S25 256GB" query. → Exact
    variant matching/validation (Milestone 1) is mandatory before saving

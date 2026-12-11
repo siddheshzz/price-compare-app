@@ -91,6 +91,12 @@ def discover_amazon(payload: DiscoverIn, db: Session = Depends(get_db)):
     return run(db, payload.query, payload.fetch_products)
 
 
+@app.post("/discover/flipkart")
+def discover_flipkart(payload: DiscoverIn, db: Session = Depends(get_db)):
+    from .discovery import discover_flipkart as run
+    return run(db, payload.query, payload.fetch_products)
+
+
 @app.get("/compare")
 def compare(variant_id: int, db: Session = Depends(get_db)):
     """Latest accepted/flagged reading per store for a variant.
