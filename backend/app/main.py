@@ -1,0 +1,110 @@
+from datetime import datetime, timedelta, timezone
+
+from fastapi import Depends, FastAPI, HTTPException, Query
+from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
+
+from . import models
+from .catalogue import seed_catalogue
+from .database import SessionLocal, get_db, init_db
+from .services import record_extraction
+from .validation import Extraction
+
+app = FastAPI(title="Indian Smartphone Price Comparison — POC")
+
+init_db()
+_db = SessionLocal()
+seed_catalogue(_db)
+_db.close()
+
+
+@app.get("/health")
+def health():
+    return {"ok": True}
+
+
+@app.get("/catalogue")
+def catalogue(db: Session = Depends(get_db)):
+    out = []
+    for p in db.query(models.Product).all():
+        out.append({
+            "id": p.id, "brand": p.brand, "model": p.model,
+            "variants": [{"id": v.id, "ram_gb": v.ram_gb, "storage_gb": v.storage_gb,
+                           "colour": v.colour} for v in p.variants],
+        })
+    return out
+
+
+@app.get("/stores")
+def stores(db: Session = Depends(get_db)):
+    return [{"id": s.id, "name": s.name, "acquisition_method": s.acquisition_method,
+             "automation_works": s.automation_works,
+             "last_success_at": s.last_success_at, "last_error": s.last_error}
+            for s in db.query(models.Store).all()]
+
+
+class ReadingIn(BaseModel):
+    title: str
+    price: int | None = None
+    mrp: int | None = None
+    in_stock: bool | None = None
+    seller: str | None = None
+    condition: str = "new"
+    source: str = "manual_test"
+    store: str = Field(description="retailer name, e.g. Amazon.in")
+    product_url: str = ""
+    external_product_id: str | None = None
+
+
+@app.post("/readings")
+def create_reading(payload: ReadingIn, db: Session = Depends(get_db)):
+    extraction = Extraction(
+        title=payload.title, price=payload.price, mrp=payload.mrp,
+        in_stock=payload.in_stock, seller=payload.seller,
+        condition=payload.condition, source=payload.source,
+        product_url=payload.product_url,
+        external_product_id=payload.external_product_id,
+    )
+    try:
+        reading = record_extraction(db, extraction, payload.store)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    return {"id": reading.id, "status": reading.status, "reason": reading.reason,
+            "price": reading.price}
+
+
+def _as_utc(dt):
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+@app.get("/compare")
+def compare(variant_id: int, db: Session = Depends(get_db)):
+    """Latest accepted/flagged reading per store for a variant.
+
+    Stale after 12h (flagged in payload); readings older than 48h are hidden.
+    """
+    now = datetime.now(timezone.utc)
+    rows = []
+    listings = db.query(models.Listing).filter_by(variant_id=variant_id).all()
+    for listing in listings:
+        store = db.get(models.Store, listing.store_id)
+        latest = (
+            db.query(models.Reading)
+            .filter_by(listing_id=listing.id)
+            .order_by(models.Reading.observed_at.desc())
+            .first()
+        )
+        observed = _as_utc(latest.observed_at) if latest else None
+        if not latest or observed < now - timedelta(hours=48):
+            continue
+        rows.append({
+            "store": store.name if store else None,
+            "price": latest.price, "mrp": latest.mrp,
+            "in_stock": latest.in_stock, "seller": latest.seller,
+            "source": latest.source, "status": latest.status,
+            "reason": latest.reason, "product_url": listing.product_url,
+            "observed_at": observed,
+            "stale": observed < now - timedelta(hours=12),
+        })
+    rows.sort(key=lambda r: (r["status"] != "accepted", r["price"] is None, r["price"] or 0))
+    return rows

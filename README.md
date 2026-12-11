@@ -6,7 +6,7 @@ Mini "Skyscanner for smartphones" POC. See `AGENT.md` for the brief and
 Built incrementally, one milestone per commit:
 
 - [x] M0 Feasibility investigation — `docs/FEASIBILITY.md`
-- [ ] M1 Core backend (SQLite/schema, catalogue, validation, pytest)
+- [x] M1 Core backend (SQLite/schema, catalogue, validation, pytest) — `backend/`, 18 tests passing
 - [ ] M2 First real retailer (Amazon — see feasibility report)
 - [ ] M3 React comparison dashboard
 - [ ] M4 Additional retailers (Flipkart; Vijay Sales spike; Croma/Reliance = Consensus-only unless access changes)
@@ -14,6 +14,15 @@ Built incrementally, one milestone per commit:
 - [ ] M6 Basic automation (scheduler, store health, stale rules)
 - [ ] M7 Optional browser extension
 
-Run instructions will be added per milestone. No paid APIs, no proxies,
+## Backend (M1+)
+
+```bash
+pip install -r backend/requirements.txt
+python3 -m pytest backend/tests -q          # 18 tests (M1)
+cd backend && uvicorn app.main:app --reload --port 8000
+# GET /health  GET /catalogue  GET /stores  POST /readings  GET /compare?variant_id=N
+```
+
+No paid APIs, no proxies,
 no CAPTCHA/anti-bot bypass; robots.txt-disallowed paths are not used.
 Real, saved-response, mock and untested states are always labelled honestly.

@@ -49,9 +49,9 @@ Scripts: `scripts/feasibility/probe.py`, `probe2_parse.py`, `probe3_products.py`
 
 ## Saved real-response fixtures (for Milestone 2 tests)
 
-- `tests/fixtures/amazon_s25_256_search_card.html` — actual Amazon search-result card (ASIN `B0DSKKGS1Y`), 19 KB fragment.
-- `tests/fixtures/flipkart_s25_256_product.jsonld.json` — actual Flipkart JSON-LD block.
-- `tests/fixtures/flipkart_s25_256_price_snippet.html` — actual Flipkart visible-price fragment (₹81,499 / ₹91,499).
+- `backend/tests/fixtures/amazon_s25_256_search_card.html` — actual Amazon search-result card (ASIN `B0DSKKGS1Y`), 19 KB fragment.
+- `backend/tests/fixtures/flipkart_s25_256_product.jsonld.json` — actual Flipkart JSON-LD block.
+- `backend/tests/fixtures/flipkart_s25_256_price_snippet.html` — actual Flipkart visible-price fragment (₹81,499 / ₹91,499).
 
 These are real observed responses, not mocks. Tests using them will be
 labelled "saved real response tested", never "live tested".
