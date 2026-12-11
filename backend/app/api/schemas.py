@@ -1,5 +1,6 @@
 """HTTP DTOs only. Domain objects (Extraction etc.) never leak into routers
 beyond explicit mapping here/in the router."""
+
 from pydantic import BaseModel, Field
 
 from ..domain.constants import Condition, SourceType

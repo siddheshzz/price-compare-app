@@ -6,6 +6,7 @@ services -> domain + ports -> adapters (registered retailers).
 Consumers: `uvicorn app.main:app`. Tests use `create_app(settings=...)` or
 the module-level `app`.
 """
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -25,13 +26,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         db.close()
 
     app = FastAPI(title="Indian Smartphone Price Comparison — POC")
-    app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
-                       allow_methods=["*"], allow_headers=["*"])
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.cors_origins),
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     for module in (health, catalogue, prices, discovery, community, automation):
         app.include_router(module.router)
 
     if settings.scheduler_enabled:
         from .application.refresh_service import start_scheduler
+
         start_scheduler(settings)
     return app
 

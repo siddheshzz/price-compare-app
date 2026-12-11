@@ -1,4 +1,5 @@
 """Persistence infrastructure: engine/session built from Settings."""
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 

@@ -1,9 +1,13 @@
 from app.validation import Extraction, parse_title, validate
 
-S25_256 = dict(variant_brand="Samsung", variant_model="Galaxy S25",
-               variant_storage_gb=256, variant_ram_gb=12)
+S25_256 = dict(
+    variant_brand="Samsung", variant_model="Galaxy S25", variant_storage_gb=256, variant_ram_gb=12
+)
 # Numbers below are test inputs only, never presented as live prices.
-GOOD = "Samsung Galaxy S25 5G Smartphone with Galaxy AI (Mint, 12GB RAM, 256GB Storage), Snapdragon 8 Elite"
+GOOD = (
+    "Samsung Galaxy S25 5G Smartphone with Galaxy AI "
+    "(Mint, 12GB RAM, 256GB Storage), Snapdragon 8 Elite"
+)
 
 
 def ex(title=GOOD, **kw):
@@ -14,8 +18,13 @@ def ex(title=GOOD, **kw):
 
 def test_parse_real_amazon_title_shape():
     p = parse_title(GOOD)
-    assert (p.brand, p.model, p.storage_gb, p.ram_gb, p.colour) == \
-        ("Samsung", "Galaxy S25", 256, 12, "Mint")
+    assert (p.brand, p.model, p.storage_gb, p.ram_gb, p.colour) == (
+        "Samsung",
+        "Galaxy S25",
+        256,
+        12,
+        "Mint",
+    )
 
 
 def test_parse_flipkart_title_shape():
@@ -67,7 +76,7 @@ def test_refurbished_rejected():
 
 def test_suspicious_price_flagged_not_accepted():
     kw = dict(S25_256, reference_price=90000)
-    assert validate(ex(price=40000), **kw).status == "flagged"   # >40% below
+    assert validate(ex(price=40000), **kw).status == "flagged"  # >40% below
     assert validate(ex(price=100000), **kw).status == "flagged"  # >10% above
 
 

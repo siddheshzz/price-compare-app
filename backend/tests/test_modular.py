@@ -4,7 +4,9 @@
 - the adapter registry maps store names -> adapters implementing the port
   (constructing adapters must not touch the network)
 """
+
 import os
+from pathlib import Path
 
 from app.adapters.registry import build_registry
 from app.config import Settings
@@ -17,14 +19,15 @@ def test_domain_layer_is_pure():
     for root, _dirs, files in os.walk(os.path.join(APP_DIR, "domain")):
         for name in files:
             if name.endswith(".py"):
-                src = open(os.path.join(root, name)).read()
+                src = Path(root, name).read_text()
                 for lib in FORBIDDEN_IN_DOMAIN:
-                    assert f"import {lib}" not in src and f"from {lib}" not in src, \
+                    assert f"import {lib}" not in src and f"from {lib}" not in src, (
                         f"domain/{name} imports {lib}"
+                    )
 
 
 def test_ports_define_retailer_interface():
-    src = open(os.path.join(APP_DIR, "ports", "retailers.py")).read()
+    src = Path(APP_DIR, "ports", "retailers.py").read_text()
     assert "class RetailerAdapter" in src and "def search" in src and "def fetch_product" in src
 
 
@@ -40,22 +43,44 @@ def test_application_layer_has_no_concrete_retailer_imports():
     app_root = os.path.join(APP_DIR, "application")
     for name in os.listdir(app_root):
         if name.endswith(".py"):
-            for line in open(os.path.join(app_root, name)):
+            for line in Path(app_root, name).read_text().splitlines():
                 if line.startswith(("from ..adapters", "from .adapters", "import app.adapters")):
-                    raise AssertionError(f"application/{name} imports concrete adapters: {line.strip()}")
+                    raise AssertionError(
+                        f"application/{name} imports concrete adapters: {line.strip()}"
+                    )
 
 
 def test_no_magic_domain_strings_outside_constants():
     """Every status/source/store/brand/model value must come from
     domain.constants enums — quoted literals elsewhere fail this test."""
-    from app.domain.constants import (AcquisitionMethod, Brand, CommunityStatus,
-                                      Condition, Confidence, ConsensusOutcome,
-                                      HealthStatus, Model, ReadingStatus,
-                                      SourceType, StoreName)
+    from app.domain.constants import (
+        AcquisitionMethod,
+        Brand,
+        CommunityStatus,
+        Condition,
+        Confidence,
+        ConsensusOutcome,
+        HealthStatus,
+        Model,
+        ReadingStatus,
+        SourceType,
+        StoreName,
+    )
+
     forbidden = set()
-    for enum in (ReadingStatus, CommunityStatus, SourceType, StoreName, Brand,
-                 Model, AcquisitionMethod, Condition, ConsensusOutcome,
-                 Confidence, HealthStatus):
+    for enum in (
+        ReadingStatus,
+        CommunityStatus,
+        SourceType,
+        StoreName,
+        Brand,
+        Model,
+        AcquisitionMethod,
+        Condition,
+        ConsensusOutcome,
+        Confidence,
+        HealthStatus,
+    ):
         forbidden.update(m.value for m in enum)
     constants_path = os.path.join(APP_DIR, "domain", "constants.py")
     for root, _dirs, files in os.walk(APP_DIR):
@@ -66,10 +91,13 @@ def test_no_magic_domain_strings_outside_constants():
             if path == constants_path:
                 continue
             # OpenAPI tags / route paths are presentation labels, not domain values.
-            src = "\n".join(l for l in open(path).read().splitlines() if "tags=" not in l)
+            src = "\n".join(
+                line for line in Path(path).read_text().splitlines() if "tags=" not in line
+            )
             for value in forbidden:
-                assert f'"{value}"' not in src and f"'{value}'" not in src, \
+                assert f'"{value}"' not in src and f"'{value}'" not in src, (
                     f"{os.path.relpath(path, APP_DIR)} hardcodes {value!r}; use domain.constants"
+                )
 
 
 def test_settings_defaults_are_anchored():

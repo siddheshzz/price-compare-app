@@ -1,6 +1,7 @@
 """Refresh service tests using a FAKE RetailerAdapter injected through the
 registry — this is the point of the port: the service is tested without
 touching any real retailer module (mock tested only)."""
+
 from app.application.refresh_service import RefreshService
 from app.domain.extraction import Extraction
 from app.models import Listing, Store, Variant
@@ -21,16 +22,32 @@ class FakeAdapter:
     def fetch_product(self, url):
         if self.behaviour == "blocked":
             raise RetailerBlocked("access denied (status 403)")
-        return Extraction(title=TITLE, price=63000, mrp=95000, in_stock=True,
-                          seller="Fake Seller", source="html", product_url=url)
+        return Extraction(
+            title=TITLE,
+            price=63000,
+            mrp=95000,
+            in_stock=True,
+            seller="Fake Seller",
+            source="html",
+            product_url=url,
+        )
 
 
 def _seed_listing(db):
     store = db.query(Store).filter_by(name="Amazon.in").first()
-    variant = next(v for v in db.query(Variant).all()
-                   if v.product.model == "Galaxy S25" and v.storage_gb == 256)
-    db.add(Listing(variant_id=variant.id, store_id=store.id,
-                   product_url="https://www.amazon.in/dp/B0TEST0001", enabled=True))
+    variant = next(
+        v
+        for v in db.query(Variant).all()
+        if v.product.model == "Galaxy S25" and v.storage_gb == 256
+    )
+    db.add(
+        Listing(
+            variant_id=variant.id,
+            store_id=store.id,
+            product_url="https://www.amazon.in/dp/B0TEST0001",
+            enabled=True,
+        )
+    )
     db.commit()
     return store
 

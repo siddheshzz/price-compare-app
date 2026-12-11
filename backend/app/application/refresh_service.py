@@ -4,6 +4,7 @@ Retailer-agnostic: iterates enabled listings and calls the registered
 adapter for that listing's store. Stores without an adapter (Croma,
 Reliance Digital, Vijay Sales) are skipped — never forced.
 """
+
 import logging
 
 from ..config import Settings, get_settings
@@ -52,13 +53,17 @@ def start_scheduler(settings: Settings | None = None) -> None:
     settings = settings or get_settings()
     logging.basicConfig(level=logging.INFO)
     from apscheduler.schedulers.background import BackgroundScheduler
+
     from ..adapters.registry import build_registry
     from ..infrastructure.database import SessionLocal
 
     def job():
         db = SessionLocal()
         try:
-            log.info("scheduled refresh: %s", RefreshService(db, build_registry(settings)).refresh_listings())
+            log.info(
+                "scheduled refresh: %s",
+                RefreshService(db, build_registry(settings)).refresh_listings(),
+            )
         finally:
             db.close()
 

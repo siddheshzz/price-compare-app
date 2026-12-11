@@ -1,5 +1,6 @@
 """Back-compat entrypoint -> app.application.refresh_service.
 Default-registry construction lives here (composition), not in the service."""
+
 from .adapters.registry import build_registry
 from .application.refresh_service import RefreshService, start_scheduler
 from .config import get_settings

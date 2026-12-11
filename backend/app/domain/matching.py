@@ -4,9 +4,9 @@ Longest/most-specific model first so look-alikes win over the base model:
 the Ultra model must never match a plain base variant, and the Pro Max
 must never match the Pro.
 """
+
 import re
 from dataclasses import dataclass
-from typing import Optional
 
 from .constants import Brand, Model
 
@@ -26,11 +26,11 @@ BAD_CONDITION_WORDS = ("refurbished", "renewed", "open box", "open-box", "pre-ow
 
 @dataclass
 class ParsedTitle:
-    brand: Optional[str] = None
-    model: Optional[str] = None
-    storage_gb: Optional[int] = None
-    ram_gb: Optional[int] = None
-    colour: Optional[str] = None
+    brand: str | None = None
+    model: str | None = None
+    storage_gb: int | None = None
+    ram_gb: int | None = None
+    colour: str | None = None
 
 
 def _to_gb(value: str, unit: str) -> int:

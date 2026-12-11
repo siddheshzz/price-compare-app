@@ -2,6 +2,7 @@
 
 Routers never construct concrete retailers or engines themselves.
 """
+
 from functools import lru_cache
 
 from ..adapters.registry import build_registry

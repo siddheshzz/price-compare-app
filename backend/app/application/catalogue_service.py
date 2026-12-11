@@ -6,6 +6,7 @@ RAM is set only where actually observed in real titles during M0
 never invented. reference_price is None until a real MRP is observed
 for that variant; anomaly checks are skipped without one.
 """
+
 from ..domain.constants import AcquisitionMethod, Brand, Model, StoreName
 from ..infrastructure.models import Product, Store, Variant
 
@@ -38,10 +39,11 @@ def seed_catalogue(db) -> None:
             db.add(product)
             db.flush()
         for storage in storages:
-            exists = db.query(Variant).filter_by(
-                product_id=product.id, storage_gb=storage, ram_gb=ram, colour=None
-            ).first()
+            exists = (
+                db.query(Variant)
+                .filter_by(product_id=product.id, storage_gb=storage, ram_gb=ram, colour=None)
+                .first()
+            )
             if not exists:
-                db.add(Variant(product_id=product.id, ram_gb=ram,
-                               storage_gb=storage, colour=None))
+                db.add(Variant(product_id=product.id, ram_gb=ram, storage_gb=storage, colour=None))
     db.commit()

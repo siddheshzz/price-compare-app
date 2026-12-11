@@ -1,7 +1,7 @@
 """The common extraction format every retailer adapter must produce (AGENT.md §5)."""
+
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Optional
+from datetime import UTC, datetime
 
 from .constants import Condition, SourceType
 
@@ -9,12 +9,12 @@ from .constants import Condition, SourceType
 @dataclass
 class Extraction:
     title: str
-    price: Optional[int] = None
-    mrp: Optional[int] = None
-    in_stock: Optional[bool] = None
-    seller: Optional[str] = None
+    price: int | None = None
+    mrp: int | None = None
+    in_stock: bool | None = None
+    seller: str | None = None
     condition: str = Condition.NEW
     source: str = SourceType.HTML
     product_url: str = ""
-    external_product_id: Optional[str] = None
-    observed_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    external_product_id: str | None = None
+    observed_at: datetime = field(default_factory=lambda: datetime.now(UTC))

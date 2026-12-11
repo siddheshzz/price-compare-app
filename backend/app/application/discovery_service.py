@@ -5,6 +5,7 @@ registry. Search -> catalogue pre-filter (look-alikes skipped before any
 extra request) -> capped product-page confirmation -> append-only readings.
 A blocked retailer stops that run; nothing is bypassed.
 """
+
 from ..domain.matching import parse_title
 from ..infrastructure.repositories import StoreRepository
 from ..ports.retailers import RetailerAdapter, RetailerBlocked
@@ -18,10 +19,18 @@ class DiscoveryService:
         self.prices = PriceService(db)
         self.stores = StoreRepository(db)
 
-    def discover(self, store_name: str, query: str, fetch_products: bool = True,
-                 max_products: int = 8) -> dict:
-        summary = {"query": query, "store": store_name, "candidates": 0, "saved": 0,
-                   "no_variant_match": 0, "product_pages_fetched": 0, "blocked": None}
+    def discover(
+        self, store_name: str, query: str, fetch_products: bool = True, max_products: int = 8
+    ) -> dict:
+        summary = {
+            "query": query,
+            "store": store_name,
+            "candidates": 0,
+            "saved": 0,
+            "no_variant_match": 0,
+            "product_pages_fetched": 0,
+            "blocked": None,
+        }
         adapter = self.adapters.get(store_name)
         if adapter is None:
             raise ValueError(f"no adapter registered for store: {store_name}")
@@ -52,4 +61,3 @@ class DiscoveryService:
             if store:
                 self.stores.mark_success(store)
         return summary
-

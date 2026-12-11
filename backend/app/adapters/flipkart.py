@@ -8,15 +8,16 @@ The current storage's variant card on the same page shows the struck MRP
 (₹1,14,999). "Up to ₹70,150" exchange/bank figures are conditional and are
 never used as the base price (AGENT.md §7.8).
 """
+
 import json
 import re
 from urllib.parse import parse_qs, quote, urlparse
 
 from bs4 import BeautifulSoup
 
-from .http import HttpFetcher, fetch_html, parse_inr
 from ..domain.constants import Brand, SourceType, StoreName
 from ..domain.extraction import Extraction
+from .http import HttpFetcher, fetch_html, parse_inr
 
 BASE = "https://www.flipkart.com"
 
@@ -43,10 +44,18 @@ def parse_search_cards(html: str) -> list[Extraction]:
             continue
         seen.add(pid)
         path = urlparse(href).path
-        out.append(Extraction(title=text, price=None, mrp=None, in_stock=None,
-                              seller=None, source=SourceType.HTML,
-                              product_url=f"{BASE}{path}?pid={pid}",
-                              external_product_id=pid))
+        out.append(
+            Extraction(
+                title=text,
+                price=None,
+                mrp=None,
+                in_stock=None,
+                seller=None,
+                source=SourceType.HTML,
+                product_url=f"{BASE}{path}?pid={pid}",
+                external_product_id=pid,
+            )
+        )
     return out
 
 
@@ -119,14 +128,23 @@ def parse_product_html(html: str, url: str) -> Extraction:
             seller = re.split(r"\s{2,}|See other", m.group(1))[0].strip() or None
         break
     if not seller:
-        seller = ((offers.get("seller") or {}).get("name") if isinstance(offers.get("seller"), dict) else None) or StoreName.FLIPKART
+        seller = (
+            (offers.get("seller") or {}).get("name")
+            if isinstance(offers.get("seller"), dict)
+            else None
+        ) or StoreName.FLIPKART
 
     availability = str(offers.get("availability", ""))
     return Extraction(
-        title=title, price=price, mrp=card_mrp,
+        title=title,
+        price=price,
+        mrp=card_mrp,
         in_stock=True if availability.endswith("InStock") else (False if availability else None),
-        seller=seller, source=SourceType.HTML, product_url=url,
-        external_product_id=product.get("sku"))
+        seller=seller,
+        source=SourceType.HTML,
+        product_url=url,
+        external_product_id=product.get("sku"),
+    )
 
 
 def search_url(query: str) -> str:
@@ -143,6 +161,7 @@ def fetch_product(url: str) -> Extraction:
 
 class FlipkartAdapter:
     """Implements ports.RetailerAdapter for Flipkart (source=SourceType.HTML)."""
+
     store_name = StoreName.FLIPKART
 
     def __init__(self, http: HttpFetcher):

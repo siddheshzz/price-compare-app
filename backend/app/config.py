@@ -4,14 +4,17 @@ receives a Settings object (composition root: api.dependencies / main.py).
 No infra/framework imports here beyond stdlib — config is depended on by
 every layer, so it must depend on nothing.
 """
+
 import os
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_USER_AGENT = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                      "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+)
 
 
 @dataclass(frozen=True)
@@ -27,8 +30,14 @@ class Settings:
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(
-            database_url=os.environ.get("DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'price_compare.db'}"),
-            cors_origins=tuple(o.strip() for o in os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()),
+            database_url=os.environ.get(
+                "DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'price_compare.db'}"
+            ),
+            cors_origins=tuple(
+                o.strip()
+                for o in os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",")
+                if o.strip()
+            ),
             http_delay_s=float(os.environ.get("RETAILER_DELAY_S", "1.0")),
             http_timeout_s=float(os.environ.get("RETAILER_TIMEOUT_S", "25")),
             scheduler_enabled=os.environ.get("ENABLE_SCHEDULER") == "1",

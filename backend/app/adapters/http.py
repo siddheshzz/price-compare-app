@@ -4,6 +4,7 @@ Adapters receive an HttpFetcher (built from Settings in the composition
 root) instead of calling httpx/fetch_html globals — tests can substitute
 a fake fetcher without touching retailer code.
 """
+
 import re
 import time
 
@@ -34,14 +35,15 @@ class HttpFetcher:
     def fetch_html(self, url: str, delay: float | None = None) -> str:
         """Plain low-volume GET. Raises RetailerBlocked on 403/captcha/robot-wall."""
         time.sleep(self._settings.http_delay_s if delay is None else delay)
-        headers = {"User-Agent": self._settings.user_agent,
-                   "Accept-Language": "en-IN,en;q=0.9"}
-        with httpx.Client(timeout=self._settings.http_timeout_s,
-                          follow_redirects=True, headers=headers) as client:
+        headers = {"User-Agent": self._settings.user_agent, "Accept-Language": "en-IN,en;q=0.9"}
+        with httpx.Client(
+            timeout=self._settings.http_timeout_s, follow_redirects=True, headers=headers
+        ) as client:
             r = client.get(url)
         body = r.text or ""
         if r.status_code == 403 or re.search(
-                r"enter the characters|robot check|verify you are human", body, re.I):
+            r"enter the characters|robot check|verify you are human", body, re.I
+        ):
             raise RetailerBlocked(f"access denied (status {r.status_code}) for {url}")
         r.raise_for_status()
         return body

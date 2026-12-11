@@ -2,9 +2,9 @@
 
 Flagged readings are stored but must never be displayed as confirmed prices.
 """
+
 import re
 from dataclasses import dataclass, field
-from typing import Optional
 
 from .constants import Condition, ReadingStatus
 from .extraction import Extraction
@@ -17,15 +17,21 @@ class ValidationResult:
     reasons: list = field(default_factory=list)
 
 
-def _norm(s: Optional[str]) -> Optional[str]:
+def _norm(s: str | None) -> str | None:
     return re.sub(r"\s+", " ", s.strip().lower()) if s else None
 
 
-def validate(extraction: Extraction, *, variant_brand: str, variant_model: str,
-             variant_storage_gb: int, variant_ram_gb: Optional[int] = None,
-             variant_colour: Optional[str] = None,
-             reference_price: Optional[int] = None,
-             previous_price: Optional[int] = None) -> ValidationResult:
+def validate(
+    extraction: Extraction,
+    *,
+    variant_brand: str,
+    variant_model: str,
+    variant_storage_gb: int,
+    variant_ram_gb: int | None = None,
+    variant_colour: str | None = None,
+    reference_price: int | None = None,
+    previous_price: int | None = None,
+) -> ValidationResult:
     reasons: list = []
     parsed = parse_title(extraction.title)
     low = extraction.title.lower()
@@ -35,17 +41,28 @@ def validate(extraction: Extraction, *, variant_brand: str, variant_model: str,
     if parsed.model is None:
         return ValidationResult(ReadingStatus.REJECTED, ["no known model in title"])
     if parsed.model != variant_model:
-        return ValidationResult(ReadingStatus.REJECTED, [f"look-alike/wrong model: {parsed.model} != {variant_model}"])
+        return ValidationResult(
+            ReadingStatus.REJECTED, [f"look-alike/wrong model: {parsed.model} != {variant_model}"]
+        )
     if parsed.brand != variant_brand:
-        return ValidationResult(ReadingStatus.REJECTED, [f"brand mismatch: {parsed.brand} != {variant_brand}"])
+        return ValidationResult(
+            ReadingStatus.REJECTED, [f"brand mismatch: {parsed.brand} != {variant_brand}"]
+        )
     if parsed.storage_gb is None:
         return ValidationResult(ReadingStatus.REJECTED, ["storage not found in title"])
     if parsed.storage_gb != variant_storage_gb:
-        return ValidationResult(ReadingStatus.REJECTED, [f"storage mismatch: {parsed.storage_gb} != {variant_storage_gb}"])
+        return ValidationResult(
+            ReadingStatus.REJECTED,
+            [f"storage mismatch: {parsed.storage_gb} != {variant_storage_gb}"],
+        )
     if variant_ram_gb is not None and parsed.ram_gb is not None and parsed.ram_gb != variant_ram_gb:
-        return ValidationResult(ReadingStatus.REJECTED, [f"RAM mismatch: {parsed.ram_gb} != {variant_ram_gb}"])
+        return ValidationResult(
+            ReadingStatus.REJECTED, [f"RAM mismatch: {parsed.ram_gb} != {variant_ram_gb}"]
+        )
     if variant_colour and parsed.colour and _norm(parsed.colour) != _norm(variant_colour):
-        return ValidationResult(ReadingStatus.REJECTED, [f"colour mismatch: {parsed.colour} != {variant_colour}"])
+        return ValidationResult(
+            ReadingStatus.REJECTED, [f"colour mismatch: {parsed.colour} != {variant_colour}"]
+        )
 
     if extraction.price is None and extraction.in_stock is False:
         return ValidationResult(ReadingStatus.OUT_OF_STOCK, ["in stock = false, no price"])

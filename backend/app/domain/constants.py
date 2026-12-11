@@ -6,6 +6,7 @@ copy are inherently localised strings — see ARCHITECTURE.md standards.)
 All enums are StrEnum: they serialise to their plain string value in JSON
 and compare equal to that string, so DB rows / API payloads stay simple.
 """
+
 from enum import StrEnum
 
 

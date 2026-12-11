@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import declarative_base, relationship
@@ -9,7 +9,7 @@ Base = declarative_base()
 
 
 def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class Product(Base):
@@ -54,6 +54,7 @@ class Listing(Base):
 
 class Reading(Base):
     """Append-only price observations. Never update/delete rows here."""
+
     __tablename__ = "readings"
     id = Column(Integer, primary_key=True)
     listing_id = Column(Integer, ForeignKey("listings.id"), nullable=False)
@@ -62,7 +63,9 @@ class Reading(Base):
     in_stock = Column(Boolean, nullable=True)
     seller = Column(String, nullable=True)
     source = Column(String, nullable=False)  # public_api | html | browser | community | manual_test
-    status = Column(String, nullable=False)  # accepted | flagged | rejected | out_of_stock | unavailable
+    status = Column(
+        String, nullable=False
+    )  # accepted | flagged | rejected | out_of_stock | unavailable
     observed_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
     reason = Column(String, nullable=True)
 
@@ -76,7 +79,9 @@ class CommunitySubmission(Base):
     product_url = Column(String, nullable=True)
     seller = Column(String, nullable=True)
     in_stock = Column(Boolean, default=True)
-    contributor = Column(String, nullable=True)  # opaque id, for dedupe (no reputation system in POC)
+    contributor = Column(
+        String, nullable=True
+    )  # opaque id, for dedupe (no reputation system in POC)
     submitted_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
     # values: domain.constants.CommunityStatus
     status = Column(String, nullable=False, default=CommunityStatus.PENDING)

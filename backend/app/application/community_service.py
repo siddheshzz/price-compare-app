@@ -4,14 +4,14 @@ DB-facing half of consensus (validation against catalogue/reference/median,
 duplicate detection, expiry). The pure calculation is domain.consensus.
 Community consensus is NOT retailer verification — always labelled as such.
 """
-from datetime import datetime, timedelta, timezone
+
+from datetime import UTC, datetime, timedelta
 from statistics import median
 
 from ..domain.consensus import EXPIRY, as_utc, compute_consensus, one_vote_per_contributor
 from ..domain.constants import CommunityStatus
 from ..infrastructure.models import CommunitySubmission
-from ..infrastructure.repositories import (CommunityRepository, StoreRepository,
-                                           VariantRepository)
+from ..infrastructure.repositories import CommunityRepository, StoreRepository, VariantRepository
 
 DUPLICATE_WINDOW = timedelta(hours=24)
 
@@ -24,17 +24,30 @@ class CommunityService:
         self.stores = StoreRepository(db)
 
     def expire_old(self, now=None) -> None:
-        now = now or datetime.now(timezone.utc)
+        now = now or datetime.now(UTC)
         self.submissions.expire_old(now - EXPIRY)
 
     def active_submissions(self, variant_id, store_id, now=None):
-        now = now or datetime.now(timezone.utc)
-        return [s for s in self.submissions.accepted(variant_id, store_id)
-                if as_utc(s.submitted_at) > now - EXPIRY]
+        now = now or datetime.now(UTC)
+        return [
+            s
+            for s in self.submissions.accepted(variant_id, store_id)
+            if as_utc(s.submitted_at) > now - EXPIRY
+        ]
 
-    def submit(self, *, variant_id, store_id, price, contributor, product_url=None,
-               seller=None, in_stock=True, now=None) -> CommunitySubmission:
-        now = now or datetime.now(timezone.utc)
+    def submit(
+        self,
+        *,
+        variant_id,
+        store_id,
+        price,
+        contributor,
+        product_url=None,
+        seller=None,
+        in_stock=True,
+        now=None,
+    ) -> CommunitySubmission:
+        now = now or datetime.now(UTC)
         variant = self.variants.by_id(variant_id)
         store = self.stores.by_id(store_id)
         if not variant or not store:
@@ -44,16 +57,24 @@ class CommunityService:
         contributor = (contributor or "anonymous").strip().lower()
 
         def make(status, reason=None):
-            s = CommunitySubmission(variant_id=variant_id, store_id=store_id, price=price,
-                                    product_url=product_url, seller=seller,
-                                    in_stock=bool(in_stock), contributor=contributor,
-                                    submitted_at=now, status=status)
+            s = CommunitySubmission(
+                variant_id=variant_id,
+                store_id=store_id,
+                price=price,
+                product_url=product_url,
+                seller=seller,
+                in_stock=bool(in_stock),
+                contributor=contributor,
+                submitted_at=now,
+                status=status,
+            )
             self.submissions.add(s)
             s._reason = reason  # transient, not a column
             return s
 
         dup = self.submissions.latest_duplicate_candidate(
-            variant_id=variant_id, store_id=store_id, price=price, contributor=contributor)
+            variant_id=variant_id, store_id=store_id, price=price, contributor=contributor
+        )
         if dup and as_utc(dup.submitted_at) > now - DUPLICATE_WINDOW:
             return make(CommunityStatus.REJECTED, "duplicate submission")
 
@@ -69,7 +90,7 @@ class CommunityService:
         return make(CommunityStatus.ACCEPTED)
 
     def consensus_for(self, variant_id, store_id=None, now=None) -> list[dict]:
-        now = now or datetime.now(timezone.utc)
+        now = now or datetime.now(UTC)
         self.expire_old(now)
         by_store: dict = {}
         for s in self.submissions.accepted(variant_id, store_id):
@@ -89,6 +110,7 @@ class CommunityService:
 
 
 # --- module-level wrappers (back-compat) ---
+
 
 def submit(db, **kwargs) -> CommunitySubmission:
     return CommunityService(db).submit(**kwargs)

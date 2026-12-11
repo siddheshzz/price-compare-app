@@ -4,6 +4,7 @@ Application services depend on this Protocol only — never on a concrete
 retailer module. Adding a retailer = new adapter class + one registry
 entry; no service/router changes.
 """
+
 from typing import Protocol
 
 from ..domain.extraction import Extraction
