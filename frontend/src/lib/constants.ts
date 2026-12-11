@@ -35,6 +35,13 @@ export const ConsensusOutcome = {
   NO_DATA: "no_data",
 } as const;
 
+export const StoreName = {
+  AMAZON_IN: "Amazon.in",
+  FLIPKART: "Flipkart",
+  APPLE_INDIA: "Apple India",
+  GIRIAS: "Girias",
+} as const;
+
 export const COMMUNITY_LABEL = "Community-reported";
 
 export const ENDPOINTS = {
@@ -44,6 +51,7 @@ export const ENDPOINTS = {
   compare: (variantId: number) => `/compare?variant_id=${variantId}`,
   discoverAmazon: "/discover/amazon",
   discoverFlipkart: "/discover/flipkart",
+  discover: (storeName: string) => `/discover/${encodeURIComponent(storeName)}`,
   refreshNow: "/automate/refresh-now",
   communityConsensus: (variantId: number) => `/community/consensus?variant_id=${variantId}`,
   communitySubmissions: (variantId: number) => `/community/submissions?variant_id=${variantId}`,

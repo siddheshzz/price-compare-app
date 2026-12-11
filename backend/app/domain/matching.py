@@ -54,6 +54,22 @@ def parse_title(title: str) -> ParsedTitle:
         m = re.search(r"\+\s*(\d+)\s*(GB|TB)", title, re.I)
     if m:
         p.storage_gb = _to_gb(m.group(1), m.group(2))
+    if p.storage_gb is None:
+        # Generic "256GB Silver" / "1TB Burgundy" styles (Apple buy page):
+        # first >=128GB token that is not a RAM spec.
+        for m in re.finditer(r"(\d+)\s*(GB|TB)\b", title):
+            if title[m.end() :].lstrip().upper().startswith("RAM"):
+                continue
+            value = _to_gb(m.group(1), m.group(2))
+            if value >= 128:
+                p.storage_gb = value
+                break
+    if p.storage_gb is None:
+        # Indian-retail shorthand "(12/256)" = RAM/storage, e.g. Girias titles.
+        m = re.search(r"\((\d{1,2})\s*/\s*(\d{2,4})\)", title)
+        if m and int(m.group(1)) < int(m.group(2)):
+            p.ram_gb = p.ram_gb or int(m.group(1))
+            p.storage_gb = int(m.group(2))
     m = re.search(r"\(([^,\)]+),", title)  # colour: "(Mint, 12GB RAM, …)"
     if m and not re.search(r"\d", m.group(1)) and len(m.group(1).strip()) >= 3:
         p.colour = m.group(1).strip()

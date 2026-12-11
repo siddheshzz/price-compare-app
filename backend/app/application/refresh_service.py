@@ -8,6 +8,7 @@ Reliance Digital, Vijay Sales) are skipped — never forced.
 import logging
 
 from ..config import Settings, get_settings
+from ..domain.matching import parse_title
 from ..infrastructure.repositories import ListingRepository, StoreRepository
 from ..ports.retailers import RetailerAdapter, RetailerBlocked
 from .price_service import PriceService
@@ -32,7 +33,9 @@ class RefreshService:
                 summary["skipped"] += 1
                 continue
             try:
-                extraction = adapter.fetch_product(listing.product_url)
+                extraction = self._extraction_for_listing(adapter, listing)
+                if extraction is None:
+                    raise ValueError("no matching variant on fetched page")
                 self.prices.record_extraction(extraction, store.name)
                 self.stores.mark_success(store)
                 summary["refreshed"] += 1
@@ -45,6 +48,17 @@ class RefreshService:
                 summary["errors"] += 1
                 log.warning("refresh failed for %s %s: %s", store.name, listing.product_url, e)
         return summary
+
+    def _extraction_for_listing(self, adapter, listing):
+        """fetch_all adapters (Apple): pick the variant matching this listing."""
+        fetch_all = getattr(adapter, "fetch_all", None)
+        if fetch_all is None:
+            return adapter.fetch_product(listing.product_url)
+        for extraction in fetch_all(listing.product_url):
+            variant = self.prices.find_variant(parse_title(extraction.title))
+            if variant is not None and variant.id == listing.variant_id:
+                return extraction
+        return None
 
 
 def start_scheduler(settings: Settings | None = None) -> None:

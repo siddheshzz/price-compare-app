@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { discoverAmazon, refreshNow } from "./api/prices";
+import { discoverStore, refreshNow } from "./api/prices";
 import { CommunityPanel } from "./components/CommunityPanel";
 import { ComparisonTable } from "./components/ComparisonTable";
 import { Filters } from "./components/Filters";
@@ -7,6 +7,7 @@ import { Header, type Page } from "./components/Header";
 import { StoreStatusTable } from "./components/StoreStatusTable";
 import { useCatalogue } from "./hooks/useCatalogue";
 import { useCompare } from "./hooks/useCompare";
+import { StoreName } from "./lib/constants";
 import { storageLabel } from "./lib/format";
 
 /** Composition only: filter state + pages. Data via hooks, UI via components. */
@@ -35,12 +36,12 @@ export default function App() {
     [product, storage, colour]);
   const { rows, reload } = useCompare(variant?.id ?? null);
 
-  async function runDiscovery() {
+  async function runDiscovery(storeName: string) {
     if (!product || !storage) return;
     setBusy(true); setNotice(null);
     try {
-      const res = await discoverAmazon(`${product.brand} ${product.model} ${storage}GB`);
-      setNotice(`Amazon discovery: ${res.saved ?? 0} saved, ${res.candidates ?? 0} candidates` +
+      const res = await discoverStore(storeName, `${product.brand} ${product.model} ${storage}GB`);
+      setNotice(`${storeName} discovery: ${res.saved ?? 0} saved, ${res.candidates ?? 0} candidates` +
         (res.blocked ? ` — blocked: ${res.blocked}` : ""));
       await reload();
     } catch (e) { setNotice(`Discovery failed: ${e}`); }
@@ -73,8 +74,9 @@ export default function App() {
             onStorage={setStorage} onColour={setColour}
             actions={page === "compare" ? (
               <>
-                <button onClick={runDiscovery} disabled={busy || !variant}>
-                  {busy ? "Working…" : "Run Amazon discovery"}</button>
+                {[StoreName.AMAZON_IN, StoreName.FLIPKART, StoreName.APPLE_INDIA, StoreName.GIRIAS].map((s) => (
+                  <button key={s} onClick={() => runDiscovery(s)} disabled={busy || !variant}>
+                    {busy ? "Working…" : `${s} discovery`}</button>))}
                 <button onClick={runRefresh} disabled={busy}>
                   Refresh all listings</button>
               </>

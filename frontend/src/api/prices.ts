@@ -11,4 +11,8 @@ export const discoverAmazon = (query: string) =>
 export const discoverFlipkart = (query: string) =>
   postJson<Record<string, unknown>>(ENDPOINTS.discoverFlipkart, { query });
 
+/** Generic discovery for any registered retailer adapter. */
+export const discoverStore = (storeName: string, query: string) =>
+  postJson<Record<string, unknown>>(ENDPOINTS.discover(storeName), { query });
+
 export const refreshNow = () => postJson<Record<string, unknown>>(ENDPOINTS.refreshNow);

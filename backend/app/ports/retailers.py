@@ -24,3 +24,7 @@ class RetailerAdapter(Protocol):
     def fetch_product(self, url: str) -> Extraction:
         """Fetch + parse one product page into the common Extraction format."""
         ...
+
+    # Optional capability (checked via getattr by application services):
+    # fetch_all(url) -> list[Extraction] for pages carrying many variants
+    # (e.g. Apple's buy page). Adapters without it use fetch_product only.

@@ -13,6 +13,8 @@ from enum import StrEnum
 class StoreName(StrEnum):
     AMAZON_IN = "Amazon.in"
     FLIPKART = "Flipkart"
+    APPLE_INDIA = "Apple India"
+    GIRIAS = "Girias"
     CROMA = "Croma"
     RELIANCE_DIGITAL = "Reliance Digital"
     VIJAY_SALES = "Vijay Sales"

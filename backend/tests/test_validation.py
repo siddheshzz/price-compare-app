@@ -32,6 +32,20 @@ def test_parse_flipkart_title_shape():
     assert (p.model, p.storage_gb, p.ram_gb, p.colour) == ("Galaxy S25", 256, 12, "Navy")
 
 
+def test_parse_ram_storage_shorthand():
+    # Indian-retail shorthand "(12/256)" = RAM/storage (Girias titles).
+    p = parse_title("GALAXY S25 (12/256) (S931BC) - MOBILE PHONE - SAMSUNG")
+    assert (p.model, p.ram_gb, p.storage_gb) == ("Galaxy S25", 12, 256)
+
+
+def test_parse_storage_before_colour_word():
+    # Apple buy-page style: "iPhone 18 Pro 256GB Silver" (no parentheses).
+    p = parse_title("iPhone 18 Pro 256GB Silver")
+    assert (p.model, p.storage_gb) == ("iPhone 18 Pro", 256)
+    p = parse_title("iPhone 18 Pro Max 1TB Burgundy")
+    assert (p.model, p.storage_gb) == ("iPhone 18 Pro Max", 1024)
+
+
 def test_correct_product_accepted():
     assert validate(ex(), **S25_256).status == "accepted"
 

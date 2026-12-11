@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from ...application.discovery_service import DiscoveryService
@@ -24,4 +24,21 @@ def discover_flipkart(
 ):
     return DiscoveryService(db, registry).discover(
         StoreName.FLIPKART, payload.query, payload.fetch_products
+    )
+
+
+@router.post("/discover/{store_name}")
+def discover_store(
+    store_name: str,
+    payload: DiscoverIn,
+    db: Session = Depends(get_db),
+    registry=Depends(get_registry),
+):
+    """Generic discovery for any registered adapter (e.g. /discover/Apple India)."""
+    if store_name not in registry:
+        raise HTTPException(
+            status_code=404, detail=f"no adapter registered for store: {store_name}"
+        )
+    return DiscoveryService(db, registry).discover(
+        store_name, payload.query, payload.fetch_products
     )

@@ -32,8 +32,15 @@ def test_ports_define_retailer_interface():
 
 
 def test_registry_builds_all_adapters_without_network():
+    from app.domain.constants import StoreName
+
     registry = build_registry(Settings(database_url="sqlite:///:memory:"))
-    assert set(registry) == {"Amazon.in", "Flipkart"}
+    assert set(registry) == {
+        StoreName.AMAZON_IN,
+        StoreName.FLIPKART,
+        StoreName.APPLE_INDIA,
+        StoreName.GIRIAS,
+    }
     for name, adapter in registry.items():
         assert adapter.store_name == name
         assert callable(adapter.search) and callable(adapter.fetch_product)

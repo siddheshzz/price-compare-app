@@ -22,6 +22,8 @@ PRODUCTS = [
 STORES = [
     (StoreName.AMAZON_IN, AcquisitionMethod.HTML, True),
     (StoreName.FLIPKART, AcquisitionMethod.HTML, True),
+    (StoreName.APPLE_INDIA, AcquisitionMethod.HTML, True),
+    (StoreName.GIRIAS, AcquisitionMethod.HTML, True),
     (StoreName.CROMA, AcquisitionMethod.CONSENSUS_ONLY, False),
     (StoreName.RELIANCE_DIGITAL, AcquisitionMethod.CONSENSUS_ONLY, False),
     (StoreName.VIJAY_SALES, AcquisitionMethod.GRAPHQL_NEEDS_SPIKE, None),

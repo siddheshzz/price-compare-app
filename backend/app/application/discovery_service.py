@@ -40,24 +40,44 @@ class DiscoveryService:
             summary["blocked"] = str(e)
             return summary
         store = self.stores.by_name(store_name)
+        fetch_all = getattr(adapter, "fetch_all", None)
+        fetched_urls: set = set()
+        recorded: set = set()
         for card in cards:
             summary["candidates"] += 1
             if self.prices.find_variant(parse_title(card.title)) is None:
                 summary["no_variant_match"] += 1
                 continue
-            extraction = card
+            extractions = [card]
             if fetch_products and summary["product_pages_fetched"] < max_products:
                 try:
-                    extraction = adapter.fetch_product(card.product_url)
-                    summary["product_pages_fetched"] += 1
+                    if fetch_all is not None:
+                        # Multi-variant pages (Apple): fetch the page once,
+                        # record every variant it carries (deduped below).
+                        if card.product_url not in fetched_urls:
+                            fetched_urls.add(card.product_url)
+                            extractions = fetch_all(card.product_url) or [card]
+                            summary["product_pages_fetched"] += 1
+                    else:
+                        extractions = [adapter.fetch_product(card.product_url)]
+                        summary["product_pages_fetched"] += 1
                 except RetailerBlocked:
-                    extraction = card  # fall back to the search-card observation
-            try:
-                self.prices.record_extraction(extraction, store_name)
-                summary["saved"] += 1
-            except ValueError:
-                summary["no_variant_match"] += 1
-                continue
-            if store:
-                self.stores.mark_success(store)
+                    extractions = [card]  # fall back to the search-card observation
+            for extraction in extractions:
+                variant = self.prices.find_variant(parse_title(extraction.title))
+                if variant is None:
+                    summary["no_variant_match"] += 1
+                    continue
+                key = (variant.id, extraction.product_url, extraction.price)
+                if key in recorded:
+                    continue
+                recorded.add(key)
+                try:
+                    self.prices.record_extraction(extraction, store_name)
+                    summary["saved"] += 1
+                except ValueError:
+                    summary["no_variant_match"] += 1
+                    continue
+                if store:
+                    self.stores.mark_success(store)
         return summary
