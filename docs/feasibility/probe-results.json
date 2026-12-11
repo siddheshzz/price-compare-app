@@ -1,0 +1,178 @@
+{
+  "Amazon.in": {
+    "robots": {
+      "url": "https://www.amazon.in/robots.txt",
+      "final_url": "https://www.amazon.in/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "len": 9320,
+      "markers": {
+        "captcha_or_botwall": false,
+        "json_ld": false,
+        "next_data": false,
+        "nuqta_or_api_hint": false,
+        "price_inr_hint": false,
+        "403_text": false
+      },
+      "title": null,
+      "robots_sample": "User-agent: *\nDisallow: */s?k=*&rh=n*p_*p_*p_\nDisallow: /dp/product-availability/\nDisallow: /dp/rate-this-item/\nDisallow: /exec/obidos/account-access-login\nDisallow: /exec/obidos/change-style\nDisallow: /exec/obidos/dt/assoc/handle-buy-box\nDisallow: /exec/obidos/flex-sign-in\nDisallow: /exec/obidos/handle-buy-box\nDisallow: /exec/obidos/refer-a-friend-login\nDisallow: /exec/obidos/subst/associates/join\nDisallow: /exec/obidos/subst/marketplace/sell-your-collection.html\nDisallow: /exec/obidos/subst/marketplace/sell-your-stuff.html\nDisallow: /exec/obidos/subst/partners/friends/access.html\nDisallow: /exec/obidos/tg/cm/member/\nDisallow: /gp/cart\nDisallow: /gp/content-form\nDisallow: /gp/customer-images\nDisallow: /gp/customer-media/upload\nDisallow: /gp/customer-reviews/common/du\nDisallow: /gp/custome",
+      "body_sample_snippet": null
+    },
+    "search": {
+      "url": "https://www.amazon.in/s?k=Samsung%20Galaxy%20S25%20256GB",
+      "final_url": "https://www.amazon.in/s?k=Samsung%20Galaxy%20S25%20256GB",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "len": 1203286,
+      "markers": {
+        "captcha_or_botwall": false,
+        "json_ld": false,
+        "next_data": false,
+        "nuqta_or_api_hint": true,
+        "price_inr_hint": true,
+        "403_text": false
+      },
+      "title": "Amazon.in : Samsung Galaxy S25 256GB",
+      "robots_sample": null,
+      "body_sample_snippet": "<!doctype html><html lang=\"en-in\" class=\"a-no-js\" data-19ax5a9jf=\"dingo\"><!-- sp:feature:head-start --> <head><script>var aPageStart = (new Date()).getTime();</script><meta charset=\"utf-8\"/> <!-- sp:end-feature:head-start --> <!-- sp:feature:csm:head-open-part1 --> <script type='text/javascript'>var ue_t0=ue_t0||+new Date();</script> <!-- sp:end-feature:csm:head-open-part1 --> <!-- sp:feature:cs-optimization --> <meta http-equiv='x-dns-prefetch-control' content='on'> <link rel=\"preconnect\" href=\"https://images-eu.ssl-images-amazon.com\" crossorigin> <link rel=\"preconnect\" href=\"https://m.media-"
+    }
+  },
+  "Flipkart": {
+    "robots": {
+      "url": "https://www.flipkart.com/robots.txt",
+      "final_url": "https://www.flipkart.com/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "len": 3224,
+      "markers": {
+        "captcha_or_botwall": false,
+        "json_ld": false,
+        "next_data": false,
+        "nuqta_or_api_hint": false,
+        "price_inr_hint": false,
+        "403_text": false
+      },
+      "title": null,
+      "robots_sample": "User-agent: Mediapartners-Google\nDisallow:\n\nUser-agent: Adsbot-Google\nDisallow:\n\nUser-agent: Googlebot-Image\nDisallow:\n\n# cart\nUser-agent: *\nDisallow: /viewcart\n\n# Allow Store bot\nUser-agent: Storebot-Google\nAllow: /viewcart\n\n# Something related to carousel and recommendation carousel\nUser-agent: *\nDisallow: /dynamic/\n\n# Permanent Link For Individual Review\nUser-agent: *\nDisallow: /reviews/\n\n# Affiliate Widget\nUser-agent: *\nDisallow: /affiliateWidget/\n\n# Social Connect Redirects\nUser-agent: *\nDisallow: /sc/\n\n# Product Seller Pages\nUser-agent: *\nDisallow: /ps/\n\n# Temporary Hack\nUser-agent: *\nDisallow: /ph/search/\n\n#Alliances Pages\nUser-agent: *\nDisallow: /alliances/\n\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Amzn-SearchBot\nDisallow: /\n\n# URL parameters blocking for SEO\nUser-agent: *\nDi",
+      "body_sample_snippet": null
+    },
+    "search": {
+      "url": "https://www.flipkart.com/search?q=Samsung%20Galaxy%20S25",
+      "final_url": "https://www.flipkart.com/search?q=Samsung%20Galaxy%20S25",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "len": 583212,
+      "markers": {
+        "captcha_or_botwall": true,
+        "json_ld": true,
+        "next_data": false,
+        "nuqta_or_api_hint": true,
+        "price_inr_hint": true,
+        "403_text": false
+      },
+      "title": "Samsung Galaxy S25- Buy Products Online at Best Price in India - All Categories | Flipkart.com",
+      "robots_sample": null,
+      "body_sample_snippet": "<!doctype html><html lang=\"en\"><head><link href=\"https://rukminim2.flixcart.com\" rel=\"preconnect\"/><link rel=\"stylesheet\" href=\"//static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/css/bundle.aa1465.css\"/><link rel=\"stylesheet\" href=\"//static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/css/bundle.fbaef9.css\"/><meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"/><meta property=\"fb:page_id\" content=\"102988293558\"/><meta property=\"fb:admins\" content=\"658873552,624500995,100000233612389\"/><link rel=\"shortcut ico"
+    }
+  },
+  "Croma": {
+    "robots": {
+      "url": "https://www.croma.com/robots.txt",
+      "error": "ReadTimeout: The read operation timed out"
+    },
+    "search": {
+      "url": "https://www.croma.com/searchB?q=Galaxy%20S25:relevance&text=Galaxy%20S25",
+      "final_url": "https://www.croma.com/searchB?q=Galaxy%20S25:relevance&text=Galaxy%20S25",
+      "status": 403,
+      "content_type": "text/html",
+      "len": 379,
+      "markers": {
+        "captcha_or_botwall": false,
+        "json_ld": false,
+        "next_data": false,
+        "nuqta_or_api_hint": false,
+        "price_inr_hint": false,
+        "403_text": false
+      },
+      "title": "Access Denied",
+      "robots_sample": null,
+      "body_sample_snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;croma&#46;com&#47;searchB&#63;\" on this server.<P> Reference&#32;&#35;18&#46;eef43717&#46;1797002079&#46;104d8da2 <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;eef43717&#46;1797002079&#46;104d8da2</P> </BODY> </HTML> "
+    }
+  },
+  "Reliance Digital": {
+    "robots": {
+      "url": "https://www.reliancedigital.in/robots.txt",
+      "final_url": "https://www.reliancedigital.in/robots.txt",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "len": 1022,
+      "markers": {
+        "captcha_or_botwall": false,
+        "json_ld": false,
+        "next_data": false,
+        "nuqta_or_api_hint": false,
+        "price_inr_hint": false,
+        "403_text": false
+      },
+      "title": null,
+      "robots_sample": "# Allow OpenAI Ads crawler\nUser-agent: OAI-AdsBot\nAllow: /\n\n# For all robots\nUser-agent: *\nDisallow: \n\n# Block access to specific groups of pages\nDisallow: /cart\nDisallow: /checkout\nDisallow: /c/rone-loyalty\nDisallow: /auth/register\nDisallow: /c/my-credit\nDisallow: /c/pan-gst\nDisallow: /profile\nDisallow: /products?q=*\nDisallow: /wishlist\nDisallow: /solutionbox\nDisallow: /c/resource-center/products?q=\nDisallow: /*?is_available=\nDisallow:/*?internal_source=*\nDisallow: /*?is_available=*\nDisallow: /*?*\nDisallow: /?page_no=*\nDisallow: /?storeId=*\nDisallow: /?gad_source=*\nAllow: /c/resource-center/tag/\n\n# Allow search crawlers to discover the sitemap\nSitemap: https://www.reliancedigital.in/sitemap.xml\n\n# Block CazoodleBot as it does not present correct accept content headers\nUser-agent: Cazoodle",
+      "body_sample_snippet": null
+    },
+    "search": {
+      "url": "https://www.reliancedigital.in/search?q=Samsung%20Galaxy%20S25",
+      "final_url": "https://www.reliancedigital.in/search?q=Samsung%20Galaxy%20S25",
+      "status": 403,
+      "content_type": "text/html",
+      "len": 387,
+      "markers": {
+        "captcha_or_botwall": false,
+        "json_ld": false,
+        "next_data": false,
+        "nuqta_or_api_hint": false,
+        "price_inr_hint": false,
+        "403_text": false
+      },
+      "title": "Access Denied",
+      "robots_sample": null,
+      "body_sample_snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;reliancedigital&#46;in&#47;search&#63;\" on this server.<P> Reference&#32;&#35;18&#46;9832d417&#46;1797002082&#46;b91fc26a <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;9832d417&#46;1797002082&#46;b91fc26a</P> </BODY> </HTML> "
+    }
+  },
+  "Vijay Sales": {
+    "robots": {
+      "url": "https://www.vijaysales.com/robots.txt",
+      "final_url": "https://www.vijaysales.com/robots.txt",
+      "status": 200,
+      "content_type": "text/plain; charset=UTF-8",
+      "len": 3546,
+      "markers": {
+        "captcha_or_botwall": false,
+        "json_ld": false,
+        "next_data": false,
+        "nuqta_or_api_hint": false,
+        "price_inr_hint": false,
+        "403_text": false
+      },
+      "title": null,
+      "robots_sample": "# robots.txt for www.vijaysales.com\n\n# Default rules for all crawlers\nUser-agent: *\nDisallow: /cart$\nDisallow: /cart/\nDisallow: /cart?\nDisallow: /checkout$\nDisallow: /checkout/\nDisallow: /checkout?\nDisallow: /profile-page/\nDisallow: /content/dam/vijaysaleswebsite/company-policies/pdfs/vijaysales-vigil-mechanism-policy.pdf\nDisallow: /*/abc\nDisallow: /*/fcxhb\n\n# Search engines and AI crawlers: allowed, same restrictions as above\nUser-agent: Googlebot\nUser-agent: bingbot\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nUser-agent: Google-Extended\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-User\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Amazonbot\nUser-agent: Amzn-SearchBot\n",
+      "body_sample_snippet": null
+    },
+    "search": {
+      "url": "https://www.vijaysales.com/search?q=Samsung%20Galaxy%20S25",
+      "final_url": "https://www.vijaysales.com/search?q=Samsung%20Galaxy%20S25",
+      "status": 200,
+      "content_type": "text/html;charset=utf-8",
+      "len": 38768,
+      "markers": {
+        "captcha_or_botwall": false,
+        "json_ld": false,
+        "next_data": false,
+        "nuqta_or_api_hint": true,
+        "price_inr_hint": true,
+        "403_text": false
+      },
+      "title": "Search Results",
+      "robots_sample": null,
+      "body_sample_snippet": " <!DOCTYPE HTML> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"/> <title>Search Results</title> <!-- Favicon --> <meta name=\"content-page-ref\" content=\"r4czbn4LULf2jZUK_aWCJqPxeCgx_MrWumMO4phi84fxXDRMC1lWPsRCiN5w0KUo1MTx1Kor7L9Z_r_OXJWRXA\"/> <script defer=\"defer\" type=\"text/javascript\" src=\"/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js\"></script> <link rel=\"apple-touch-icon\" href=\"/content/dam/vijaysaleswebsite/images/apple-touch-icon.png\"/> <link rel=\"icon\" href=\"/content/dam/vijaysaleswebsite/images/favicon.ico\" type=\"image/x-icon\"/> <link rel=\"shortcut icon\" href=\"/content/dam/vijaysaleswebsi"
+    }
+  }
+}

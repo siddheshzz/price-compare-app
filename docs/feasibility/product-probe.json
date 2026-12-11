@@ -1,0 +1,79 @@
+{
+  "amazon_search_cards": [],
+  "amazon_product": null,
+  "flipkart_search_cards": [
+    {
+      "text": "Add to Compare Samsung Galaxy S25 5G Snapdragon (Navy, 256 GB) 4.6 26,060 Ratings & 2,496 Reviews 12 GB RAM | 256 GB ROM 15.75 cm (6.2 inch) Full HD+ Display 50MP + 10MP + 12MP | 12MP Front Camera 4000 mAh Battery 8 Elite for Galaxy Processor 1 Year Manufactur",
+      "prices_in_card": [
+        "\u20b991,499",
+        "\u20b970,150"
+      ],
+      "href": "/samsung-galaxy-s25-5g-snapdragon-navy-256-gb/p/itm21a6fef66d537?pid=MOBHQCH6WUTZHHBH&lid=LSTMOBHQCH6WUTZHHBHIJDIBU&marketplace=FLIPKART&q=Samsung+Galaxy+S25&store=tyy%2F4io&srno=s_1_3&otracker=search&fm=organic&iid=c0e6"
+    },
+    {
+      "text": "Add to Compare Samsung Galaxy S25 5G Snapdragon (Silver Shadow, 256 GB) 4.6 26,060 Ratings & 2,496 Reviews 12 GB RAM | 256 GB ROM 15.75 cm (6.2 inch) Full HD+ Display 50MP + 10MP + 12MP | 12MP Front Camera 4000 mAh Battery 8 Elite Processor 1 Year Manufacturer",
+      "prices_in_card": [
+        "\u20b991,499",
+        "\u20b970,150"
+      ],
+      "href": "/samsung-galaxy-s25-5g-snapdragon-silver-shadow-256-gb/p/itmfa24ddc3cf130?pid=MOBHQCH6G5YNGNRG&lid=LSTMOBHQCH6G5YNGNRGTAD01W&marketplace=FLIPKART&q=Samsung+Galaxy+S25&store=tyy%2F4io&srno=s_1_7&otracker=search&fm=organic"
+    },
+    {
+      "text": "Add to Compare Samsung Galaxy S25 5G Snapdragon (Icyblue, 256 GB) 4.6 26,060 Ratings & 2,496 Reviews 12 GB RAM | 256 GB ROM 15.75 cm (6.2 inch) Full HD+ Display 50MP + 10MP + 12MP | 12MP Front Camera 4000 mAh Battery 8 Elite for Galaxy Processor 1 Year Manufac",
+      "prices_in_card": [
+        "\u20b991,499",
+        "\u20b970,150"
+      ],
+      "href": "/samsung-galaxy-s25-5g-snapdragon-icyblue-256-gb/p/itmb4ce5781b8a3b?pid=MOBHQCH6HGPPR9JS&lid=LSTMOBHQCH6HGPPR9JSIOXPZ6&marketplace=FLIPKART&q=Samsung+Galaxy+S25&store=tyy%2F4io&srno=s_1_8&otracker=search&fm=organic&iid=c"
+    },
+    {
+      "text": "Add to Compare Samsung Galaxy S25 Ultra 5G (Titanium Black, 256 GB) 4.6 6,827 Ratings & 626 Reviews 12 GB RAM | 256 GB ROM 17.53 cm (6.9 inch) Quad HD+ Display 200MP + 50MP + 50MP + 10MP | 12MP Front Camera 5000 mAh Battery 8 Elite for Galaxy Processor 1 Year ",
+      "prices_in_card": [
+        "\u20b988,365",
+        "\u20b963,000"
+      ],
+      "href": "/samsung-galaxy-s25-ultra-5g-titanium-black-256-gb/p/itm09d676ceb930d?pid=MOBH8K8UVNGVNGKN&lid=LSTMOBH8K8UVNGVNGKNCSV3GZ&marketplace=FLIPKART&q=Samsung+Galaxy+S25&store=tyy%2F4io&srno=s_1_11&otracker=search&fm=organic&ii"
+    }
+  ],
+  "flipkart_product": {
+    "url": "https://www.flipkart.com/samsung-galaxy-s25-5g-snapdragon-navy-256-gb/p/itm21a6fef66d537?pid=MOBHQCH6WUTZHHBH&lid=LSTMOBHQCH6WUTZHHBHIJDIBU&marketplace=FLIPKART&q=Samsung+Galaxy+S25&store=tyy%2F4io&srno=s_1_3&otracker=search&fm=organic&iid=c0e6",
+    "status": 200,
+    "json_ld": [
+      "[{\"name\":\"Samsung Galaxy S25 5G Snapdragon (Navy, 256 GB)\",\"description\":\"Buy Samsung Galaxy S25 5G online at best price with offers in India. Samsung Galaxy S25 5G Snapdragon (Navy, 256 GB) features and specifications include 12 GB RAM, 256 GB ROM, 4000 mAh Battery, 50 MP back camera and 12 MP front camera. Compare Galaxy S25 5G by price and performance to shop at Flipkart\",\"image\":[\"https://rukmini1.flixcart.com/image/1500/1500/xif0q/mobile/s/a/7/-original-imahrkn2ecbgzzqt.jpeg?q=70\",\"https://rukmini1.flixcart.com/image/1500/1500/xif0q/mobile/d/k/f/-original-imahrsscfzynxfww.jpeg?q=70\",\"https://rukmini1.flixcart.com/image/1500/1500/xif0q/mobile/o/m/n/-original-imahrkfukc2vhwpz.jpeg?q=70\",\"https://rukmini1.flixcart.com/image/1500/1500/xif0q/mobile/z/r/y/-original-imahrkfuhzdcuv7u.jpeg?q=70\",\"https://rukmini1.flixcart.com/image/1500/1500/xif0q/mobile/d/v/i/-original-imahrkfunchumegb.jpeg?q=70\"],\"sku\":\"MOBHQCH6WUTZHHBH\",\"color\":\"Navy\",\"category\":\"mobile\",\"aggregateRating\":{\"ratingValue\":4.6,\"reviewCount\":2496,\"ratingCount\":26060,\"@type\":\"AggregateRating\"},\"brand\":{\"name\":\"Samsung\",\"@type\":\"Brand\"},\"offers\":{\"price\":91499,\"priceCurrency\":\"INR\",\"availability\":\"https://schema.org/InSto"
+    ],
+    "prices": [
+      "\u20b981,499",
+      "\u20b991,499",
+      "\u20b991,499",
+      "\u20b9299",
+      "\u20b987,499",
+      "\u20b987,499",
+      "\u20b97,625",
+      "\u20b991,499"
+    ]
+  },
+  "vijay_sales": {
+    "status": 200,
+    "scripts": [
+      "/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-senseianalytics.lc-49e6d41c8cee1efd0a6a18f0a2645dbb-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-stalwartcore.lc-b274cf05345ed14c6a6e351cefbfc26c-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-stalwartCore.lc-d41d8cd98f00b204e9800998ecf8427e-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-stalwartapi.lc-b46c4909eb7e7bcdbb58cff5e8310f79-lc.min.js",
+      "/etc.clientlibs/clientlibs/granite/jquery/granite/csrf.lc-652a558c3774088b61b0530c184710d1-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-stalwartApi.lc-d41d8cd98f00b204e9800998ecf8427e-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-stalwartecom.lc-3d3dd48900f28191145dbc6e6cd5bc19-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-stalwartEcom.lc-d41d8cd98f00b204e9800998ecf8427e-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-common.lc-1eedd9f9943bc2e7e9c6e7548c25f29d-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-cartmodule.lc-b4ed206924dcfa494213af0cf8ecd8a1-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-homepage.lc-55dfd6ad010b27c2756b5d45ddb83829-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-otp.lc-52af89404441247bf58ffeea03dcb8d7-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs/clientlib-splide.lc-d41d8cd98f00b204e9800998ecf8427e-lc.min.js",
+      "/etc.clientlibs/vijaysaleswebsite/clientlibs-vendor/clientlib-swiper.lc-1455397cf6eb4cf357830931376fdf6b-lc.min.js"
+    ],
+    "api_like": [
+      "https://www.vijaysales.com/search"
+    ],
+    "snippet": "Search Results Home Search Results No products to display. Copyright 2024, Vijay Sales Website. All rights reserved. 345 Park Avenue, San Jose, CA 95110-2704, USA"
+  }
+}
