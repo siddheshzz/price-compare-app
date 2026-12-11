@@ -5,7 +5,7 @@ If Amazon blocks us, it prints 'blocked' — we stop, we do not bypass.
 """
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
-os.environ.setdefault("DATABASE_URL", "sqlite:///./price_compare.db")
+# DATABASE_URL defaults to backend/price_compare.db (see app/database.py)
 
 from app.catalogue import seed_catalogue
 from app.database import SessionLocal, init_db

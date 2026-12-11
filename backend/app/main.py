@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -11,6 +12,8 @@ from .services import record_extraction
 from .validation import Extraction
 
 app = FastAPI(title="Indian Smartphone Price Comparison — POC")
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
+                   allow_methods=["*"], allow_headers=["*"])
 
 init_db()
 _db = SessionLocal()
@@ -118,4 +121,12 @@ def compare(variant_id: int, db: Session = Depends(get_db)):
             "stale": observed < now - timedelta(hours=12),
         })
     rows.sort(key=lambda r: (r["status"] != "accepted", r["price"] is None, r["price"] or 0))
-    return rows
+    # One row per store: lowest valid (accepted) reading wins; marketplace
+    # listings from the same store must not repeat the store in the table.
+    by_store: dict = {}
+    for r in rows:
+        cur = by_store.get(r["store"])
+        if cur is None or (cur["status"] != "accepted" and r["status"] == "accepted"):
+            by_store[r["store"]] = r
+    return sorted(by_store.values(),
+                  key=lambda r: (r["status"] != "accepted", r["price"] is None, r["price"] or 0))
