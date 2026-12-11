@@ -36,6 +36,15 @@ def test_registry_builds_all_adapters_without_network():
         assert callable(adapter.search) and callable(adapter.fetch_product)
 
 
+def test_application_layer_has_no_concrete_retailer_imports():
+    app_root = os.path.join(APP_DIR, "application")
+    for name in os.listdir(app_root):
+        if name.endswith(".py"):
+            for line in open(os.path.join(app_root, name)):
+                if line.startswith(("from ..adapters", "from .adapters", "import app.adapters")):
+                    raise AssertionError(f"application/{name} imports concrete adapters: {line.strip()}")
+
+
 def test_settings_defaults_are_anchored():
     s = Settings.from_env()
     assert s.database_url.startswith("sqlite:///")
