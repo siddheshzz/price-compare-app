@@ -25,4 +25,5 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci --prefix frontend
+      - run: npm run lint --prefix frontend
       - run: npm run build --prefix frontend

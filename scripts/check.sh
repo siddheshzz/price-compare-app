@@ -11,7 +11,8 @@ python3 -m ruff format --check backend/app backend/tests
 echo "== pytest (backend) =="
 python3 -m pytest backend/tests -q
 
-echo "== build (frontend) =="
+echo "== eslint + build (frontend) =="
+npm run lint --prefix frontend
 npm run build --prefix frontend
 
 echo "ALL CHECKS PASSED"

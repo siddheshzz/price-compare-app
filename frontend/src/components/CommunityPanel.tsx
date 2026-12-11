@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { submitCommunity } from "../api/community";
 import { useCommunity } from "../hooks/useCommunity";
+import { COMMUNITY_LABEL, ConsensusOutcome } from "../lib/constants";
 import { fmtTime, inr } from "../lib/format";
 import type { StoreRow } from "../types";
 
@@ -30,7 +31,7 @@ export function CommunityPanel({ variantId, productLabel, stores }: Props) {
         seller: seller || null, in_stock: true,
       });
       setNotice(`Community submission: ${res.status}${res.reason ? ` — ${res.reason}` : ""}` +
-        " (community-reported, not retailer-verified)");
+        ` (${COMMUNITY_LABEL.toLowerCase()}, not retailer-verified)`);
       await reload();
     } catch (err) {
       setNotice(`Submission failed: ${err}`);
@@ -40,7 +41,7 @@ export function CommunityPanel({ variantId, productLabel, stores }: Props) {
   return (
     <>
       <p className="variant-line">Consensus Hybrid for: {productLabel} (pick the variant on the
-        Compare tab). Community-reported — <b>not retailer-verified</b>.</p>
+        Compare tab). {COMMUNITY_LABEL} — <b>not retailer-verified</b>.</p>
       {notice && <p className="notice">{notice}</p>}
       <table>
         <thead><tr><th>Store</th><th>Consensus price</th><th>Observations</th>
@@ -49,7 +50,7 @@ export function CommunityPanel({ variantId, productLabel, stores }: Props) {
           {consensus.map((c) => (
             <tr key={c.store_id}><td>{c.store}</td><td className="price">{inr(c.consensus_price)}</td>
               <td>{c.agreeing} of {c.observations} agree</td><td>{c.confidence}</td>
-              <td>{c.status === "disputed" ? <span className="flag">⚑ disputed</span> : c.status}</td>
+              <td>{c.status === ConsensusOutcome.DISPUTED ? <span className="flag">⚑ disputed</span> : c.status}</td>
               <td>{fmtTime(c.last_reported_at)}</td></tr>
           ))}
           {consensus.length === 0 &&

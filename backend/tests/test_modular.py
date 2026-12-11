@@ -100,6 +100,20 @@ def test_no_magic_domain_strings_outside_constants():
                 )
 
 
+def test_frontend_naming_conventions():
+    """components/*.tsx PascalCase, hooks use*.ts, api/lib camelCase files."""
+    import re
+
+    frontend = os.path.join(APP_DIR, "..", "..", "frontend", "src")
+    for name in os.listdir(os.path.join(frontend, "components")):
+        assert re.fullmatch(r"[A-Z][A-Za-z0-9]*\.tsx", name), f"component {name}"
+    for name in os.listdir(os.path.join(frontend, "hooks")):
+        assert re.fullmatch(r"use[A-Z][A-Za-z0-9]*\.ts", name), f"hook {name}"
+    for folder in ("api", "lib"):
+        for name in os.listdir(os.path.join(frontend, folder)):
+            assert re.fullmatch(r"[a-z][A-Za-z0-9]*\.ts", name), f"{folder}/{name}"
+
+
 def test_settings_defaults_are_anchored():
     s = Settings.from_env()
     assert s.database_url.startswith("sqlite:///")

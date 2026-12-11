@@ -1,3 +1,4 @@
+import { ReadingStatus } from "../lib/constants";
 import { fmtTime, inr } from "../lib/format";
 import type { CompareRow } from "../types";
 import { SourceBadge } from "./SourceBadge";
@@ -24,15 +25,15 @@ export function ComparisonTable({ rows }: { rows: CompareRow[] }) {
         <th>Last checked</th><th>Source</th><th>Seller</th></tr></thead>
       <tbody>
         {rows.map((r, i) => (
-          <tr key={i} className={r.status !== "accepted" ? "dim" : ""}>
+          <tr key={i} className={r.status !== ReadingStatus.ACCEPTED ? "dim" : ""}>
             <td><StoreLink row={r} /></td>
             <td className="price">{inr(r.price)}{r.mrp && r.price
               ? <span className="off"> ({Math.round((1 - r.price / r.mrp) * 100)}% off)</span> : ""}</td>
             <td>{inr(r.mrp)}</td>
-            <td>{r.status === "out_of_stock" ? "Out of stock"
-                : r.status === "unavailable" ? `Unavailable${r.reason ? `: ${r.reason}` : ""}`
+            <td>{r.status === ReadingStatus.OUT_OF_STOCK ? "Out of stock"
+                : r.status === ReadingStatus.UNAVAILABLE ? `Unavailable${r.reason ? `: ${r.reason}` : ""}`
                 : r.in_stock ? "In stock" : "Unknown"}
-              {r.status === "flagged" &&
+              {r.status === ReadingStatus.FLAGGED &&
                 <span className="flag" title={r.reason ?? ""}> ⚑ flagged{r.reason ? `: ${r.reason}` : ""}</span>}
               {r.stale && <span className="stale"> stale (&gt;12h)</span>}</td>
             <td>{fmtTime(r.observed_at)}</td>

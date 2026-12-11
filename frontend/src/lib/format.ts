@@ -1,8 +1,9 @@
+import { SOURCE_LABELS } from "./constants";
+
 export const inr = (n: number | null) => (n == null ? "—" : "₹" + n.toLocaleString("en-IN"));
 
 export function sourceLabel(source: string): string {
-  return { public_api: "API", browser: "Browser", community: "Community",
-           html: "HTML", manual_test: "Test data" }[source] ?? source;
+  return SOURCE_LABELS[source] ?? source;
 }
 
 export function fmtTime(iso: string | null) {
