@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from statistics import median
 
 from ..domain.consensus import EXPIRY, as_utc, compute_consensus, one_vote_per_contributor
+from ..domain.constants import CommunityStatus
 from ..infrastructure.models import CommunitySubmission
 from ..infrastructure.repositories import (CommunityRepository, StoreRepository,
                                            VariantRepository)
@@ -54,18 +55,18 @@ class CommunityService:
         dup = self.submissions.latest_duplicate_candidate(
             variant_id=variant_id, store_id=store_id, price=price, contributor=contributor)
         if dup and as_utc(dup.submitted_at) > now - DUPLICATE_WINDOW:
-            return make("rejected", "duplicate submission")
+            return make(CommunityStatus.REJECTED, "duplicate submission")
 
         ref = variant.reference_price
         if ref and (price < 0.6 * ref or price > 1.1 * ref):
-            return make("rejected", "suspicious price vs reference")
+            return make(CommunityStatus.REJECTED, "suspicious price vs reference")
 
         existing = self.active_submissions(variant_id, store_id, now)
         if len(existing) >= 2:
             med = median([s.price for s in one_vote_per_contributor(existing)])
             if med and (price < 0.6 * med or price > 1.1 * med):
-                return make("rejected", "suspicious price vs consensus median")
-        return make("accepted")
+                return make(CommunityStatus.REJECTED, "suspicious price vs consensus median")
+        return make(CommunityStatus.ACCEPTED)
 
     def consensus_for(self, variant_id, store_id=None, now=None) -> list[dict]:
         now = now or datetime.now(timezone.utc)

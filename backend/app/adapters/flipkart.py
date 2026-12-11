@@ -1,4 +1,4 @@
-"""Flipkart — server-rendered HTML/JSON-LD parser (source="html").
+"""Flipkart — server-rendered HTML/JSON-LD parser (source=SourceType.HTML).
 
 Evidence (M0 + M4 investigation, 2026-12-11): search and product pages return
 200 to a plain httpx GET. Product pages carry a JSON-LD Product whose
@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, quote, urlparse
 from bs4 import BeautifulSoup
 
 from .http import HttpFetcher, fetch_html, parse_inr
+from ..domain.constants import Brand, SourceType, StoreName
 from ..domain.extraction import Extraction
 
 BASE = "https://www.flipkart.com"
@@ -38,12 +39,12 @@ def parse_search_cards(html: str) -> list[Extraction]:
             continue
         text = _clean(a.get_text(" "))
         text = re.sub(r"^Add to Compare\s*", "", text)
-        if "Galaxy" not in text and "iPhone" not in text and "OnePlus" not in text:
+        if not any(brand in text for brand in (Brand.SAMSUNG, Brand.APPLE, Brand.ONEPLUS)):
             continue
         seen.add(pid)
         path = urlparse(href).path
         out.append(Extraction(title=text, price=None, mrp=None, in_stock=None,
-                              seller=None, source="html",
+                              seller=None, source=SourceType.HTML,
                               product_url=f"{BASE}{path}?pid={pid}",
                               external_product_id=pid))
     return out
@@ -105,7 +106,7 @@ def parse_product_html(html: str, url: str) -> Extraction:
     if storage:
         card_price, card_mrp = _variant_card_prices(soup, storage, ram)
     # Variant card and JSON-LD must agree; if they disagree, trust neither
-    # silently — price=None becomes 'unavailable' rather than a wrong price.
+    # silently — price=None yields ReadingStatus.UNAVAILABLE, not a wrong price.
     if card_price is not None and price is not None and card_price != price:
         price = None
     elif card_price is not None:
@@ -118,13 +119,13 @@ def parse_product_html(html: str, url: str) -> Extraction:
             seller = re.split(r"\s{2,}|See other", m.group(1))[0].strip() or None
         break
     if not seller:
-        seller = ((offers.get("seller") or {}).get("name") if isinstance(offers.get("seller"), dict) else None) or "Flipkart"
+        seller = ((offers.get("seller") or {}).get("name") if isinstance(offers.get("seller"), dict) else None) or StoreName.FLIPKART
 
     availability = str(offers.get("availability", ""))
     return Extraction(
         title=title, price=price, mrp=card_mrp,
         in_stock=True if availability.endswith("InStock") else (False if availability else None),
-        seller=seller, source="html", product_url=url,
+        seller=seller, source=SourceType.HTML, product_url=url,
         external_product_id=product.get("sku"))
 
 
@@ -141,8 +142,8 @@ def fetch_product(url: str) -> Extraction:
 
 
 class FlipkartAdapter:
-    """Implements ports.RetailerAdapter for Flipkart (source="html")."""
-    store_name = "Flipkart"
+    """Implements ports.RetailerAdapter for Flipkart (source=SourceType.HTML)."""
+    store_name = StoreName.FLIPKART
 
     def __init__(self, http: HttpFetcher):
         self._http = http

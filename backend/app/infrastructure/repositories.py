@@ -4,6 +4,7 @@ Application services talk to these instead of scattering `db.query(...)`
 calls. Swapping storage later means rewriting only this module.
 """
 from ..domain.consensus import as_utc
+from ..domain.constants import CommunityStatus, ReadingStatus
 from .models import (CommunitySubmission, Listing, Product, Reading, Store,
                      Variant, utcnow)
 
@@ -94,7 +95,7 @@ class ReadingRepository:
 
     def previous_accepted_price(self, listing_id):
         row = (self.db.query(Reading.price)
-               .filter_by(listing_id=listing_id, status="accepted")
+               .filter_by(listing_id=listing_id, status=ReadingStatus.ACCEPTED)
                .filter(Reading.price.isnot(None))
                .order_by(Reading.observed_at.desc()).first())
         return row[0] if row else None
@@ -126,7 +127,7 @@ class CommunityRepository:
                 .order_by(CommunitySubmission.submitted_at.desc()).first())
 
     def accepted(self, variant_id, store_id=None):
-        q = self.db.query(CommunitySubmission).filter_by(variant_id=variant_id, status="accepted")
+        q = self.db.query(CommunitySubmission).filter_by(variant_id=variant_id, status=CommunityStatus.ACCEPTED)
         if store_id:
             q = q.filter_by(store_id=store_id)
         return q.all()
@@ -137,9 +138,9 @@ class CommunityRepository:
 
     def expire_old(self, cutoff):
         changed = False
-        for s in self.db.query(CommunitySubmission).filter_by(status="accepted").all():
+        for s in self.db.query(CommunitySubmission).filter_by(status=CommunityStatus.ACCEPTED).all():
             if as_utc(s.submitted_at) < cutoff:
-                s.status = "expired"
+                s.status = CommunityStatus.EXPIRED
                 changed = True
         if changed:
             self.db.commit()

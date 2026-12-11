@@ -6,6 +6,7 @@ Knows nothing about HTTP frameworks or concrete retailers.
 from datetime import datetime, timedelta, timezone
 
 from ..domain.consensus import as_utc
+from ..domain.constants import ReadingStatus
 from ..domain.extraction import Extraction
 from ..domain.matching import parse_title
 from ..domain.validation import validate
@@ -73,14 +74,14 @@ class PriceService:
                 "observed_at": observed,
                 "stale": observed < now - timedelta(hours=12),
             })
-        rows.sort(key=lambda r: (r["status"] != "accepted", r["price"] is None, r["price"] or 0))
+        rows.sort(key=lambda r: (r["status"] != ReadingStatus.ACCEPTED, r["price"] is None, r["price"] or 0))
         by_store: dict = {}
         for r in rows:  # marketplace listings of one store must not repeat it
             cur = by_store.get(r["store"])
-            if cur is None or (cur["status"] != "accepted" and r["status"] == "accepted"):
+            if cur is None or (cur["status"] != ReadingStatus.ACCEPTED and r["status"] == ReadingStatus.ACCEPTED):
                 by_store[r["store"]] = r
         return sorted(by_store.values(),
-                      key=lambda r: (r["status"] != "accepted", r["price"] is None, r["price"] or 0))
+                      key=lambda r: (r["status"] != ReadingStatus.ACCEPTED, r["price"] is None, r["price"] or 0))
 
 
 # --- module-level convenience wrappers (back-compat for older callers) ---

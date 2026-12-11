@@ -6,23 +6,24 @@ RAM is set only where actually observed in real titles during M0
 never invented. reference_price is None until a real MRP is observed
 for that variant; anomaly checks are skipped without one.
 """
+from ..domain.constants import AcquisitionMethod, Brand, Model, StoreName
 from ..infrastructure.models import Product, Store, Variant
 
 # (brand, model, ram_gb_or_None, [storage_gb, ...])
 PRODUCTS = [
-    ("Samsung", "Galaxy S25", 12, [128, 256, 512]),
-    ("Samsung", "Galaxy S25 Ultra", 12, [256, 512, 1024]),
-    ("OnePlus", "OnePlus 15", None, [256, 512]),
-    ("Apple", "iPhone 18 Pro", None, [256, 512, 1024, 2048]),
-    ("Apple", "iPhone 18 Pro Max", None, [256, 512, 1024, 2048]),
+    (Brand.SAMSUNG, Model.GALAXY_S25, 12, [128, 256, 512]),
+    (Brand.SAMSUNG, Model.GALAXY_S25_ULTRA, 12, [256, 512, 1024]),
+    (Brand.ONEPLUS, Model.ONEPLUS_15, None, [256, 512]),
+    (Brand.APPLE, Model.IPHONE_18_PRO, None, [256, 512, 1024, 2048]),
+    (Brand.APPLE, Model.IPHONE_18_PRO_MAX, None, [256, 512, 1024, 2048]),
 ]
 
 STORES = [
-    ("Amazon.in", "html", True),
-    ("Flipkart", "html", True),
-    ("Croma", "consensus_only", False),
-    ("Reliance Digital", "consensus_only", False),
-    ("Vijay Sales", "graphql_observed_needs_browser_spike", None),
+    (StoreName.AMAZON_IN, AcquisitionMethod.HTML, True),
+    (StoreName.FLIPKART, AcquisitionMethod.HTML, True),
+    (StoreName.CROMA, AcquisitionMethod.CONSENSUS_ONLY, False),
+    (StoreName.RELIANCE_DIGITAL, AcquisitionMethod.CONSENSUS_ONLY, False),
+    (StoreName.VIJAY_SALES, AcquisitionMethod.GRAPHQL_NEEDS_SPIKE, None),
 ]
 
 

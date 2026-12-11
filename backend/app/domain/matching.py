@@ -1,22 +1,24 @@
 """Title -> (brand, model, storage, RAM, colour) parsing. Pure functions.
 
 Longest/most-specific model first so look-alikes win over the base model:
-"Galaxy S25 Ultra" must never match a plain "Galaxy S25" variant, and
-"iPhone 18 Pro Max" must never match "iPhone 18 Pro".
+the Ultra model must never match a plain base variant, and the Pro Max
+must never match the Pro.
 """
 import re
 from dataclasses import dataclass
 from typing import Optional
 
+from .constants import Brand, Model
+
 MODEL_PATTERNS = [
-    ("Samsung", "Galaxy S25 Ultra", r"Galaxy\s*S25\s*Ultra"),
-    ("Samsung", "Galaxy S25 FE", r"Galaxy\s*S25\s*FE"),
-    ("Samsung", "Galaxy S25 Edge", r"Galaxy\s*S25\s*Edge"),
-    ("Samsung", "Galaxy S25+", r"Galaxy\s*S25\s*\+|Galaxy\s*S25\s*Plus"),
-    ("Samsung", "Galaxy S25", r"Galaxy\s*S25\b"),
-    ("Apple", "iPhone 18 Pro Max", r"iPhone\s*18\s*Pro\s*Max"),
-    ("Apple", "iPhone 18 Pro", r"iPhone\s*18\s*Pro\b"),
-    ("OnePlus", "OnePlus 15", r"OnePlus\s*15\b"),
+    (Brand.SAMSUNG, Model.GALAXY_S25_ULTRA, r"Galaxy\s*S25\s*Ultra"),
+    (Brand.SAMSUNG, Model.GALAXY_S25_FE, r"Galaxy\s*S25\s*FE"),
+    (Brand.SAMSUNG, Model.GALAXY_S25_EDGE, r"Galaxy\s*S25\s*Edge"),
+    (Brand.SAMSUNG, Model.GALAXY_S25_PLUS, r"Galaxy\s*S25\s*\+|Galaxy\s*S25\s*Plus"),
+    (Brand.SAMSUNG, Model.GALAXY_S25, r"Galaxy\s*S25\b"),
+    (Brand.APPLE, Model.IPHONE_18_PRO_MAX, r"iPhone\s*18\s*Pro\s*Max"),
+    (Brand.APPLE, Model.IPHONE_18_PRO, r"iPhone\s*18\s*Pro\b"),
+    (Brand.ONEPLUS, Model.ONEPLUS_15, r"OnePlus\s*15\b"),
 ]
 
 BAD_CONDITION_WORDS = ("refurbished", "renewed", "open box", "open-box", "pre-owned", "used")

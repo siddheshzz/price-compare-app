@@ -3,6 +3,8 @@ from datetime import datetime, timezone
 from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import declarative_base, relationship
 
+from ..domain.constants import CommunityStatus
+
 Base = declarative_base()
 
 
@@ -76,4 +78,5 @@ class CommunitySubmission(Base):
     in_stock = Column(Boolean, default=True)
     contributor = Column(String, nullable=True)  # opaque id, for dedupe (no reputation system in POC)
     submitted_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
-    status = Column(String, nullable=False, default="pending")  # accepted | disputed | rejected | expired
+    # values: domain.constants.CommunityStatus
+    status = Column(String, nullable=False, default=CommunityStatus.PENDING)

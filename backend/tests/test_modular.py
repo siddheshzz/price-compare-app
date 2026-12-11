@@ -45,6 +45,33 @@ def test_application_layer_has_no_concrete_retailer_imports():
                     raise AssertionError(f"application/{name} imports concrete adapters: {line.strip()}")
 
 
+def test_no_magic_domain_strings_outside_constants():
+    """Every status/source/store/brand/model value must come from
+    domain.constants enums — quoted literals elsewhere fail this test."""
+    from app.domain.constants import (AcquisitionMethod, Brand, CommunityStatus,
+                                      Condition, Confidence, ConsensusOutcome,
+                                      HealthStatus, Model, ReadingStatus,
+                                      SourceType, StoreName)
+    forbidden = set()
+    for enum in (ReadingStatus, CommunityStatus, SourceType, StoreName, Brand,
+                 Model, AcquisitionMethod, Condition, ConsensusOutcome,
+                 Confidence, HealthStatus):
+        forbidden.update(m.value for m in enum)
+    constants_path = os.path.join(APP_DIR, "domain", "constants.py")
+    for root, _dirs, files in os.walk(APP_DIR):
+        for name in files:
+            if not name.endswith(".py"):
+                continue
+            path = os.path.join(root, name)
+            if path == constants_path:
+                continue
+            # OpenAPI tags / route paths are presentation labels, not domain values.
+            src = "\n".join(l for l in open(path).read().splitlines() if "tags=" not in l)
+            for value in forbidden:
+                assert f'"{value}"' not in src and f"'{value}'" not in src, \
+                    f"{os.path.relpath(path, APP_DIR)} hardcodes {value!r}; use domain.constants"
+
+
 def test_settings_defaults_are_anchored():
     s = Settings.from_env()
     assert s.database_url.startswith("sqlite:///")

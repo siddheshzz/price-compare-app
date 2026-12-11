@@ -1,4 +1,4 @@
-"""Amazon.in — server-rendered HTML parser (source="html").
+"""Amazon.in — server-rendered HTML parser (source=SourceType.HTML).
 
 Evidence (M0, 2026-12-11): search pages and /dp/ product pages return 200 to a
 plain httpx GET; prices live in `.a-price .a-offscreen`. No public price API
@@ -12,6 +12,7 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 from .http import HttpFetcher, fetch_html, parse_inr
+from ..domain.constants import SourceType, StoreName
 from ..domain.extraction import Extraction
 
 BASE = "https://www.amazon.in"
@@ -46,7 +47,7 @@ def parse_search_cards(html: str) -> list[Extraction]:
             mrp = parse_inr(strikethrough.get_text()) or mrp
         out.append(Extraction(
             title=title, price=price, mrp=mrp, in_stock=True if price else None,
-            seller=None, source="html", product_url=url, external_product_id=asin))
+            seller=None, source=SourceType.HTML, product_url=url, external_product_id=asin))
     return out
 
 
@@ -71,7 +72,7 @@ def parse_product_html(html: str, url: str) -> Extraction:
         title=text("#productTitle") or "",
         price=price, mrp=mrp,
         in_stock=("in stock" in availability.lower()) if availability else None,
-        seller=seller, source="html", product_url=url,
+        seller=seller, source=SourceType.HTML, product_url=url,
         external_product_id=asin_m.group(1) if asin_m else None)
 
 
@@ -88,8 +89,8 @@ def fetch_product(url: str) -> Extraction:
 
 
 class AmazonAdapter:
-    """Implements ports.RetailerAdapter for Amazon.in (source="html")."""
-    store_name = "Amazon.in"
+    """Implements ports.RetailerAdapter for Amazon.in (source=SourceType.HTML)."""
+    store_name = StoreName.AMAZON_IN
 
     def __init__(self, http: HttpFetcher):
         self._http = http

@@ -2,6 +2,8 @@
 beyond explicit mapping here/in the router."""
 from pydantic import BaseModel, Field
 
+from ..domain.constants import Condition, SourceType
+
 
 class ReadingIn(BaseModel):
     title: str
@@ -9,8 +11,8 @@ class ReadingIn(BaseModel):
     mrp: int | None = None
     in_stock: bool | None = None
     seller: str | None = None
-    condition: str = "new"
-    source: str = "manual_test"
+    condition: str = Condition.NEW
+    source: str = SourceType.MANUAL_TEST
     store: str = Field(description="retailer name, e.g. Amazon.in")
     product_url: str = ""
     external_product_id: str | None = None
