@@ -1,0 +1,243 @@
+{
+ "data": {
+  "productList": [
+   {
+    "discountRate": 4,
+    "redCoinsAmount": {},
+    "canUseRedCoins": false,
+    "skuList": [
+     {
+      "hasStock": true,
+      "discountRate": 4,
+      "publishTime": 1763042640000,
+      "redCoinsAmount": {},
+      "canUseRedCoins": false,
+      "masterSku": false,
+      "color": {
+       "skuImageUrl": "https://image01-in.oneplus.net/media/202511/06/f96761005541e8715f92bda23561aa89.png",
+       "attrCode": "AT00000910",
+       "attrTitle": "Color",
+       "optCode": "A124152",
+       "imageUrl": "https://image01-in.oneplus.net/media/202511/06/bde84d96c65bbeb1f0baa802b43d5147.png",
+       "optLabel": "Sand Storm"
+      },
+      "originalPrice": 89999,
+      "salePrice": 89999,
+      "lowStock": false,
+      "saleStatus": 1,
+      "imageAlt": "Modern smartphone with sleek silver design and large display featuring the text \"Never Settle\".",
+      "primeImageUrl": "https://image01-in.oneplus.net/media/202511/06/f96761005541e8715f92bda23561aa89.png",
+      "hasGift": false,
+      "newProduct": false,
+      "skuName": "OnePlus 15 CPH2745 India 12 GB RAM 256 GB ROM Sand Storm IN",
+      "nowPrice": 85999,
+      "rom": {
+       "skuImageUrl": "",
+       "attrCode": "AT00001110",
+       "attrTitle": "Storage",
+       "optCode": "A123307",
+       "imageUrl": "",
+       "optLabel": "12 GB RAM + 256 GB ROM"
+      },
+      "outStock": false,
+      "skuCode": "5011116579"
+     },
+     {
+      "hasStock": true,
+      "discountRate": 4,
+      "publishTime": 1763042640000,
+      "redCoinsAmount": {},
+      "canUseRedCoins": false,
+      "masterSku": false,
+      "color": {
+       "skuImageUrl": "https://image01-in.oneplus.net/media/202511/06/338f5a8201e50d91d5d544ec1116ee18.png",
+       "attrCode": "AT00000910",
+       "attrTitle": "Color",
+       "optCode": "A124153",
+       "imageUrl": "https://image01-in.oneplus.net/media/202511/06/76e5fc859141cd2752a70e70e5d9ac47.png",
+       "optLabel": "Infinite Black"
+      },
+      "originalPrice": 89999,
+      "salePrice": 89999,
+      "lowStock": false,
+      "saleStatus": 1,
+      "imageAlt": "Black rectangular smartphone with multiple cameras and \"Never Settle\" displayed on the screen.",
+      "primeImageUrl": "https://image01-in.oneplus.net/media/202511/06/338f5a8201e50d91d5d544ec1116ee18.png",
+      "hasGift": false,
+      "newProduct": false,
+      "skuName": "OnePlus 15 CPH2745 India 12 GB RAM 256 GB ROM Infinite Black IN",
+      "nowPrice": 85999,
+      "rom": {
+       "skuImageUrl": "",
+       "attrCode": "AT00001110",
+       "attrTitle": "Storage",
+       "optCode": "A123307",
+       "imageUrl": "",
+       "optLabel": "12 GB RAM + 256 GB ROM"
+      },
+      "outStock": false,
+      "skuCode": "5011116576"
+     },
+     {
+      "hasStock": false,
+      "discountRate": 4,
+      "publishTime": 1763042640000,
+      "redCoinsAmount": {},
+      "canUseRedCoins": false,
+      "masterSku": false,
+      "color": {
+       "skuImageUrl": "https://image01-in.oneplus.net/media/202511/06/84bee93e851c33f9ea027b2ddd51c2b9.png",
+       "attrCode": "AT00000910",
+       "attrTitle": "Color",
+       "optCode": "A124154",
+       "imageUrl": "https://image01-in.oneplus.net/media/202511/06/38aa52b9d942aa3c7ebea13ca2c8018b.png",
+       "optLabel": "Ultra Violet"
+      },
+      "originalPrice": 89999,
+      "salePrice": 89999,
+      "lowStock": true,
+      "saleStatus": 1,
+      "imageAlt": "Sleek white OnePlus smartphone with stylish purple display showcasing the \"Never Settle\" branding.",
+      "primeImageUrl": "https://image01-in.oneplus.net/media/202511/06/84bee93e851c33f9ea027b2ddd51c2b9.png",
+      "hasGift": false,
+      "newProduct": false,
+      "skuName": "OnePlus 15 CPH2745 India 12 GB RAM 256 GB ROM Ultra Violet IN",
+      "nowPrice": 85999,
+      "rom": {
+       "skuImageUrl": "",
+       "attrCode": "AT00001110",
+       "attrTitle": "Storage",
+       "optCode": "A123307",
+       "imageUrl": "",
+       "optLabel": "12 GB RAM + 256 GB ROM"
+      },
+      "outStock": true,
+      "skuCode": "5011116575"
+     },
+     {
+      "hasStock": false,
+      "discountRate": 3,
+      "publishTime": 1763042640000,
+      "redCoinsAmount": {},
+      "canUseRedCoins": false,
+      "masterSku": false,
+      "color": {
+       "skuImageUrl": "https://image01-in.oneplus.net/media/202511/06/f96761005541e8715f92bda23561aa89.png",
+       "attrCode": "AT00000910",
+       "attrTitle": "Color",
+       "optCode": "A124152",
+       "imageUrl": "https://image01-in.oneplus.net/media/202511/06/bde84d96c65bbeb1f0baa802b43d5147.png",
+       "optLabel": "Sand Storm"
+      },
+      "originalPrice": 96999,
+      "salePrice": 96999,
+      "lowStock": true,
+      "saleStatus": 1,
+      "imageAlt": "Modern smartphone with sleek silver design and large display featuring the text \"Never Settle\".",
+      "primeImageUrl": "https://image01-in.oneplus.net/media/202511/06/f96761005541e8715f92bda23561aa89.png",
+      "hasGift": false,
+      "newProduct": false,
+      "skuName": "OnePlus 15 CPH2745 India 16 GB RAM 512 GB ROM Sand Storm IN",
+      "nowPrice": 93999,
+      "rom": {
+       "skuImageUrl": "",
+       "attrCode": "AT00001110",
+       "attrTitle": "Storage",
+       "optCode": "A123308",
+       "imageUrl": "",
+       "optLabel": "16 GB RAM + 512 GB ROM"
+      },
+      "outStock": true,
+      "skuCode": "5011116574"
+     },
+     {
+      "hasStock": false,
+      "discountRate": 3,
+      "publishTime": 1763042640000,
+      "redCoinsAmount": {},
+      "canUseRedCoins": false,
+      "masterSku": false,
+      "color": {
+       "skuImageUrl": "https://image01-in.oneplus.net/media/202511/06/338f5a8201e50d91d5d544ec1116ee18.png",
+       "attrCode": "AT00000910",
+       "attrTitle": "Color",
+       "optCode": "A124153",
+       "imageUrl": "https://image01-in.oneplus.net/media/202511/06/76e5fc859141cd2752a70e70e5d9ac47.png",
+       "optLabel": "Infinite Black"
+      },
+      "originalPrice": 96999,
+      "salePrice": 96999,
+      "lowStock": true,
+      "saleStatus": 1,
+      "imageAlt": "Black rectangular smartphone with multiple cameras and \"Never Settle\" displayed on the screen.",
+      "primeImageUrl": "https://image01-in.oneplus.net/media/202511/06/338f5a8201e50d91d5d544ec1116ee18.png",
+      "hasGift": false,
+      "newProduct": false,
+      "skuName": "OnePlus 15 CPH2745 India 16 GB RAM 512 GB Infinite Black IN",
+      "nowPrice": 93999,
+      "rom": {
+       "skuImageUrl": "",
+       "attrCode": "AT00001110",
+       "attrTitle": "Storage",
+       "optCode": "A123308",
+       "imageUrl": "",
+       "optLabel": "16 GB RAM + 512 GB ROM"
+      },
+      "outStock": true,
+      "skuCode": "5011116580"
+     }
+    ],
+    "originalPrice": 89999,
+    "originalPriceRange": true,
+    "originPrice": "89999",
+    "productName": "OnePlus 15",
+    "topSet": false,
+    "nowPrice": 85999,
+    "colorStyleImgs": [
+     {
+      "optCode": "A124152",
+      "imageUrl": "https://image01-in.oneplus.net/media/202511/06/bde84d96c65bbeb1f0baa802b43d5147.png",
+      "optLabel": "Sand Storm",
+      "imageAlt": "Modern smartphone with sleek silver design and large display featuring the text \"Never Settle\"."
+     },
+     {
+      "optCode": "A124153",
+      "imageUrl": "https://image01-in.oneplus.net/media/202511/06/76e5fc859141cd2752a70e70e5d9ac47.png",
+      "optLabel": "Infinite Black",
+      "imageAlt": "Black rectangular smartphone with multiple cameras and \"Never Settle\" displayed on the screen."
+     },
+     {
+      "optCode": "A124154",
+      "imageUrl": "https://image01-in.oneplus.net/media/202511/06/38aa52b9d942aa3c7ebea13ca2c8018b.png",
+      "optLabel": "Ultra Violet",
+      "imageAlt": "Sleek white OnePlus smartphone with stylish purple display showcasing the \"Never Settle\" branding."
+     }
+    ],
+    "nowPriceRange": true,
+    "salePriceRange": true,
+    "nowPriceTag": "From \u20b985999",
+    "lowestNowPriceSkuCode": "5011116579",
+    "hasStock": true,
+    "isPreSell": false,
+    "productDisplayType": 3,
+    "publishTime": 1763042640000,
+    "discountRateTag": "4% OFF",
+    "salePrice": 89999,
+    "discountRange": true,
+    "currencySymbol": "\u20b9",
+    "saleStatus": 1,
+    "primeImageUrl": "https://image01-in.oneplus.net/media/202511/06/f96761005541e8715f92bda23561aa89.png",
+    "hasGift": false,
+    "newProduct": false,
+    "productDetailUrl": "https://www.oneplus.in/oneplus-15",
+    "productCode": "P1120174",
+    "productMediaUrl": "https://image01-in.oneplus.net/media/202511/06/f96761005541e8715f92bda23561aa89.png",
+    "comingSoon": false,
+    "haveGift": false,
+    "productUrl": "https://www.oneplus.in/15",
+    "outStock": false,
+    "hasMultiSkuPrice": 1
+   }
+  ]
+ }
+}

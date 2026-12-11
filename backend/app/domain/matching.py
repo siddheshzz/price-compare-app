@@ -21,7 +21,37 @@ MODEL_PATTERNS = [
     (Brand.ONEPLUS, Model.ONEPLUS_15, r"OnePlus\s*15\b"),
 ]
 
-BAD_CONDITION_WORDS = ("refurbished", "renewed", "open box", "open-box", "pre-owned", "used")
+BAD_CONDITION_WORDS = (
+    "refurbished",
+    "renewed",
+    "re-newed",
+    "open box",
+    "open-box",
+    "display unit",
+    "pre-owned",
+    "used",
+)
+
+# Accessories must never be recorded as phones (cases/covers/films appear in
+# almost every retailer's search results for a phone model query).
+ACCESSORY_WORDS = (
+    "case",
+    "cover",
+    "tempered",
+    "protector",
+    "screen guard",
+    "film",
+    "charger",
+    "cable",
+    "pouch",
+    "stand",
+    "holder",
+    "lens",
+    "skin",
+    "decal",
+    "back panel",
+    "bumper",
+)
 
 
 @dataclass

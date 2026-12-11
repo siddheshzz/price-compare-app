@@ -59,8 +59,17 @@ class DiscoveryService:
                             extractions = fetch_all(card.product_url) or [card]
                             summary["product_pages_fetched"] += 1
                     else:
-                        extractions = [adapter.fetch_product(card.product_url)]
+                        fetched = adapter.fetch_product(card.product_url)
                         summary["product_pages_fetched"] += 1
+                        # Prefer the fetched page only when it is the SAME
+                        # variant as the card; otherwise (empty/multi-variant
+                        # pages) keep the card observation.
+                        card_variant = self.prices.find_variant(parse_title(card.title))
+                        fetched_variant = self.prices.find_variant(parse_title(fetched.title))
+                        if fetched_variant is not None and fetched_variant.id == (
+                            card_variant.id if card_variant else None
+                        ):
+                            extractions = [fetched]
                 except RetailerBlocked:
                     extractions = [card]  # fall back to the search-card observation
             for extraction in extractions:

@@ -1,0 +1,638 @@
+{
+ "searchresult": [
+  {
+   "ussid": "125777GRS25MCLR",
+   "brandname": "GRIPP",
+   "productId": "MP000000028379182",
+   "productname": "Gripp Clear Mag-Safe Case for Samsung Galaxy S25 (6.2\") 2025 - Clear",
+   "imageURL": "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379182_437Wx649H_202509181354361.jpeg",
+   "productCategoryType": "Electronics",
+   "compareProductType": "MSH1222101",
+   "styleCode": "MP000000028379182",
+   "galleryImagesList": [
+    {
+     "galleryImages": [
+      {
+       "key": "product",
+       "value": "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379182_437Wx649H_202509181354361.jpeg"
+      }
+     ],
+     "mediaType": "Image"
+    }
+   ],
+   "inStockFlag": true,
+   "isOfferExisting": false,
+   "discountPercent": "25",
+   "cumulativeStockLevel": true,
+   "price": {
+    "isRange": false,
+    "sellingPrice": {
+     "currencyIso": "INR",
+     "formattedValue": "\u20b91490.00",
+     "doubleValue": 1490.0,
+     "formattedValueNoDecimal": "\u20b91490",
+     "commaFormattedValue": "\u20b91,490.00",
+     "commaFormattedValueNoDecimal": "\u20b91,490",
+     "currencySymbol": "\u20b9"
+    },
+    "mrpPrice": {
+     "currencyIso": "INR",
+     "formattedValue": "\u20b91990.00",
+     "doubleValue": 1990.0,
+     "formattedValueNoDecimal": "\u20b91990",
+     "commaFormattedValue": "\u20b91,990.00",
+     "commaFormattedValueNoDecimal": "\u20b91,990",
+     "currencySymbol": "\u20b9"
+    }
+   },
+   "onlineExclusive": false,
+   "totalNoOfReviews": 0,
+   "ratingCount": 0,
+   "webURL": "/gripp-clear-magsafe-case-for-samsung-galaxy-s25-62-2025-clear/p-mp000000028379182",
+   "orgProductCode": "MP000000028379182",
+   "showExchangeTag": false,
+   "exchangeOfferAvailable": false,
+   "productTitle": "Gripp Clear Mag-Safe Case for Samsung Galaxy S25 (6.2\") 2025 - Clear",
+   "displayRatingReview": true,
+   "categoryHierarchy": [
+    {
+     "L1": "MSH12"
+    },
+    {
+     "L2": "MSH1222"
+    },
+    {
+     "L3": "MSH1222101"
+    }
+   ],
+   "cutsizeFlag": false,
+   "compareEnabled": "false",
+   "productNudgeMessage": [],
+   "baseProductId": "MP000000028379182",
+   "productColor": "Default",
+   "productTagsList": [],
+   "productImages": [
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379182_437Wx649H_202509181354361.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379182_437Wx649H_202509181354332.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379182_437Wx649H_202509181354113.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379182_437Wx649H_202509181354224.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379182_437Wx649H_202509181354385.jpeg"
+   ],
+   "similarProductsFlag": false,
+   "isAd": false
+  },
+  {
+   "ussid": "125777GRS25ETG3D",
+   "brandname": "GRIPP",
+   "productId": "MP000000028402730",
+   "productname": "GRIPP 3D Tempered Glass Screen Protector for Samsung Galaxy S25 Edge (6.7\")",
+   "imageURL": "//img.tatacliq.com/images/i27//437Wx649H/MP000000028402730_437Wx649H_202509201538531.jpeg",
+   "productCategoryType": "Electronics",
+   "compareProductType": "MSH1222104",
+   "styleCode": "MP000000028402730",
+   "galleryImagesList": [
+    {
+     "galleryImages": [
+      {
+       "key": "product",
+       "value": "//img.tatacliq.com/images/i27//437Wx649H/MP000000028402730_437Wx649H_202509201538531.jpeg"
+      }
+     ],
+     "mediaType": "Image"
+    }
+   ],
+   "inStockFlag": true,
+   "isOfferExisting": false,
+   "discountPercent": "25",
+   "cumulativeStockLevel": true,
+   "price": {
+    "isRange": false,
+    "sellingPrice": {
+     "currencyIso": "INR",
+     "formattedValue": "\u20b92009.00",
+     "doubleValue": 2009.0,
+     "formattedValueNoDecimal": "\u20b92009",
+     "commaFormattedValue": "\u20b92,009.00",
+     "commaFormattedValueNoDecimal": "\u20b92,009",
+     "currencySymbol": "\u20b9"
+    },
+    "mrpPrice": {
+     "currencyIso": "INR",
+     "formattedValue": "\u20b92690.00",
+     "doubleValue": 2690.0,
+     "formattedValueNoDecimal": "\u20b92690",
+     "commaFormattedValue": "\u20b92,690.00",
+     "commaFormattedValueNoDecimal": "\u20b92,690",
+     "currencySymbol": "\u20b9"
+    }
+   },
+   "onlineExclusive": false,
+   "totalNoOfReviews": 0,
+   "ratingCount": 0,
+   "webURL": "/gripp-3d-tempered-glass-screen-protector-for-samsung-galaxy-s25-edge-67/p-mp000000028402730",
+   "orgProductCode": "MP000000028402730",
+   "showExchangeTag": false,
+   "exchangeOfferAvailable": false,
+   "productTitle": "GRIPP 3D Tempered Glass Screen Protector for Samsung Galaxy S25 Edge (6.7\")",
+   "displayRatingReview": true,
+   "categoryHierarchy": [
+    {
+     "L1": "MSH12"
+    },
+    {
+     "L2": "MSH1222"
+    },
+    {
+     "L3": "MSH1222104"
+    }
+   ],
+   "cutsizeFlag": false,
+   "compareEnabled": "false",
+   "productNudgeMessage": [],
+   "baseProductId": "MP000000028402730",
+   "productColor": "Default",
+   "productTagsList": [],
+   "productImages": [
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028402730_437Wx649H_202509201538531.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028402730_437Wx649H_202509201538562.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028402730_437Wx649H_202509201538553.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028402730_437Wx649H_202509201538524.jpeg"
+   ],
+   "similarProductsFlag": false,
+   "isAd": false
+  },
+  {
+   "ussid": "125777GRS25UMCLR",
+   "brandname": "GRIPP",
+   "productId": "MP000000028379226",
+   "productname": "Gripp Clear Mag-Safe Case for Samsung Galaxy S25 Ultra (6.9\") 2025 - Clear",
+   "imageURL": "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379226_437Wx649H_202509181356221.jpeg",
+   "productCategoryType": "Electronics",
+   "compareProductType": "MSH1222101",
+   "styleCode": "MP000000028379226",
+   "galleryImagesList": [
+    {
+     "galleryImages": [
+      {
+       "key": "product",
+       "value": "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379226_437Wx649H_202509181356221.jpeg"
+      }
+     ],
+     "mediaType": "Image"
+    }
+   ],
+   "inStockFlag": true,
+   "isOfferExisting": false,
+   "discountPercent": "25",
+   "cumulativeStockLevel": true,
+   "price": {
+    "isRange": false,
+    "sellingPrice": {
+     "currencyIso": "INR",
+     "formattedValue": "\u20b91490.00",
+     "doubleValue": 1490.0,
+     "formattedValueNoDecimal": "\u20b91490",
+     "commaFormattedValue": "\u20b91,490.00",
+     "commaFormattedValueNoDecimal": "\u20b91,490",
+     "currencySymbol": "\u20b9"
+    },
+    "mrpPrice": {
+     "currencyIso": "INR",
+     "formattedValue": "\u20b91990.00",
+     "doubleValue": 1990.0,
+     "formattedValueNoDecimal": "\u20b91990",
+     "commaFormattedValue": "\u20b91,990.00",
+     "commaFormattedValueNoDecimal": "\u20b91,990",
+     "currencySymbol": "\u20b9"
+    }
+   },
+   "onlineExclusive": false,
+   "averageRating": 1.0,
+   "totalNoOfReviews": 0,
+   "ratingCount": 1,
+   "webURL": "/gripp-clear-magsafe-case-for-samsung-galaxy-s25-ultra-69-2025-clear/p-mp000000028379226",
+   "reviewUrl": "/gripp-clear-magsafe-case-for-samsung-galaxy-s25-ultra-69-2025-clear/p-mp000000028379226/product-reviews",
+   "orgProductCode": "MP000000028379226",
+   "showExchangeTag": false,
+   "exchangeOfferAvailable": false,
+   "productTitle": "Gripp Clear Mag-Safe Case for Samsung Galaxy S25 Ultra (6.9\") 2025 - Clear",
+   "displayRatingReview": true,
+   "categoryHierarchy": [
+    {
+     "L1": "MSH12"
+    },
+    {
+     "L2": "MSH1222"
+    },
+    {
+     "L3": "MSH1222101"
+    }
+   ],
+   "cutsizeFlag": false,
+   "compareEnabled": "false",
+   "productNudgeMessage": [],
+   "baseProductId": "MP000000028379226",
+   "productColor": "Default",
+   "productTagsList": [],
+   "productImages": [
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379226_437Wx649H_202509181356221.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379226_437Wx649H_202509181356132.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379226_437Wx649H_202509181356043.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379226_437Wx649H_202509181356344.jpeg",
+    "//img.tatacliq.com/images/i27//437Wx649H/MP000000028379226_437Wx649H_202509181356095.jpeg"
+   ],
+   "similarProductsFlag": false,
+   "isAd": false
+  }
+ ],
+ "facetdata": [
+  {
+   "name": "Brand",
+   "key": "brand",
+   "multiSelect": true,
+   "values": [
+    {
+     "name": "GRIPP",
+     "count": 16,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Abrand%3AMBH12B12097",
+     "selected": false,
+     "value": "MBH12B12097"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "popularValues": []
+  },
+  {
+   "name": "Price",
+   "key": "price",
+   "multiSelect": true,
+   "values": [
+    {
+     "name": "\u20b90-\u20b91,000",
+     "count": 4,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Aprice%3A%25E2%2582%25B90-%25E2%2582%25B91%252C000",
+     "selected": false,
+     "value": "\u20b90-\u20b91,000"
+    },
+    {
+     "name": "\u20b91,001-\u20b92,000",
+     "count": 9,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Aprice%3A%25E2%2582%25B91%252C001-%25E2%2582%25B92%252C000",
+     "selected": false,
+     "value": "\u20b91,001-\u20b92,000"
+    },
+    {
+     "name": "\u20b92,001-\u20b95,000",
+     "count": 3,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Aprice%3A%25E2%2582%25B92%252C001-%25E2%2582%25B95%252C000",
+     "selected": false,
+     "value": "\u20b92,001-\u20b95,000"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "rangeApplied": false,
+   "minPossiblePrice": 959.0,
+   "maxPossiblePrice": 2009.0,
+   "popularValues": []
+  },
+  {
+   "name": "Discount",
+   "key": "discountFlag",
+   "multiSelect": true,
+   "values": [
+    {
+     "name": "10% - 30%",
+     "count": 16,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3AdiscountFlag%3A10%2525%2B-%2B30%2525",
+     "selected": false,
+     "value": "10% - 30%"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "popularValues": []
+  },
+  {
+   "name": "Colour",
+   "key": "colour",
+   "multiSelect": true,
+   "values": [
+    {
+     "name": "Black",
+     "count": 2,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3ABlack_000000",
+     "selected": false,
+     "value": "Black_000000",
+     "hexColor": "#000000"
+    },
+    {
+     "name": "Blue",
+     "count": 2,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3ABlue_0000FF",
+     "selected": false,
+     "value": "Blue_0000FF",
+     "hexColor": "#0000FF"
+    },
+    {
+     "name": "Clear",
+     "count": 4,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3AClear_clear",
+     "selected": false,
+     "value": "Clear_clear",
+     "hexColor": "#clear"
+    },
+    {
+     "name": "Grey",
+     "count": 1,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3AGrey_808080",
+     "selected": false,
+     "value": "Grey_808080",
+     "hexColor": "#808080"
+    },
+    {
+     "name": "Transparent",
+     "count": 7,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3ATransparent_transparent",
+     "selected": false,
+     "value": "Transparent_transparent",
+     "hexColor": "#transparent"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "popularValues": []
+  },
+  {
+   "name": "All Discount",
+   "key": "discountAll",
+   "multiSelect": true,
+   "values": [
+    {
+     "name": "Discounted Items",
+     "count": 16,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3AdiscountAll%3ADiscounted%2BItems",
+     "selected": false,
+     "value": "Discounted Items"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "popularValues": []
+  }
+ ],
+ "sorts": [
+  {
+   "code": "relevance",
+   "name": "Popularity",
+   "selected": true
+  },
+  {
+   "code": "price-asc",
+   "name": "Price Low to High",
+   "selected": false
+  },
+  {
+   "code": "price-desc",
+   "name": "Price High to Low",
+   "selected": false
+  },
+  {
+   "code": "isProductNew",
+   "name": "New Arrivals",
+   "selected": false
+  },
+  {
+   "code": "isDiscountedPrice",
+   "name": "Discounts",
+   "selected": false
+  }
+ ],
+ "pagination": {
+  "currentPage": 0,
+  "pageSize": 40,
+  "totalPages": 1,
+  "totalResults": 16,
+  "pageLayout": "GridView"
+ },
+ "currentQuery": {
+  "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue",
+  "query": {
+   "value": "samsung galaxy s25:relevance:inStockFlag:true"
+  },
+  "searchQuery": "samsung galaxy s25",
+  "appliedSort": "relevance",
+  "appliedFilters": "inStockFlag:true",
+  "isKeywordRedirect": false,
+  "customMessage": "No results found for 'samsung galaxy s25'.  Showing similar brands instead.",
+  "partialMatch": true,
+  "suggested": false,
+  "metaData": {
+   "taggerNames": {
+    "category_en_string_mv": [
+     "MSH1210100",
+     "MSH1507100100"
+    ],
+    "brand_en_string_mv": []
+   },
+   "executionMode": null,
+   "word": null
+  },
+  "sns": false
+ },
+ "facetdatacategory": {
+  "filters": [
+   {
+    "categoryCode": "MSH12",
+    "categoryName": "Electronics",
+    "level": "L1",
+    "categoryType": "department",
+    "ranking": "0",
+    "selected": false,
+    "childFilters": [
+     {
+      "categoryCode": "MSH1222",
+      "categoryName": "Accessories",
+      "level": "L2",
+      "categoryType": "category",
+      "ranking": "0",
+      "selected": false,
+      "childFilters": [
+       {
+        "categoryCode": "MSH1222101",
+        "categoryName": "Covers & Cases",
+        "level": "L3",
+        "categoryType": "category",
+        "ranking": "0",
+        "selected": false,
+        "quantity": 13
+       },
+       {
+        "categoryCode": "MSH1222104",
+        "categoryName": "Screen Protector",
+        "level": "L3",
+        "categoryType": "category",
+        "ranking": "0",
+        "selected": false,
+        "quantity": 3
+       }
+      ],
+      "quantity": 16
+     }
+    ],
+    "quantity": 16
+   }
+  ],
+  "name": "Category",
+  "key": "category",
+  "priority": 6000,
+  "category": true,
+  "multiSelect": false,
+  "visible": true,
+  "selected": false
+ },
+ "status": "Success",
+ "view": {},
+ "visualFilters": {
+  "selectedVisualFilter": null,
+  "visualFilterList": null,
+  "visualFilterpage": false
+ },
+ "progressiveFilter": [
+  {
+   "name": "Category",
+   "key": "category",
+   "multiSelect": false,
+   "values": [
+    {
+     "name": "Covers & Cases",
+     "count": 13,
+     "selected": false,
+     "value": "MSH1222101",
+     "progressiveImgUrl": "//img.tatacliq.com/images/i7/437Wx649H/MP000000011292302_437Wx649H_202111292201361.jpeg"
+    },
+    {
+     "name": "Screen Protector",
+     "count": 3,
+     "selected": false,
+     "value": "MSH1222104",
+     "progressiveImgUrl": "//img.tatacliq.com/images/i3/437Wx649H/MP000000003501158_437Wx649H_20180810092021.jpeg"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "totalCount": 0
+  },
+  {
+   "name": "Brand",
+   "key": "brand",
+   "multiSelect": true,
+   "values": [
+    {
+     "name": "GRIPP",
+     "count": 16,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Abrand%3AMBH12B12097",
+     "selected": false,
+     "value": "MBH12B12097"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "popularValues": []
+  },
+  {
+   "name": "Price",
+   "key": "price",
+   "multiSelect": true,
+   "values": [
+    {
+     "name": "\u20b90-\u20b91,000",
+     "count": 4,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Aprice%3A%25E2%2582%25B90-%25E2%2582%25B91%252C000",
+     "selected": false,
+     "value": "\u20b90-\u20b91,000"
+    },
+    {
+     "name": "\u20b91,001-\u20b92,000",
+     "count": 9,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Aprice%3A%25E2%2582%25B91%252C001-%25E2%2582%25B92%252C000",
+     "selected": false,
+     "value": "\u20b91,001-\u20b92,000"
+    },
+    {
+     "name": "\u20b92,001-\u20b95,000",
+     "count": 3,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Aprice%3A%25E2%2582%25B92%252C001-%25E2%2582%25B95%252C000",
+     "selected": false,
+     "value": "\u20b92,001-\u20b95,000"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "popularValues": []
+  },
+  {
+   "name": "Discount",
+   "key": "discountFlag",
+   "multiSelect": true,
+   "values": [
+    {
+     "name": "10% - 30%",
+     "count": 16,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3AdiscountFlag%3A10%2525%2B-%2B30%2525",
+     "selected": false,
+     "value": "10% - 30%"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "popularValues": []
+  },
+  {
+   "name": "Colour",
+   "key": "colour",
+   "multiSelect": true,
+   "values": [
+    {
+     "name": "Blue",
+     "count": 2,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3ABlue_0000FF",
+     "selected": false,
+     "value": "Blue_0000FF",
+     "hexColor": "#0000FF"
+    },
+    {
+     "name": "Clear",
+     "count": 4,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3AClear_clear",
+     "selected": false,
+     "value": "Clear_clear",
+     "hexColor": "#clear"
+    },
+    {
+     "name": "Black",
+     "count": 2,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3ABlack_000000",
+     "selected": false,
+     "value": "Black_000000",
+     "hexColor": "#000000"
+    },
+    {
+     "name": "Transparent",
+     "count": 7,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3ATransparent_transparent",
+     "selected": false,
+     "value": "Transparent_transparent",
+     "hexColor": "#transparent"
+    },
+    {
+     "name": "Grey",
+     "count": 1,
+     "url": "/search/page-{pageNo}?q=samsung+galaxy+s25%3Arelevance%3AinStockFlag%3Atrue%3Acolour%3AGrey_808080",
+     "selected": false,
+     "value": "Grey_808080",
+     "hexColor": "#808080"
+    }
+   ],
+   "selectedFilterCount": 0,
+   "popularValues": []
+  }
+ ],
+ "coachMarkEnabled": true,
+ "noOfCoachMarkSession": 3,
+ "noOfCoachMarkInfoSession": 2,
+ "type": "productSearchPageWsDto",
+ "ad_icon_url": "https://tul-onlinesales-ad-server.s3.ap-south-1.amazonaws.com/production/ad_identifier_mpl.png"
+}

@@ -107,5 +107,12 @@ def test_no_price_is_unavailable():
     assert validate(ex(price=None, in_stock=None), **S25_256).status == "unavailable"
 
 
+def test_accessory_title_rejected_even_with_matching_variant_words():
+    t = "Samsung Galaxy S25 Case (Mint, 12GB RAM, 256GB Storage)"  # accessory keyword wins
+    assert validate(ex(title=t), **S25_256).status == "rejected"
+    t2 = "Store Display Unit - Samsung Galaxy S25 Anti-reflecting Film"
+    assert validate(ex(title=t2), **S25_256).status == "rejected"
+
+
 def test_unknown_model_rejected():
     assert validate(ex(title="OnePlus Nord 6 8GB+256GB"), **S25_256).status == "rejected"

@@ -1,0 +1,1026 @@
+{
+ "http_code": 200,
+ "message": "Product list Fetched Succesfully!..",
+ "data": {
+  "search_keyword": "iphone 18 pro",
+  "pagination": {
+   "total_records": 195,
+   "total_pages": 7,
+   "next_offset": 30
+  },
+  "group_list": [
+   {
+    "product_group_id": 8980,
+    "group_id": 8980,
+    "product_group_name": "Apple iPhone 18 Pro",
+    "group_name": "Apple iPhone 18 Pro",
+    "item_fullname": "Apple iPhone 18 Pro 512GB Silver in Smartphones",
+    "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/search_icon_search/166030048462f62cc45bd32.png",
+    "stock_status": 1,
+    "image_details": [
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1fef152f.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff1ca24.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff3c373.png"
+     }
+    ],
+    "category_details": {
+     "category_names": [
+      "Smartphones",
+      "Smartphones",
+      "Mobiles"
+     ],
+     "category_ids": [
+      310,
+      308,
+      1
+     ]
+    }
+   },
+   {
+    "product_group_id": 8981,
+    "group_id": 8981,
+    "product_group_name": "Apple iPhone 18 Pro Max",
+    "group_name": "Apple iPhone 18 Pro Max",
+    "item_fullname": "Apple iPhone 18 Pro Max 2TB Black in Smartphones",
+    "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/search_icon_search/166030048462f62cc45bd32.png",
+    "stock_status": 0,
+    "image_details": [
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4eb34c28.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4eb57d73.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4eb7cc64.png"
+     }
+    ],
+    "category_details": {
+     "category_names": [
+      "Smartphones",
+      "Smartphones",
+      "Mobiles"
+     ],
+     "category_ids": [
+      310,
+      308,
+      1
+     ]
+    }
+   }
+  ],
+  "product_list": [
+   {
+    "updated_on": "2026-12-02 17:41:12",
+    "product_specifications_ondc": [
+     {
+      "code": "brand",
+      "value": "Apple"
+     },
+     {
+      "code": "model",
+      "value": "iPhone 18 Pro"
+     },
+     {
+      "code": "colour",
+      "value": "#d9d8d8"
+     },
+     {
+      "code": "colour_name",
+      "value": "Silver"
+     },
+     {
+      "code": "ram_unit",
+      "value": "GB"
+     },
+     {
+      "code": "storage",
+      "value": "512"
+     },
+     {
+      "code": "storage_unit",
+      "value": "GB"
+     },
+     {
+      "code": "screen_size",
+      "value": "15.93 cm / 6.3\u2033"
+     },
+     {
+      "code": "primary_camera",
+      "value": "48MP Fusion Main (\u0192/1.48, \u0192/1.8, \u0192/2.8, \u0192/4.0) + 48MP (\u0192/2.2) + 48MP (\u0192/2.8) | Digital zoom up to 40x, Customisable default lens (Fusion Main), Apple Reference Image (Fusion Main), Sapphire crystal lens cover, Adaptive True Tone flash, Photonic Engine"
+     },
+     {
+      "code": "secondary_camera",
+      "value": "18MP Center Stage Camera"
+     },
+     {
+      "code": "os_type",
+      "value": "iOS"
+     },
+     {
+      "code": "form_factor",
+      "value": "Touchscreen"
+     },
+     {
+      "code": "weight",
+      "value": "211 g (7.44 oz.)"
+     },
+     {
+      "code": "height",
+      "value": "15.00 cm"
+     }
+    ],
+    "sale_price_int": 184900,
+    "in_stock": 0,
+    "mop": "189900.00",
+    "emi_text": "",
+    "warranty_period": null,
+    "is_eligible_for_ondc": "NO",
+    "pre_book_start_date": "2026-09-10 00:00:00",
+    "product_id": 21280,
+    "prebook_eta": null,
+    "color_code": "#d9d8d8",
+    "effective_text": null,
+    "family_id": "4676",
+    "effective_mop_start_date": null,
+    "is_level2_category_popular": "0",
+    "brand_name": "Apple",
+    "coupon_value": "",
+    "brand_id": 6,
+    "is_brand_popular": "1",
+    "effective_mop_end_date": null,
+    "emi_amount": "",
+    "channels": [
+     "Desktop",
+     "App",
+     "PWA"
+    ],
+    "created_on": "2026-09-10 14:50:20",
+    "ondc_category": "",
+    "exchange": {
+     "buyback_amount": 113940,
+     "total_amount": 113940,
+     "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/exchange_icon/1654502655.jpg",
+     "bonus_amount": 0,
+     "text": "upto \u20b9113940 off on exchange"
+    },
+    "prebook_amount": null,
+    "emi_details": {},
+    "bought_qty": "",
+    "product_family_name": "Apple iPhone 18 Pro",
+    "item_code": "MJRV4HN/A",
+    "is_promoted": null,
+    "color": "Silver",
+    "is_compare": true,
+    "item_fullname": "Apple iPhone 18 Pro 512GB Silver in Smartphones",
+    "flags": [],
+    "subcategory1_id": 308,
+    "title": "iPhone 18 Pro 512GB Silver-Apple",
+    "new_launch_start_date": "2026-09-10 14:49:00",
+    "is_exchange": 1,
+    "parent_product_id": null,
+    "is_deleted": 0,
+    "category_id": 1,
+    "new_launch_end_date": null,
+    "category_details": {
+     "category_names": [
+      "Smartphones",
+      "Smartphones",
+      "Mobiles"
+     ],
+     "category_ids": [
+      310,
+      308,
+      1
+     ]
+    },
+    "is_buyback": "0",
+    "brand_image": "https://smpl-prod-app-v2.gumlet.io/default/default_image.jpg",
+    "product_launch_status": "normal",
+    "bought_qty_text": "",
+    "prebook_description": null,
+    "drop_shipment": 0,
+    "product_group_name": "Apple iPhone 18 Pro",
+    "special_feature": null,
+    "effective_mop": null,
+    "is_pims_product": 1,
+    "gtin": null,
+    "sub_title": "Silver, 512GB",
+    "level3_category_name": "",
+    "subcategory2_id": null,
+    "parent_product_item_code": "",
+    "mrp": "189900.00",
+    "pre_book_end_date": null,
+    "sale_price": "184900.00",
+    "product_group_id": 8980,
+    "flow_bundle": 0,
+    "series": null,
+    "image_data": {
+     "1": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1fef152f.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff1ca24.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff3c373.png"
+      }
+     ],
+     "2": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1fef152f.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff1ca24.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff3c373.png"
+      }
+     ],
+     "3": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1fef152f.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff1ca24.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff3c373.png"
+      }
+     ]
+    },
+    "level2_category_name": "Smartphones",
+    "is_approved": 1,
+    "is_level3_category_popular": "",
+    "product_eta": [
+     {
+      "pincode": "560068",
+      "item_code": "MJRV4HN/A",
+      "quantity": "2",
+      "stock_status": "Instock",
+      "eta": "10:29 AM",
+      "level": "pincode_layering",
+      "is_drop_shipment": false,
+      "store_code": "ANT",
+      "store_name": "Ananthnagar (SMPL)",
+      "store_type": "1",
+      "store_type_name": "STORE",
+      "store_wt": 1,
+      "eta_org": "10:29 AM",
+      "eta_date": "2026-12-12",
+      "eta_title": "Get Delivery in 24 hours",
+      "eta_title_2": "Delivery by 12/12/2026",
+      "delivery_icon": "",
+      "eta_min": 720,
+      "distance": "",
+      "google_eta": "",
+      "out_of_stock_msg": ""
+     }
+    ],
+    "stock_status": 1,
+    "is_prebooking": 0,
+    "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/search_icon_search/166030048462f62cc45bd32.png",
+    "image_details": [
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1fef152f.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff1ca24.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b1ff3c373.png"
+     }
+    ],
+    "effective_offer_text": "*Deal Price",
+    "effective_offer_price": "179900.00",
+    "is_wishlist": false,
+    "search_keywords_wos": "",
+    "search_keywords_ws": "",
+    "acko_flag": 0
+   },
+   {
+    "updated_on": "2026-11-17 17:36:00",
+    "product_specifications_ondc": [
+     {
+      "code": "brand",
+      "value": "Apple"
+     },
+     {
+      "code": "model",
+      "value": "iPhone 18 Pro"
+     },
+     {
+      "code": "colour",
+      "value": "#4c2a2a"
+     },
+     {
+      "code": "colour_name",
+      "value": "Burgundy"
+     },
+     {
+      "code": "ram_unit",
+      "value": "GB"
+     },
+     {
+      "code": "storage",
+      "value": "2"
+     },
+     {
+      "code": "storage_unit",
+      "value": "GB"
+     },
+     {
+      "code": "screen_size",
+      "value": "15.93 cm / 6.3\u2033"
+     },
+     {
+      "code": "primary_camera",
+      "value": "48MP Fusion Main (\u0192/1.48, \u0192/1.8, \u0192/2.8, \u0192/4.0) + 48MP (\u0192/2.2) + 48MP (\u0192/2.8) | Digital zoom up to 40x, Customisable default lens (Fusion Main), Apple Reference Image (Fusion Main), Sapphire crystal lens cover, Adaptive True Tone flash, Photonic Engine"
+     },
+     {
+      "code": "secondary_camera",
+      "value": "18MP Center Stage Camera"
+     },
+     {
+      "code": "os_type",
+      "value": "iOS"
+     },
+     {
+      "code": "form_factor",
+      "value": "Touchscreen"
+     },
+     {
+      "code": "weight",
+      "value": "211 g (7.44 oz.)"
+     },
+     {
+      "code": "height",
+      "value": "15.00 cm"
+     }
+    ],
+    "sale_price_int": 314900,
+    "in_stock": 0,
+    "mop": "314900.00",
+    "emi_text": "",
+    "warranty_period": null,
+    "is_eligible_for_ondc": "NO",
+    "pre_book_start_date": "2026-09-10 00:00:00",
+    "product_id": 21274,
+    "prebook_eta": null,
+    "color_code": "#4c2a2a",
+    "effective_text": null,
+    "family_id": "4676",
+    "effective_mop_start_date": null,
+    "is_level2_category_popular": "0",
+    "brand_name": "Apple",
+    "coupon_value": "",
+    "brand_id": 6,
+    "is_brand_popular": "1",
+    "effective_mop_end_date": null,
+    "emi_amount": "",
+    "channels": [
+     "Desktop",
+     "App",
+     "PWA"
+    ],
+    "created_on": "2026-09-10 14:30:40",
+    "ondc_category": "",
+    "exchange": {
+     "buyback_amount": 188940,
+     "total_amount": 188940,
+     "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/exchange_icon/1654502655.jpg",
+     "bonus_amount": 0,
+     "text": "upto \u20b9188940 off on exchange"
+    },
+    "prebook_amount": null,
+    "emi_details": {},
+    "bought_qty": "",
+    "product_family_name": "Apple iPhone 18 Pro",
+    "item_code": "MJT54HN/A",
+    "is_promoted": null,
+    "color": "Burgundy",
+    "is_compare": true,
+    "item_fullname": "Apple iPhone 18 Pro 2TB Burgundy in Smartphones",
+    "flags": [],
+    "subcategory1_id": 308,
+    "title": "iPhone 18 Pro 2TB Burgundy-Apple",
+    "new_launch_start_date": "2026-09-10 14:30:00",
+    "is_exchange": 1,
+    "parent_product_id": null,
+    "is_deleted": 0,
+    "category_id": 1,
+    "new_launch_end_date": null,
+    "category_details": {
+     "category_names": [
+      "Smartphones",
+      "Smartphones",
+      "Mobiles"
+     ],
+     "category_ids": [
+      310,
+      308,
+      1
+     ]
+    },
+    "is_buyback": "0",
+    "brand_image": "https://smpl-prod-app-v2.gumlet.io/default/default_image.jpg",
+    "product_launch_status": "normal",
+    "bought_qty_text": "",
+    "prebook_description": null,
+    "drop_shipment": 0,
+    "product_group_name": "Apple iPhone 18 Pro",
+    "special_feature": null,
+    "effective_mop": null,
+    "is_pims_product": 1,
+    "gtin": null,
+    "sub_title": "Burgundy, 2TB",
+    "level3_category_name": "",
+    "subcategory2_id": null,
+    "parent_product_item_code": "",
+    "mrp": "314900.00",
+    "pre_book_end_date": null,
+    "sale_price": "314900.00",
+    "product_group_id": 8980,
+    "flow_bundle": 0,
+    "series": null,
+    "image_data": {
+     "1": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b50bce0.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b531190.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b55c5d9.png"
+      }
+     ],
+     "2": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b50bce0.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b531190.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b55c5d9.png"
+      }
+     ],
+     "3": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b50bce0.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b531190.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b55c5d9.png"
+      }
+     ]
+    },
+    "level2_category_name": "Smartphones",
+    "is_approved": 1,
+    "is_level3_category_popular": "",
+    "product_eta": [
+     {
+      "pincode": "560068",
+      "item_code": "MJT54HN/A",
+      "quantity": "1",
+      "stock_status": "Instock",
+      "eta": "10:29 AM",
+      "level": "pincode_layering",
+      "is_drop_shipment": false,
+      "store_code": "JN8",
+      "store_name": "Jayanagar 8th Block (SMPL)",
+      "store_type": "1",
+      "store_type_name": "STORE",
+      "store_wt": 1,
+      "eta_org": "10:29 AM",
+      "eta_date": "2026-12-12",
+      "eta_title": "Get Delivery in 24 hours",
+      "eta_title_2": "Delivery by 12/12/2026",
+      "delivery_icon": "",
+      "eta_min": 720,
+      "distance": "",
+      "google_eta": "",
+      "out_of_stock_msg": ""
+     }
+    ],
+    "stock_status": 1,
+    "is_prebooking": 0,
+    "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/search_icon_search/166030048462f62cc45bd32.png",
+    "image_details": [
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b50bce0.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b531190.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2b55c5d9.png"
+     }
+    ],
+    "effective_offer_text": "*Deal Price",
+    "effective_offer_price": "309900.00",
+    "is_wishlist": false,
+    "search_keywords_wos": "",
+    "search_keywords_ws": "",
+    "acko_flag": 0
+   },
+   {
+    "updated_on": "2026-12-02 17:32:03",
+    "product_specifications_ondc": [
+     {
+      "code": "brand",
+      "value": "Apple"
+     },
+     {
+      "code": "model",
+      "value": "iPhone 18 Pro Max"
+     },
+     {
+      "code": "colour",
+      "value": "#d9d8d8"
+     },
+     {
+      "code": "colour_name",
+      "value": "Silver"
+     },
+     {
+      "code": "ram_unit",
+      "value": "GB"
+     },
+     {
+      "code": "storage",
+      "value": "2"
+     },
+     {
+      "code": "storage_unit",
+      "value": "GB"
+     },
+     {
+      "code": "screen_size",
+      "value": "17.42 cm / 6.9\u2033"
+     },
+     {
+      "code": "primary_camera",
+      "value": "48MP Fusion Main (\u0192/1.48, \u0192/1.8, \u0192/2.8, \u0192/4.0) + 48MP (\u0192/2.2) + 48MP (\u0192/2.8) | Digital zoom up to 40x, Customisable default lens (Fusion Main), Apple Reference Image (Fusion Main), Sapphire crystal lens cover, Adaptive True Tone flash, Photonic Engine"
+     },
+     {
+      "code": "secondary_camera",
+      "value": "18MP Center Stage Camera"
+     },
+     {
+      "code": "os_type",
+      "value": "iOS"
+     },
+     {
+      "code": "form_factor",
+      "value": "Touchscreen"
+     },
+     {
+      "code": "weight",
+      "value": "249 g (8.78 oz.)"
+     },
+     {
+      "code": "height",
+      "value": "16.34 cm"
+     }
+    ],
+    "sale_price_int": 319900,
+    "in_stock": 0,
+    "mop": "329900.00",
+    "emi_text": "",
+    "warranty_period": null,
+    "is_eligible_for_ondc": "NO",
+    "pre_book_start_date": "2026-09-10 00:00:00",
+    "product_id": 21298,
+    "prebook_eta": null,
+    "color_code": "#d9d8d8",
+    "effective_text": null,
+    "family_id": "4677",
+    "effective_mop_start_date": null,
+    "is_level2_category_popular": "0",
+    "brand_name": "Apple",
+    "coupon_value": "",
+    "brand_id": 6,
+    "is_brand_popular": "1",
+    "effective_mop_end_date": null,
+    "emi_amount": "",
+    "channels": [
+     "Desktop",
+     "App",
+     "PWA"
+    ],
+    "created_on": "2026-09-10 15:59:53",
+    "ondc_category": "",
+    "exchange": {
+     "buyback_amount": 197940,
+     "total_amount": 197940,
+     "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/exchange_icon/1654502655.jpg",
+     "bonus_amount": 0,
+     "text": "upto \u20b9197940 off on exchange"
+    },
+    "prebook_amount": "0.00",
+    "emi_details": {},
+    "bought_qty": "",
+    "product_family_name": "Apple iPhone 18 Pro Max",
+    "item_code": "MJY34HN/A",
+    "is_promoted": null,
+    "color": "Silver",
+    "is_compare": true,
+    "item_fullname": "Apple iPhone 18 Pro Max 2TB Silver in Smartphones",
+    "flags": [],
+    "subcategory1_id": 308,
+    "title": "iPhone 18 Pro Max 2TB Silver-Apple",
+    "new_launch_start_date": "2026-09-10 15:59:00",
+    "is_exchange": 1,
+    "parent_product_id": null,
+    "is_deleted": 0,
+    "category_id": 1,
+    "new_launch_end_date": null,
+    "category_details": {
+     "category_names": [
+      "Smartphones",
+      "Smartphones",
+      "Mobiles"
+     ],
+     "category_ids": [
+      310,
+      308,
+      1
+     ]
+    },
+    "is_buyback": "0",
+    "brand_image": "https://smpl-prod-app-v2.gumlet.io/default/default_image.jpg",
+    "product_launch_status": "normal",
+    "bought_qty_text": "",
+    "prebook_description": null,
+    "drop_shipment": 0,
+    "product_group_name": "Apple iPhone 18 Pro Max",
+    "special_feature": null,
+    "effective_mop": null,
+    "is_pims_product": 1,
+    "gtin": null,
+    "sub_title": "Silver, 2TB",
+    "level3_category_name": "",
+    "subcategory2_id": null,
+    "parent_product_item_code": "",
+    "mrp": "329900.00",
+    "pre_book_end_date": null,
+    "sale_price": "319900.00",
+    "product_group_id": 8981,
+    "flow_bundle": 0,
+    "series": null,
+    "image_data": {
+     "1": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f81af2c.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f83d84c.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f859c1f.png"
+      }
+     ],
+     "2": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f81af2c.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f83d84c.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f859c1f.png"
+      }
+     ],
+     "3": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f81af2c.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f83d84c.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f859c1f.png"
+      }
+     ]
+    },
+    "level2_category_name": "Smartphones",
+    "is_approved": 1,
+    "is_level3_category_popular": "",
+    "product_eta": [
+     {
+      "pincode": "560068",
+      "item_code": "MJY34HN/A",
+      "quantity": "1",
+      "stock_status": "Instock",
+      "eta": "10:29 AM",
+      "level": "pincode_layering",
+      "is_drop_shipment": false,
+      "store_code": "JN8",
+      "store_name": "Jayanagar 8th Block (SMPL)",
+      "store_type": "1",
+      "store_type_name": "STORE",
+      "store_wt": 1,
+      "eta_org": "10:29 AM",
+      "eta_date": "2026-12-12",
+      "eta_title": "Get Delivery in 24 hours",
+      "eta_title_2": "Delivery by 12/12/2026",
+      "delivery_icon": "",
+      "eta_min": 720,
+      "distance": "",
+      "google_eta": "",
+      "out_of_stock_msg": ""
+     }
+    ],
+    "stock_status": 1,
+    "is_prebooking": 0,
+    "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/search_icon_search/166030048462f62cc45bd32.png",
+    "image_details": [
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f81af2c.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f83d84c.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b4f859c1f.png"
+     }
+    ],
+    "effective_offer_text": "*Deal Price",
+    "effective_offer_price": "314900.00",
+    "is_wishlist": false,
+    "search_keywords_wos": "",
+    "search_keywords_ws": "",
+    "acko_flag": 0
+   },
+   {
+    "updated_on": "2026-11-17 17:36:00",
+    "product_specifications_ondc": [
+     {
+      "code": "brand",
+      "value": "Apple"
+     },
+     {
+      "code": "model",
+      "value": "iPhone 18 Pro"
+     },
+     {
+      "code": "colour",
+      "value": "#d9d8d8"
+     },
+     {
+      "code": "colour_name",
+      "value": "Silver"
+     },
+     {
+      "code": "ram_unit",
+      "value": "GB"
+     },
+     {
+      "code": "storage",
+      "value": "2"
+     },
+     {
+      "code": "storage_unit",
+      "value": "GB"
+     },
+     {
+      "code": "screen_size",
+      "value": "15.93 cm / 6.3\u2033"
+     },
+     {
+      "code": "primary_camera",
+      "value": "48MP Fusion Main (\u0192/1.48, \u0192/1.8, \u0192/2.8, \u0192/4.0) + 48MP (\u0192/2.2) + 48MP (\u0192/2.8) | Digital zoom up to 40x, Customisable default lens (Fusion Main), Apple Reference Image (Fusion Main), Sapphire crystal lens cover, Adaptive True Tone flash, Photonic Engine"
+     },
+     {
+      "code": "secondary_camera",
+      "value": "18MP Center Stage Camera"
+     },
+     {
+      "code": "os_type",
+      "value": "iOS"
+     },
+     {
+      "code": "form_factor",
+      "value": "Touchscreen"
+     },
+     {
+      "code": "weight",
+      "value": "211 g (7.44 oz.)"
+     },
+     {
+      "code": "height",
+      "value": "15.00 cm"
+     }
+    ],
+    "sale_price_int": 314900,
+    "in_stock": 0,
+    "mop": "314900.00",
+    "emi_text": "",
+    "warranty_period": null,
+    "is_eligible_for_ondc": "NO",
+    "pre_book_start_date": "2026-09-10 00:00:00",
+    "product_id": 21282,
+    "prebook_eta": null,
+    "color_code": "#d9d8d8",
+    "effective_text": null,
+    "family_id": "4676",
+    "effective_mop_start_date": null,
+    "is_level2_category_popular": "0",
+    "brand_name": "Apple",
+    "coupon_value": "",
+    "brand_id": 6,
+    "is_brand_popular": "1",
+    "effective_mop_end_date": null,
+    "emi_amount": "",
+    "channels": [
+     "Desktop",
+     "App",
+     "PWA"
+    ],
+    "created_on": "2026-09-10 14:50:30",
+    "ondc_category": "",
+    "exchange": {
+     "buyback_amount": 188940,
+     "total_amount": 188940,
+     "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/exchange_icon/1654502655.jpg",
+     "bonus_amount": 0,
+     "text": "upto \u20b9188940 off on exchange"
+    },
+    "prebook_amount": null,
+    "emi_details": {},
+    "bought_qty": "",
+    "product_family_name": "Apple iPhone 18 Pro",
+    "item_code": "MJT44HN/A",
+    "is_promoted": null,
+    "color": "Silver",
+    "is_compare": true,
+    "item_fullname": "Apple iPhone 18 Pro 2TB Silver in Smartphones",
+    "flags": [],
+    "subcategory1_id": 308,
+    "title": "iPhone 18 Pro 2TB Silver-Apple",
+    "new_launch_start_date": "2026-09-10 14:48:00",
+    "is_exchange": 1,
+    "parent_product_id": null,
+    "is_deleted": 0,
+    "category_id": 1,
+    "new_launch_end_date": null,
+    "category_details": {
+     "category_names": [
+      "Smartphones",
+      "Smartphones",
+      "Mobiles"
+     ],
+     "category_ids": [
+      310,
+      308,
+      1
+     ]
+    },
+    "is_buyback": "0",
+    "brand_image": "https://smpl-prod-app-v2.gumlet.io/default/default_image.jpg",
+    "product_launch_status": "normal",
+    "bought_qty_text": "",
+    "prebook_description": null,
+    "drop_shipment": 0,
+    "product_group_name": "Apple iPhone 18 Pro",
+    "special_feature": null,
+    "effective_mop": null,
+    "is_pims_product": 1,
+    "gtin": null,
+    "sub_title": "Silver, 2TB",
+    "level3_category_name": "",
+    "subcategory2_id": null,
+    "parent_product_item_code": "",
+    "mrp": "314900.00",
+    "pre_book_end_date": null,
+    "sale_price": "314900.00",
+    "product_group_id": 8980,
+    "flow_bundle": 0,
+    "series": null,
+    "image_data": {
+     "1": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2981a3ee.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2983b4a0.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2985aaec.png"
+      }
+     ],
+     "2": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2981a3ee.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2983b4a0.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2985aaec.png"
+      }
+     ],
+     "3": [
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2981a3ee.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2983b4a0.png"
+      },
+      {
+       "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2985aaec.png"
+      }
+     ]
+    },
+    "level2_category_name": "Smartphones",
+    "is_approved": 1,
+    "is_level3_category_popular": "",
+    "product_eta": [
+     {
+      "pincode": "560068",
+      "item_code": "MJT44HN/A",
+      "quantity": "1",
+      "stock_status": "Instock",
+      "eta": "10:29 AM",
+      "level": "pincode_layering",
+      "is_drop_shipment": false,
+      "store_code": "JN8",
+      "store_name": "Jayanagar 8th Block (SMPL)",
+      "store_type": "1",
+      "store_type_name": "STORE",
+      "store_wt": 1,
+      "eta_org": "10:29 AM",
+      "eta_date": "2026-12-12",
+      "eta_title": "Get Delivery in 24 hours",
+      "eta_title_2": "Delivery by 12/12/2026",
+      "delivery_icon": "",
+      "eta_min": 720,
+      "distance": "",
+      "google_eta": "",
+      "out_of_stock_msg": ""
+     }
+    ],
+    "stock_status": 1,
+    "is_prebooking": 0,
+    "icon": "https://smpl-prod-app-v2.gumlet.io/general_settings/search_icon_search/166030048462f62cc45bd32.png",
+    "image_details": [
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2981a3ee.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2983b4a0.png"
+     },
+     {
+      "file_url": "https://smpl-prod-app-v2.gumlet.io/product_img/6aa3b2985aaec.png"
+     }
+    ],
+    "effective_offer_text": "*Deal Price",
+    "effective_offer_price": "309900.00",
+    "is_wishlist": false,
+    "search_keywords_wos": "",
+    "search_keywords_ws": "",
+    "acko_flag": 0
+   }
+  ],
+  "family_list": [],
+  "tag_product_list": [],
+  "category_product_list": [],
+  "search_history_matches": [],
+  "match_type": "exact",
+  "interpreted_query": {
+   "keyword": "iphone 18 pro",
+   "brand": "Apple",
+   "boost": [
+    "Smartphones",
+    "Mobiles",
+    "5G Phones",
+    "5G phones",
+    "Gaming Phones",
+    "Gaming phones",
+    "Basic Phones",
+    "Feature Phones"
+   ],
+   "model": "18 pro"
+  },
+  "add_data": [
+   {
+    "android_tagid": "",
+    "ios_tagid": "",
+    "pwa_tagid": "",
+    "desktop_tagid": "",
+    "experience": "",
+    "position": 0
+   }
+  ]
+ }
+}

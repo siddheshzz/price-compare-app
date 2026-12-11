@@ -18,6 +18,12 @@ class StoreName(StrEnum):
     CROMA = "Croma"
     RELIANCE_DIGITAL = "Reliance Digital"
     VIJAY_SALES = "Vijay Sales"
+    ONEPLUS_INDIA = "OnePlus India"
+    TATA_CLIQ = "Tata CLiQ"
+    POORVIKA = "Poorvika"
+    SANGEETHA_MOBILES = "Sangeetha Mobiles"
+    BAJAJ_ELECTRONICS = "Bajaj Electronics"
+    SAMSUNG_INDIA = "Samsung India"
 
 
 class Brand(StrEnum):

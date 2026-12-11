@@ -1,0 +1,421 @@
+{
+ "searchMetaData": {
+  "status": 0,
+  "queryTime": 37,
+  "queryParams": {
+   "apiKey": "REDACTED",
+   "dd.tag": "mimir.search",
+   "enablePf": "false",
+   "enablePopularity": "true",
+   "enableTaxonomy": "false",
+   "fields": "productUrl,sku,l1,l2,l3,l4,imageUrl,title,vsp,mrp,numberOfProducts,vsLabel,label1,label2,label3,isPrebookProduct,isPrebookPartial_payment,prebookPrice,isPrebookPartialPayment,prebookLaunchDate,endDateOfDeal,startDateOfDeal,categories,cityId_1_*,offerPrice,prebookEndDate,offerPriceEndDatetime,price,brand,uid,isEcomEnable,prebookLabel,aggregateAverageRating,aggregateRatingCount,aggregateReviewCount,isOfferAvailable,discountPercentage",
+   "log.response": "false",
+   "module.exclude": "personalization",
+   "page": "1",
+   "promotion.version": "V3",
+   "q": "iPhone 18 Pro",
+   "q.op": "AND",
+   "req.rm.asterix": "false",
+   "req.rm.promotionEngine": "false",
+   "rows": "30",
+   "start": "0",
+   "stats": [
+    "price",
+    "price"
+   ],
+   "uid": "",
+   "user.behaviour": "true"
+  }
+ },
+ "response": {
+  "numberOfProducts": 32,
+  "start": 0,
+  "products": [
+   {
+    "aggregateAverageRating": "4.7",
+    "aggregateRatingCount": "135",
+    "aggregateReviewCount": "75",
+    "brand": [
+     "Apple"
+    ],
+    "categories": "Electronics > Mobiles and Accessories > Mobiles > iPhones",
+    "discountPercentage": "0",
+    "imageUrl": [
+     "https://vsprod.vijaysales.com/media/catalog/product/p/r/pro_burgundy_1__1_1.jpg"
+    ],
+    "isEcomEnable": "No",
+    "isOfferAvailable": "Yes",
+    "isPrebookPartialPayment": "No",
+    "isPrebookProduct": "No",
+    "l1": "Electronics",
+    "l2": "Mobiles and Accessories",
+    "l3": "Mobiles",
+    "l4": "iPhones",
+    "label1": "93508",
+    "label2": "94456",
+    "mrp": 164900,
+    "offerPrice": 0,
+    "prebookLabel": "97584",
+    "prebookPrice": 0,
+    "price": 164900,
+    "productUrl": "https://www.vijaysales.com/p/P260976/260978/apple-iphone-18-pro-256gb-storage-burgundy",
+    "sku": "260978",
+    "title": "Apple iPhone 18 Pro (256GB Storage, Burgundy)",
+    "uid": "NTk2NTU=",
+    "uniqueId": "260978",
+    "vsp": 164900
+   },
+   {
+    "aggregateAverageRating": "4.7",
+    "aggregateRatingCount": "135",
+    "aggregateReviewCount": "75",
+    "brand": [
+     "Apple"
+    ],
+    "categories": "Electronics > Mobiles and Accessories > Mobiles > iPhones",
+    "discountPercentage": "3",
+    "imageUrl": [
+     "https://vsprod.vijaysales.com/media/catalog/product/1/8/18_pro_black_2__1.jpg"
+    ],
+    "isEcomEnable": "No",
+    "isOfferAvailable": "Yes",
+    "isPrebookPartialPayment": "No",
+    "isPrebookProduct": "No",
+    "l1": "Electronics",
+    "l2": "Mobiles and Accessories",
+    "l3": "Mobiles",
+    "l4": "iPhones",
+    "label1": "93508",
+    "label2": "94456",
+    "mrp": 164900,
+    "offerPrice": 0,
+    "prebookLabel": "97584",
+    "prebookPrice": 0,
+    "price": 159900,
+    "productUrl": "https://www.vijaysales.com/p/P260976/260976/apple-iphone-18-pro-256gb-storage-black",
+    "sku": "260976",
+    "title": "Apple iPhone 18 Pro (256GB Storage, Black)",
+    "uid": "NTk2MTk=",
+    "uniqueId": "260976",
+    "vsp": 159900
+   },
+   {
+    "aggregateAverageRating": "4.7",
+    "aggregateRatingCount": "135",
+    "aggregateReviewCount": "75",
+    "brand": [
+     "Apple"
+    ],
+    "categories": "Electronics > Mobiles and Accessories > Mobiles > iPhones",
+    "discountPercentage": "3",
+    "imageUrl": [
+     "https://vsprod.vijaysales.com/media/catalog/product/p/r/pro_glacier_1_.jpg"
+    ],
+    "isEcomEnable": "No",
+    "isOfferAvailable": "Yes",
+    "isPrebookPartialPayment": "No",
+    "isPrebookProduct": "No",
+    "l1": "Electronics",
+    "l2": "Mobiles and Accessories",
+    "l3": "Mobiles",
+    "l4": "iPhones",
+    "label1": "93508",
+    "label2": "94456",
+    "mrp": 164900,
+    "offerPrice": 0,
+    "prebookLabel": "97584",
+    "prebookPrice": 0,
+    "price": 159900,
+    "productUrl": "https://www.vijaysales.com/p/P260976/260979/apple-iphone-18-pro-256gb-storage-glacier",
+    "sku": "260979",
+    "title": "Apple iPhone 18 Pro (256GB Storage, Glacier)",
+    "uid": "NTk2NDM=",
+    "uniqueId": "260979",
+    "vsp": 159900
+   },
+   {
+    "aggregateAverageRating": "4.7",
+    "aggregateRatingCount": "135",
+    "aggregateReviewCount": "75",
+    "brand": [
+     "Apple"
+    ],
+    "categories": "Electronics > Mobiles and Accessories > Mobiles > iPhones",
+    "discountPercentage": "3",
+    "imageUrl": [
+     "https://vsprod.vijaysales.com/media/catalog/product/p/r/pro_silver_1_.jpg"
+    ],
+    "isEcomEnable": "No",
+    "isOfferAvailable": "Yes",
+    "isPrebookPartialPayment": "No",
+    "isPrebookProduct": "No",
+    "l1": "Electronics",
+    "l2": "Mobiles and Accessories",
+    "l3": "Mobiles",
+    "l4": "iPhones",
+    "label1": "93508",
+    "label2": "94456",
+    "mrp": 164900,
+    "offerPrice": 0,
+    "prebookLabel": "97584",
+    "prebookPrice": 0,
+    "price": 159900,
+    "productUrl": "https://www.vijaysales.com/p/P260976/260977/apple-iphone-18-pro-256gb-storage-silver",
+    "sku": "260977",
+    "title": "Apple iPhone 18 Pro (256GB Storage, Silver)",
+    "uid": "NTk2MzE=",
+    "uniqueId": "260977",
+    "vsp": 159900
+   },
+   {
+    "aggregateAverageRating": "4.7",
+    "aggregateRatingCount": "135",
+    "aggregateReviewCount": "75",
+    "brand": [
+     "Apple"
+    ],
+    "categories": "Electronics > Mobiles and Accessories > Mobiles > iPhones",
+    "discountPercentage": "3",
+    "imageUrl": [
+     "https://vsprod.vijaysales.com/media/catalog/product/p/r/pro_glacier_1__1.jpg"
+    ],
+    "isEcomEnable": "No",
+    "isOfferAvailable": "Yes",
+    "isPrebookPartialPayment": "No",
+    "isPrebookProduct": "No",
+    "l1": "Electronics",
+    "l2": "Mobiles and Accessories",
+    "l3": "Mobiles",
+    "l4": "iPhones",
+    "label1": "93508",
+    "label2": "94456",
+    "mrp": 189900,
+    "offerPrice": 0,
+    "prebookLabel": "97584",
+    "prebookPrice": 0,
+    "price": 184490,
+    "productUrl": "https://www.vijaysales.com/p/P260976/260987/apple-iphone-18-pro-512gb-storage-glacier",
+    "sku": "260987",
+    "title": "Apple iPhone 18 Pro (512GB Storage, Glacier)",
+    "uid": "NTk2NDY=",
+    "uniqueId": "260987",
+    "vsp": 184490
+   },
+   {
+    "aggregateAverageRating": "4.7",
+    "aggregateRatingCount": "135",
+    "aggregateReviewCount": "75",
+    "brand": [
+     "Apple"
+    ],
+    "categories": "Electronics > Mobiles and Accessories > Mobiles > iPhones",
+    "discountPercentage": "0",
+    "imageUrl": [
+     "https://vsprod.vijaysales.com/media/catalog/product/p/r/pro_burgundy_1__1_2.jpg"
+    ],
+    "isEcomEnable": "No",
+    "isOfferAvailable": "Yes",
+    "isPrebookPartialPayment": "No",
+    "isPrebookProduct": "No",
+    "l1": "Electronics",
+    "l2": "Mobiles and Accessories",
+    "l3": "Mobiles",
+    "l4": "iPhones",
+    "label1": "93508",
+    "label2": "94456",
+    "mrp": 189900,
+    "offerPrice": 0,
+    "prebookLabel": "97584",
+    "prebookPrice": 0,
+    "price": 189900,
+    "productUrl": "https://www.vijaysales.com/p/P260976/260986/apple-iphone-18-pro-512gb-storage-burgundy",
+    "sku": "260986",
+    "title": "Apple iPhone 18 Pro (512GB Storage, Burgundy)",
+    "uid": "NTk2NTg=",
+    "uniqueId": "260986",
+    "vsp": 189900
+   }
+  ]
+ },
+ "facets": {
+  "text": {
+   "list": [
+    {
+     "facetName": "l3_uFilter",
+     "filterField": "l3_uFilter",
+     "values": [
+      "Mobile Accessories",
+      16,
+      "Mobiles",
+      16
+     ],
+     "displayName": "Category",
+     "position": 1
+    },
+    {
+     "facetName": "brand_uFilter",
+     "filterField": "brand_uFilter",
+     "values": [
+      "Apple",
+      24,
+      "TKONE",
+      8
+     ],
+     "displayName": "Brand",
+     "position": 2
+    },
+    {
+     "facetName": "color_uFilter",
+     "filterField": "color_uFilter",
+     "values": [
+      "Black",
+      8,
+      "Blue",
+      7,
+      "Red",
+      5,
+      "Silver",
+      4,
+      "Maroon",
+      3
+     ],
+     "displayName": "Color",
+     "position": 12
+    },
+    {
+     "facetName": "model_uFilter",
+     "filterField": "model_uFilter",
+     "values": [
+      "Apple iPhone 18 Pro",
+      32
+     ],
+     "displayName": "Model",
+     "position": 57
+    },
+    {
+     "facetName": "specialty_uFilter",
+     "filterField": "specialty_uFilter",
+     "values": [
+      "Best Display",
+      16,
+      "High Storage",
+      16
+     ],
+     "displayName": "Specialty",
+     "position": 61
+    },
+    {
+     "facetName": "cameraSetup_uFilter",
+     "filterField": "cameraSetup_uFilter",
+     "values": [
+      "Triple Camera",
+      16
+     ],
+     "displayName": "Camera Setup",
+     "position": 68
+    },
+    {
+     "facetName": "internalStorage_uFilter",
+     "filterField": "internalStorage_uFilter",
+     "values": [
+      "1 TB",
+      4,
+      "2 TB",
+      4,
+      "256 GB",
+      4,
+      "512 GB",
+      4
+     ],
+     "displayName": "Internal Storage",
+     "position": 77
+    },
+    {
+     "facetName": "screenSizeRange_uFilter",
+     "filterField": "screenSizeRange_uFilter",
+     "values": [
+      "6.1 inch to 6.5 inch",
+      16
+     ],
+     "displayName": "Screen Size",
+     "position": 97
+    }
+   ]
+  },
+  "range": {
+   "list": [
+    {
+     "facetName": "price",
+     "values": {
+      "counts": [
+       "100.0",
+       8,
+       "4100.0",
+       8,
+       "158100.0",
+       3,
+       "164100.0",
+       1,
+       "184100.0",
+       3,
+       "188100.0",
+       1
+      ],
+      "end": 200000,
+      "gap": 2000,
+      "start": 100
+     },
+     "displayName": "Price",
+     "position": 64
+    }
+   ]
+  },
+  "multilevel": {
+   "list": [
+    {
+     "breadcrumb": {
+      "child": {
+       "filterField": "categoryPath",
+       "level": 2,
+       "values": [
+        {
+         "name": "Mobiles and Accessories"
+        }
+       ]
+      },
+      "filterField": "categoryPath",
+      "level": 1,
+      "values": [
+       {
+        "name": "Electronics"
+       }
+      ]
+     },
+     "displayName": "Category",
+     "filterField": "categoryPath",
+     "level": 3,
+     "position": 65,
+     "values": [
+      {
+       "count": 16,
+       "name": "Mobile Accessories"
+      },
+      {
+       "count": 16,
+       "name": "Mobiles"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "stats": {
+  "price": {
+   "count": 32,
+   "max": 305490,
+   "mean": 112344.41,
+   "min": 1299,
+   "sum": 3595021
+  }
+ }
+}

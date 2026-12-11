@@ -24,16 +24,25 @@ STORES = [
     (StoreName.FLIPKART, AcquisitionMethod.HTML, True),
     (StoreName.APPLE_INDIA, AcquisitionMethod.HTML, True),
     (StoreName.GIRIAS, AcquisitionMethod.HTML, True),
+    (StoreName.VIJAY_SALES, AcquisitionMethod.PUBLIC_API, True),
+    (StoreName.ONEPLUS_INDIA, AcquisitionMethod.PUBLIC_API, True),
+    (StoreName.SANGEETHA_MOBILES, AcquisitionMethod.PUBLIC_API, True),
+    (StoreName.POORVIKA, AcquisitionMethod.HTML, True),
+    (StoreName.TATA_CLIQ, AcquisitionMethod.PUBLIC_API, True),
     (StoreName.CROMA, AcquisitionMethod.CONSENSUS_ONLY, False),
     (StoreName.RELIANCE_DIGITAL, AcquisitionMethod.CONSENSUS_ONLY, False),
-    (StoreName.VIJAY_SALES, AcquisitionMethod.GRAPHQL_NEEDS_SPIKE, None),
 ]
 
 
 def seed_catalogue(db) -> None:
     for name, method, works in STORES:
-        if not db.query(Store).filter_by(name=name).first():
+        existing = db.query(Store).filter_by(name=name).first()
+        if not existing:
             db.add(Store(name=name, acquisition_method=method, automation_works=works))
+        elif str(existing.acquisition_method) != str(method) or existing.automation_works != works:
+            # keep store metadata in sync with code (health fields preserved)
+            existing.acquisition_method = str(method)
+            existing.automation_works = works
     for brand, model, ram, storages in PRODUCTS:
         product = db.query(Product).filter_by(brand=brand, model=model).first()
         if not product:

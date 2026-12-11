@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 
 from .constants import Condition, ReadingStatus
 from .extraction import Extraction
-from .matching import BAD_CONDITION_WORDS, parse_title
+from .matching import ACCESSORY_WORDS, BAD_CONDITION_WORDS, parse_title
 
 
 @dataclass
@@ -36,6 +36,8 @@ def validate(
     parsed = parse_title(extraction.title)
     low = extraction.title.lower()
 
+    if re.search(r"\b(" + "|".join(ACCESSORY_WORDS) + r")\b", low):
+        return ValidationResult(ReadingStatus.REJECTED, ["accessory, not a phone"])
     if any(w in low for w in BAD_CONDITION_WORDS) or extraction.condition != Condition.NEW:
         return ValidationResult(ReadingStatus.REJECTED, ["condition is not new"])
     if parsed.model is None:

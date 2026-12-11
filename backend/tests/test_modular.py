@@ -40,6 +40,11 @@ def test_registry_builds_all_adapters_without_network():
         StoreName.FLIPKART,
         StoreName.APPLE_INDIA,
         StoreName.GIRIAS,
+        StoreName.VIJAY_SALES,
+        StoreName.ONEPLUS_INDIA,
+        StoreName.SANGEETHA_MOBILES,
+        StoreName.POORVIKA,
+        StoreName.TATA_CLIQ,
     }
     for name, adapter in registry.items():
         assert adapter.store_name == name
