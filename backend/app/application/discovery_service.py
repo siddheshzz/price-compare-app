@@ -79,7 +79,8 @@ class DiscoveryService:
                 if variant is None:
                     summary["no_variant_match"] += 1
                     continue
-                key = (variant.id, extraction.product_url, extraction.price)
+                eff_colour = extraction.colour or parse_title(extraction.title).colour
+                key = (variant.id, extraction.product_url, extraction.price, eff_colour)
                 if key in recorded:
                     continue
                 recorded.add(key)

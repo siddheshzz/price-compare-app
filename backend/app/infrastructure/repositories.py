@@ -120,15 +120,27 @@ class ReadingRepository:
         )
         return row[0] if row else None
 
-    def latest_per_listing(self, listings):
+    def latest_per_listing(self, listings, colour=None):
         pairs = []
         for listing in listings:
-            latest = (
+            q = (
                 self.db.query(Reading)
                 .filter_by(listing_id=listing.id)
                 .order_by(Reading.observed_at.desc())
-                .first()
             )
+            if colour:
+                # Latest reading OF THAT COLOUR (a listing may carry several
+                # colours, e.g. Apple's shared buy-page URL).
+                latest = next(
+                    (
+                        r
+                        for r in q.all()
+                        if (r.colour or listing.colour or "").lower() == colour.lower()
+                    ),
+                    None,
+                )
+            else:
+                latest = q.first()
             if latest:
                 pairs.append((listing, latest))
         return pairs

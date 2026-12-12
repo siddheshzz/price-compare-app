@@ -76,6 +76,31 @@ def test_colour_filter_colours_and_history(db):
     assert hist["series"][0]["points"][0]["price"] in (70000, 71000)
 
 
+def test_colour_filter_uses_latest_of_that_colour_on_shared_url(db):
+    # Same listing URL, two colours over time: Mint first, then Navy.
+    # Filtering by Mint must return the Mint reading, not the Navy latest.
+    cat = client.get("/catalogue").json()
+    s25 = next(p for p in cat if p["model"] == "Galaxy S25")
+    variant_id = next(v["id"] for v in s25["variants"] if v["storage_gb"] == 256)
+    for colour, price in (("Mint", 70000), ("Navy", 71000)):
+        r = client.post(
+            "/readings",
+            json={
+                "title": f"Samsung Galaxy S25 5G Smartphone ({colour}, 12GB RAM, 256GB Storage)",
+                "price": price,
+                "mrp": 90000,
+                "in_stock": True,
+                "seller": "Test Seller",
+                "store": "Amazon.in",
+                "product_url": "https://www.amazon.in/dp/SHARED0001",
+                "source": "manual_test",
+            },
+        )
+        assert r.status_code == 200, r.text
+    mint = client.get("/compare", params={"variant_id": variant_id, "colour": "Mint"}).json()
+    assert len(mint) == 1 and mint[0]["price"] == 70000
+
+
 def test_post_lookalike_title_rejected_by_validation_flag(db):
     # S25 Ultra title for an S25 variant must not become an accepted reading:
     # record_extraction matches S25 Ultra variant instead, so assert via /compare

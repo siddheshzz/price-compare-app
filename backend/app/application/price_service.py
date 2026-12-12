@@ -76,7 +76,7 @@ class PriceService:
         now = now or datetime.now(UTC)
         rows = []
         for listing, latest in self.readings.latest_per_listing(
-            self.listings.for_variant(variant_id)
+            self.listings.for_variant(variant_id), colour=colour
         ):
             observed = as_utc(latest.observed_at)
             if observed < now - timedelta(hours=48):
