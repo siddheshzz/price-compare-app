@@ -10,7 +10,10 @@ export function useCatalogue() {
     getCatalogue()
       .then(setCatalogue)
       .catch((e) =>
-        setError(`Backend unreachable (${e}). Start it: cd backend && uvicorn app.main:app --port 8000`));
+        setError(
+          `Backend unreachable (${e}). Start the stack with: docker compose up -d — ` +
+            `or locally: cd backend && uvicorn app.main:app --port 8000`,
+        ));
   }, []);
 
   return { catalogue, error };
