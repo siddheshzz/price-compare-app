@@ -5,12 +5,16 @@ interface Props {
   catalogue: Product[];
   productKey: string; // "Brand|Model"
   storage: string;
+  colours: string[];
+  colour: string;
   onProduct: (key: string) => void;
   onStorage: (storage: string) => void;
+  onColour: (colour: string) => void;
 }
 
-/** The only controls on the page: which phone, which storage. */
-export function PhoneSelector({ catalogue, productKey, storage, onProduct, onStorage }: Props) {
+/** The only controls on the page: phone, storage, colour. */
+export function PhoneSelector({ catalogue, productKey, storage, colours, colour,
+                                onProduct, onStorage, onColour }: Props) {
   const brands = Array.from(new Set(catalogue.map((p) => p.brand)));
   const product = catalogue.find((p) => `${p.brand}|${p.model}` === productKey);
   const storages = Array.from(new Set((product?.variants ?? []).map((v) => v.storage_gb))).sort(
@@ -31,6 +35,12 @@ export function PhoneSelector({ catalogue, productKey, storage, onProduct, onSto
       <select value={storage} onChange={(e) => onStorage(e.target.value)} aria-label="Storage">
         {storages.map((gb) => (
           <option key={gb} value={gb}>{storageLabel(gb)}</option>
+        ))}
+      </select>
+      <select value={colour} onChange={(e) => onColour(e.target.value)} aria-label="Colour">
+        <option value="">Any colour</option>
+        {colours.map((c) => (
+          <option key={c} value={c}>{c}</option>
         ))}
       </select>
     </section>

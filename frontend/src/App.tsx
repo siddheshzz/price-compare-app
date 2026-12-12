@@ -1,14 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { ComparisonTable } from "./components/ComparisonTable";
+import { PriceHistory } from "./components/PriceHistory";
 import { PhoneSelector } from "./components/PhoneSelector";
 import { useCatalogue } from "./hooks/useCatalogue";
+import { useColours } from "./hooks/useColours";
 import { useCompare } from "./hooks/useCompare";
+import { useHistory } from "./hooks/useHistory";
+import { ReadingStatus } from "./lib/constants";
 
 /** One clean page: pick a phone + storage, see store prices, lowest first. */
 export default function App() {
   const { catalogue, error } = useCatalogue();
   const [productKey, setProductKey] = useState("");
   const [storage, setStorage] = useState("");
+  const [colour, setColour] = useState("");
 
   // Default: Galaxy S25 256GB if present, else the first phone/storage.
   useEffect(() => {
@@ -24,7 +29,10 @@ export default function App() {
     return product?.variants.find((v) => String(v.storage_gb) === storage) ?? null;
   }, [catalogue, productKey, storage]);
 
-  const { rows } = useCompare(variant?.id ?? null);
+  const colours = useColours(variant?.id ?? null);
+  const { rows } = useCompare(variant?.id ?? null, colour);
+  const history = useHistory(variant?.id ?? null, colour);
+  const lowestStore = rows.find((r) => r.status === ReadingStatus.ACCEPTED)?.store;
 
   return (
     <div className="app">
@@ -33,16 +41,21 @@ export default function App() {
         catalogue={catalogue}
         productKey={productKey}
         storage={storage}
+        colours={colours}
+        colour={colour}
+        onColour={setColour}
         onProduct={(key) => {
+          setColour("");
           setProductKey(key);
           const p = catalogue.find((x) => `${x.brand}|${x.model}` === key);
           const v = p?.variants.find((x) => x.storage_gb === 256) ?? p?.variants[0];
           setStorage(v ? String(v.storage_gb) : "");
         }}
-        onStorage={setStorage}
+        onStorage={(gb) => { setColour(""); setStorage(gb); }}
       />
       {error && <p className="error">{error}</p>}
       <ComparisonTable rows={rows} />
+      <PriceHistory series={history} defaultStore={lowestStore} />
       <p className="hint">Click a store to open its listing and verify the price.</p>
     </div>
   );

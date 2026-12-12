@@ -107,3 +107,41 @@ tr.lowest {
 .error {
   color: #b3261e;
 }
+
+.history {
+  margin-top: 28px;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.history h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.history select {
+  font-size: 13px;
+  padding: 6px 8px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  background: #fcfcfd;
+  border: 1px solid #ececf1;
+  border-radius: 10px;
+}
+
+.chart .axis {
+  font-size: 11px;
+  fill: #71717a;
+}

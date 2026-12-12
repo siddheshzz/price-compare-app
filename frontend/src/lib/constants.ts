@@ -12,5 +12,9 @@ export const ReadingStatus = {
 
 export const ENDPOINTS = {
   catalogue: "/catalogue",
-  compare: (variantId: number) => `/compare?variant_id=${variantId}`,
+  compare: (variantId: number, colour?: string) =>
+    `/compare?variant_id=${variantId}${colour ? `&colour=${encodeURIComponent(colour)}` : ""}`,
+  colours: (variantId: number) => `/compare/colours?variant_id=${variantId}`,
+  history: (variantId: number, colour?: string) =>
+    `/history?variant_id=${variantId}${colour ? `&colour=${encodeURIComponent(colour)}` : ""}`,
 } as const;
