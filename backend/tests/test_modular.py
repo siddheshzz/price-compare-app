@@ -128,7 +128,15 @@ def test_frontend_naming_conventions():
             assert re.fullmatch(r"[a-z][A-Za-z0-9]*\.ts", name), f"{folder}/{name}"
 
 
-def test_settings_defaults_are_anchored():
+def test_settings_defaults_are_anchored(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     s = Settings.from_env()
-    assert s.database_url.startswith("sqlite:///")
+    assert s.database_url.startswith("postgresql+psycopg://")
     assert s.http_delay_s == 1.0 and s.scheduler_enabled is False
+
+
+def test_settings_normalises_bare_postgres_urls(monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "postgresql://user:pass@db:5432/app")
+    assert Settings.from_env().database_url == "postgresql+psycopg://user:pass@db:5432/app"
+    monkeypatch.setenv("DATABASE_URL", "postgres://user:pass@db:5432/app")
+    assert Settings.from_env().database_url == "postgresql+psycopg://user:pass@db:5432/app"

@@ -54,7 +54,7 @@ framework; swapping storage means rewriting `infrastructure/` only.
 **Compare (read):** `ComparisonTable` (store name = link to `product_url`)
 ← `useCompare` ← `GET /compare` ← `PriceService.get_compare` (repositories →
 latest reading per listing → one row per store, lowest valid first;
-stale >12h flagged, >48h hidden) ← SQLite.
+stale >12h flagged, >48h hidden) ← PostgreSQL.
 
 **Discovery (write):** button → `POST /discover/{store}` →
 `DiscoveryService` → `adapter.search(query)` → catalogue pre-filter
@@ -91,7 +91,7 @@ refresh/discovery happen in the backend (scheduler + API).
 
 | Var | Default | Meaning |
 |---|---|---|
-| `DATABASE_URL` | `sqlite:///<backend>/price_compare.db` | storage |
+| `DATABASE_URL` | `postgresql+psycopg://pricecompare:…@localhost:5432/pricecompare` | storage (PostgreSQL; tests use temp SQLite) |
 | `CORS_ORIGINS` | `http://localhost:5173` | allowed frontend origins |
 | `RETAILER_DELAY_S` / `RETAILER_TIMEOUT_S` | `1.0` / `25` | polite fetch pacing |
 | `ENABLE_SCHEDULER` / `PRICE_REFRESH_HOURS` | off / `6` | periodic refresh |
@@ -124,7 +124,8 @@ Run everything with `bash scripts/check.sh` (also in CI, `.github/workflows/ci.y
 
 ## Known POC limits (honest)
 
-Single-process scheduler (no distributed locking), SQLite only. Eleven
+Single-process scheduler (no distributed locking); PostgreSQL for runtime
+data (the test suite uses throwaway SQLite files for speed). Eleven
 retailers have live adapters (see `docs/VENDOR-RESEARCH.md` for how each
 was unlocked — site search JSON APIs where they exist, SSR data, or a
 browser-rendered adapter for Samsung). Croma/Reliance Digital remain

@@ -8,9 +8,8 @@ every layer, so it must depend on nothing.
 import os
 from dataclasses import dataclass
 from functools import lru_cache
-from pathlib import Path
 
-BACKEND_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_DATABASE_URL = "postgresql+psycopg://pricecompare:<set-in-local-env>@localhost:5432/pricecompare"
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
@@ -29,10 +28,14 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
+        database_url = os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL)
+        # Normalise bare postgres URLs to the psycopg dialect SQLAlchemy expects.
+        for bare in ("postgresql://", "postgres://"):
+            if database_url.startswith(bare):
+                database_url = "postgresql+psycopg://" + database_url[len(bare) :]
+                break
         return cls(
-            database_url=os.environ.get(
-                "DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'price_compare.db'}"
-            ),
+            database_url=database_url,
             cors_origins=tuple(
                 o.strip()
                 for o in os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",")

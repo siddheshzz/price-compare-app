@@ -13,7 +13,7 @@ SessionLocal = sessionmaker(bind=engine)
 
 
 def _add_missing_columns() -> None:
-    """Tiny SQLite-friendly migration: add colour columns to older DBs."""
+    """Tiny migration: add colour columns to pre-colour databases (works on SQLite + Postgres)."""
     inspector = inspect(engine)
     wanted = {"listings": "colour", "readings": "colour"}
     with engine.begin() as conn:

@@ -22,7 +22,7 @@ used to unlock the others).
 Built incrementally, one milestone per commit:
 
 - [x] M0 Feasibility investigation — `docs/FEASIBILITY.md`
-- [x] M1 Core backend (SQLite/schema, catalogue, validation, pytest) — `backend/`, 18 tests passing
+- [x] M1 Core backend (schema, catalogue, validation, pytest) — `backend/` (database: **PostgreSQL**; tests use throwaway SQLite files for speed)
 - [x] M2 First real retailer (Amazon — see feasibility report) — live tested 2026-12-11: 16 candidates → 6 saved, 10 look-alikes skipped
 - [x] M3 React comparison dashboard — filters, per-store lowest-valid table, source labels, stale flags, store-status page; build + live API check passed
 - [x] M4 Additional retailers — Flipkart live tested (₹91,499 S25 256GB); Vijay Sales GraphQL observed, browser spike still needed (not tested); Croma/Reliance remain Consensus-only (403)
@@ -37,7 +37,7 @@ pip install -r backend/requirements.txt
 bash scripts/check.sh                         # FULL GATE: ruff + pytest + eslint + build
 python3 -m playwright install chromium        # only needed for the Samsung India browser adapter
 python3 -m pytest backend/tests -q          # 53 tests (unit + saved-response + architecture)
-cd backend && uvicorn app.main:app --reload --port 8000
+cd backend && uvicorn app.main:app --reload --port 8000   # needs a reachable Postgres (DATABASE_URL, see .env.example) or: docker compose up -d postgres
 # optional automation: ENABLE_SCHEDULER=1 PRICE_REFRESH_HOURS=6 uvicorn app.main:app --port 8000
 # GET /health  GET /catalogue  GET /stores  POST /readings  GET /compare?variant_id=N
 # POST /discover/amazon | /discover/flipkart   POST /automate/refresh-now   /community/*
@@ -61,12 +61,15 @@ docker compose up --build
 |---|---|---|
 | Frontend | http://localhost:5173 | the clean price page |
 | Backend  | http://localhost:8000/docs | FastAPI (interactive API docs) |
-| Adminer  | http://localhost:8080 | DB admin: System **SQLite**, Server `/data/price_compare.db` (no username/password needed for SQLite) |
+| Adminer  | http://localhost:8080 | DB admin: System **PostgreSQL**, prefilled server `postgres` + the `POSTGRES_*` credentials below |
+| Metabase | http://localhost:3000 | Optional analytics UI; after first-run setup add a PostgreSQL data source (host `postgres`, port 5432) |
+| Postgres | localhost:5433 | `pricecompare` / `pricecompare` / `pricecompare` (local dev defaults, see `.env.example`; host port 5433 avoids a local PostgreSQL on 5432) |
 
-- Data lives in the named Docker volume `db-data` (SQLite at `/data/price_compare.db`).
-  A fresh volume starts with the catalogue but **no prices** — populate with discovery calls, e.g.
+- Data lives in the named Docker volume `pg-data` (PostgreSQL). A fresh volume starts
+  with the catalogue but **no prices** — populate with discovery calls, e.g.
   `curl -X POST "http://localhost:8000/discover/Apple%20India" -H 'Content-Type: application/json' -d '{"query":"iPhone 18 Pro"}'`
-  (or copy an existing local DB in: `docker compose stop backend && docker compose cp backend/price_compare.db backend:/data/ && docker compose up -d backend`).
+  (or migrate an existing SQLite file in:
+  `DATABASE_URL=postgresql+psycopg://pricecompare:<set-in-local-env>@localhost:5433/pricecompare python3 scripts/migrate_sqlite_to_postgres.py`).
 - Stop: `docker compose down` (keeps data) · reset everything incl. data: `docker compose down -v`.
 - Tunables via `.env` or shell env: `ENABLE_SCHEDULER` (default `1`), `PRICE_REFRESH_HOURS` (default `6`).
 
