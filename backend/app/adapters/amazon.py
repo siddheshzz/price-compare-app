@@ -100,12 +100,23 @@ def search_url(query: str) -> str:
     return f"{BASE}/s?k={quote(query)}"
 
 
+def _fetch_checked(url: str) -> str:
+    """Amazon throttles automated bursts with a tiny interstitial page
+    (observed: ~2.3 KB, no captcha text). Treat that as blocked, honestly."""
+    from ..ports.retailers import RetailerBlocked
+
+    html = fetch_html(url)
+    if len(html) < 20000:
+        raise RetailerBlocked(f"suspicious tiny response ({len(html)} bytes) for {url}")
+    return html
+
+
 def fetch_search(query: str) -> list[Extraction]:
-    return parse_search_cards(fetch_html(search_url(query)))
+    return parse_search_cards(_fetch_checked(search_url(query)))
 
 
 def fetch_product(url: str) -> Extraction:
-    return parse_product_html(fetch_html(url), url)
+    return parse_product_html(_fetch_checked(url), url)
 
 
 class AmazonAdapter:
@@ -117,7 +128,15 @@ class AmazonAdapter:
         self._http = http
 
     def search(self, query: str) -> list[Extraction]:
-        return parse_search_cards(self._http.fetch_html(search_url(query)))
+        return parse_search_cards(self._fetch_checked(search_url(query)))
 
     def fetch_product(self, url: str) -> Extraction:
-        return parse_product_html(self._http.fetch_html(url), url)
+        return parse_product_html(self._fetch_checked(url), url)
+
+    def _fetch_checked(self, url: str) -> str:
+        from ..ports.retailers import RetailerBlocked
+
+        html = self._http.fetch_html(url)
+        if len(html) < 20000:
+            raise RetailerBlocked(f"suspicious tiny response ({len(html)} bytes) for {url}")
+        return html

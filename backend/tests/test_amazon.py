@@ -39,6 +39,20 @@ SYNTHETIC_PRODUCT = """
 </body></html>"""
 
 
+def test_tiny_throttle_response_is_blocked(monkeypatch):
+    # Amazon answers bursts with a ~2KB interstitial (no captcha text).
+    # The adapter must surface that as blocked, not as "0 products".
+    import app.adapters.amazon as amazon_module
+    from app.ports.retailers import RetailerBlocked
+
+    monkeypatch.setattr(amazon_module, "fetch_html", lambda url: "<html>throttled</html>")
+    try:
+        amazon_module.fetch_search("Samsung Galaxy S25 512GB")
+        raise AssertionError("expected RetailerBlocked")
+    except RetailerBlocked:
+        pass
+
+
 def test_product_page_parser_synthetic_html():
     r = parse_product_html(SYNTHETIC_PRODUCT, "https://www.amazon.in/dp/B0TEST0001")
     assert r.price == 70150 and r.mrp == 91499
