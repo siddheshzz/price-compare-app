@@ -145,3 +145,53 @@ tr.lowest {
   font-size: 11px;
   fill: #71717a;
 }
+
+.reset-btn {
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  background: #fff;
+  color: #16161a;
+  cursor: pointer;
+}
+
+.reset-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.store-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid #d4d4d8;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip.on {
+  border-color: #16161a;
+  background: #f4f4f5;
+}
+
+.chip input {
+  margin: 0;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}

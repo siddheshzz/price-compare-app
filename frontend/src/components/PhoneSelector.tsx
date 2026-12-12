@@ -10,11 +10,13 @@ interface Props {
   onProduct: (key: string) => void;
   onStorage: (storage: string) => void;
   onColour: (colour: string) => void;
+  onReset: () => void;
+  canReset: boolean;
 }
 
 /** The only controls on the page: phone, storage, colour. */
 export function PhoneSelector({ catalogue, productKey, storage, colours, colour,
-                                onProduct, onStorage, onColour }: Props) {
+                                onProduct, onStorage, onColour, onReset, canReset }: Props) {
   const brands = Array.from(new Set(catalogue.map((p) => p.brand)));
   const product = catalogue.find((p) => `${p.brand}|${p.model}` === productKey);
   const storages = Array.from(new Set((product?.variants ?? []).map((v) => v.storage_gb))).sort(
@@ -43,6 +45,9 @@ export function PhoneSelector({ catalogue, productKey, storage, colours, colour,
           <option key={c} value={c}>{c}</option>
         ))}
       </select>
+      <button type="button" className="reset-btn" onClick={onReset} disabled={!canReset}>
+        Reset filters
+      </button>
     </section>
   );
 }

@@ -15,14 +15,29 @@ export default function App() {
   const [storage, setStorage] = useState("");
   const [colour, setColour] = useState("");
 
+  const defaultSelection = useMemo(() => {
+    const p = catalogue.find((x) => x.model === "Galaxy S25") ?? catalogue[0];
+    if (!p) return null;
+    const v = p.variants.find((x) => x.storage_gb === 256) ?? p.variants[0];
+    return { key: `${p.brand}|${p.model}`, storage: v ? String(v.storage_gb) : "" };
+  }, [catalogue]);
+
   // Default: Galaxy S25 256GB if present, else the first phone/storage.
   useEffect(() => {
-    if (!catalogue.length || productKey) return;
-    const p = catalogue.find((x) => x.model === "Galaxy S25") ?? catalogue[0];
-    const v = p.variants.find((x) => x.storage_gb === 256) ?? p.variants[0];
-    setProductKey(`${p.brand}|${p.model}`);
-    if (v) setStorage(String(v.storage_gb));
-  }, [catalogue, productKey]);
+    if (!catalogue.length || productKey || !defaultSelection) return;
+    setProductKey(defaultSelection.key);
+    setStorage(defaultSelection.storage);
+  }, [catalogue, productKey, defaultSelection]);
+
+  const canReset =
+    !!defaultSelection &&
+    (productKey !== defaultSelection.key || storage !== defaultSelection.storage || colour !== "");
+  const resetFilters = () => {
+    if (!defaultSelection) return;
+    setProductKey(defaultSelection.key);
+    setStorage(defaultSelection.storage);
+    setColour("");
+  };
 
   const variant = useMemo(() => {
     const product = catalogue.find((p) => `${p.brand}|${p.model}` === productKey);
@@ -52,6 +67,8 @@ export default function App() {
           setStorage(v ? String(v.storage_gb) : "");
         }}
         onStorage={(gb) => { setColour(""); setStorage(gb); }}
+        onReset={resetFilters}
+        canReset={canReset}
       />
       {error && <p className="error">{error}</p>}
       <ComparisonTable rows={rows} />
