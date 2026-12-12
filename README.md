@@ -14,7 +14,9 @@ compare how their prices moved over time.
 
 ![alt text](image.png)
 
+https://github.com/user-attachments/assets/9d8b986c-cf41-41a7-920e-3c0eb44a0595
 
+![alt text](UI.png)
 
 ## How to run it
 
