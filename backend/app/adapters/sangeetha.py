@@ -52,6 +52,7 @@ def parse_search_json(data: dict) -> list[Extraction]:
                 mrp=mrp,
                 in_stock=True if stock == 1 else (False if stock == 0 else None),
                 seller=StoreName.SANGEETHA_MOBILES,
+                colour=p.get("color"),
                 source=SourceType.PUBLIC_API,
                 product_url=url,
                 external_product_id=p.get("item_code") or str(p.get("product_id") or ""),

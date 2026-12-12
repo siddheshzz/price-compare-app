@@ -647,7 +647,3 @@ I want to demonstrate that:
 I do not expect all five retailers to work.
 
 I expect an honest technical demonstration of what is achievable.
-
-**START WITH MILESTONE 0: FEASIBILITY AND API INVESTIGATION.**
-
-Do not start coding until you present the findings and receive my approval.

@@ -49,6 +49,7 @@ class Listing(Base):
     store_id = Column(Integer, ForeignKey("stores.id"), nullable=False)
     product_url = Column(String, nullable=False)
     external_product_id = Column(String, nullable=True)
+    colour = Column(String, nullable=True)  # discovered colour for this listing, if any
     enabled = Column(Boolean, default=True)
 
 
@@ -62,6 +63,7 @@ class Reading(Base):
     mrp = Column(Integer, nullable=True)
     in_stock = Column(Boolean, nullable=True)
     seller = Column(String, nullable=True)
+    colour = Column(String, nullable=True)  # colour observed for this reading, if known
     source = Column(String, nullable=False)  # public_api | html | browser | community | manual_test
     status = Column(
         String, nullable=False

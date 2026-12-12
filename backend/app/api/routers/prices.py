@@ -35,6 +35,20 @@ def create_reading(payload: ReadingIn, db: Session = Depends(get_db)):
 
 
 @router.get("/compare")
-def compare(variant_id: int, db: Session = Depends(get_db)):
+def compare(variant_id: int, colour: str | None = None, db: Session = Depends(get_db)):
     """Latest valid reading per store (stale>12h flagged, >48h hidden)."""
-    return PriceService(db).get_compare(variant_id)
+    return PriceService(db).get_compare(variant_id, colour=colour)
+
+
+@router.get("/compare/colours")
+def compare_colours(variant_id: int, db: Session = Depends(get_db)):
+    """Colours observed for this variant (for the colour selector)."""
+    return PriceService(db).get_colours(variant_id)
+
+
+@router.get("/history")
+def history(
+    variant_id: int, colour: str | None = None, days: int = 90, db: Session = Depends(get_db)
+):
+    """Price history series per listing (oldest point first)."""
+    return PriceService(db).get_history(variant_id, colour=colour, days=days)

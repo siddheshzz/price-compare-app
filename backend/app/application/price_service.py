@@ -34,7 +34,9 @@ class PriceService:
         store = self.stores.by_name(store_name)
         if not store:
             raise ValueError(f"unknown store: {store_name}")
-        variant = self.variants.find_matching(parse_title(extraction.title))
+        parsed = parse_title(extraction.title)
+        colour = extraction.colour or parsed.colour
+        variant = self.variants.find_matching(parsed)
         if variant is None:
             raise ValueError(f"no catalogue variant matches title: {extraction.title!r}")
 
@@ -43,6 +45,7 @@ class PriceService:
             store_id=store.id,
             product_url=extraction.product_url,
             external_product_id=extraction.external_product_id,
+            colour=colour,
         )
         result = validate(
             extraction,
@@ -59,13 +62,16 @@ class PriceService:
             extraction=extraction,
             status=result.status,
             reason="; ".join(result.reasons) or None,
+            colour=colour,
         )
 
-    def get_compare(self, variant_id: int, now=None) -> list[dict]:
+    def get_compare(self, variant_id: int, colour: str | None = None, now=None) -> list[dict]:
         """One row per store: lowest valid (accepted) reading wins.
 
         Stale after 12h (flagged); readings older than 48h are hidden.
         Flagged readings are never sorted ahead of accepted ones.
+        When colour is given, only readings of that colour are considered
+        (legacy readings without a recorded colour are excluded).
         """
         now = now or datetime.now(UTC)
         rows = []
@@ -75,6 +81,9 @@ class PriceService:
             observed = as_utc(latest.observed_at)
             if observed < now - timedelta(hours=48):
                 continue
+            effective_colour = latest.colour or listing.colour
+            if colour and (not effective_colour or effective_colour.lower() != colour.lower()):
+                continue
             store = self.stores.by_id(listing.store_id)
             rows.append(
                 {
@@ -83,6 +92,7 @@ class PriceService:
                     "mrp": latest.mrp,
                     "in_stock": latest.in_stock,
                     "seller": latest.seller,
+                    "colour": effective_colour,
                     "source": latest.source,
                     "status": latest.status,
                     "reason": latest.reason,
@@ -113,6 +123,63 @@ class PriceService:
                 r["price"] or 0,
             ),
         )
+
+    def get_colours(self, variant_id: int, now=None) -> list[str]:
+        """Distinct colours observed for this variant (recent readings first by count)."""
+        now = now or datetime.now(UTC)
+        listings = self.listings.for_variant(variant_id)
+        counts: dict[str, int] = {}
+        for reading in self.readings.list_for_listings(
+            [item.id for item in listings], since=now - timedelta(hours=48)
+        ):
+            colour = reading.colour
+            if not colour:
+                listing = next((item for item in listings if item.id == reading.listing_id), None)
+                colour = listing.colour if listing else None
+            if colour:
+                counts[colour] = counts.get(colour, 0) + 1
+        return [c for c, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+    def get_history(
+        self, variant_id: int, colour: str | None = None, days: int = 90, now=None
+    ) -> dict:
+        """Price history grouped per listing (store + colour + URL), oldest first."""
+        now = now or datetime.now(UTC)
+        listings = self.listings.for_variant(variant_id)
+        by_listing = {item.id: item for item in listings}
+        series: dict[tuple, dict] = {}
+        for reading in self.readings.list_for_listings(
+            [item.id for item in listings], since=now - timedelta(days=days)
+        ):
+            listing = by_listing.get(reading.listing_id)
+            if listing is None:
+                continue
+            effective_colour = reading.colour or listing.colour
+            if colour and (not effective_colour or effective_colour.lower() != colour.lower()):
+                continue
+            store = self.stores.by_id(listing.store_id)
+            key = (store.name if store else None, effective_colour, listing.product_url)
+            bucket = series.setdefault(
+                key,
+                {
+                    "store": key[0],
+                    "colour": effective_colour,
+                    "product_url": listing.product_url,
+                    "points": [],
+                },
+            )
+            bucket["points"].append(
+                {
+                    "observed_at": as_utc(reading.observed_at),
+                    "price": reading.price,
+                    "mrp": reading.mrp,
+                    "in_stock": reading.in_stock,
+                    "seller": reading.seller,
+                    "source": reading.source,
+                    "status": reading.status,
+                }
+            )
+        return {"variant_id": variant_id, "days": days, "series": list(series.values())}
 
 
 # --- module-level convenience wrappers (back-compat for older callers) ---

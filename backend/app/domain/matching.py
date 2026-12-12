@@ -100,7 +100,13 @@ def parse_title(title: str) -> ParsedTitle:
         if m and int(m.group(1)) < int(m.group(2)):
             p.ram_gb = p.ram_gb or int(m.group(1))
             p.storage_gb = int(m.group(2))
-    m = re.search(r"\(([^,\)]+),", title)  # colour: "(Mint, 12GB RAM, …)"
-    if m and not re.search(r"\d", m.group(1)) and len(m.group(1).strip()) >= 3:
-        p.colour = m.group(1).strip()
+    m = re.search(r"\(([^)]+)\)", title)
+    if m:
+        # "(Mint, 12GB RAM, …)" and "(256GB Storage, Burgundy)" both occur:
+        # the colour is the first parenthetical segment without digits.
+        for segment in m.group(1).split(","):
+            segment = segment.strip()
+            if segment and not re.search(r"\d", segment) and len(segment) >= 3:
+                p.colour = segment
+                break
     return p

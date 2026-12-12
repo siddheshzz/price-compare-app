@@ -22,6 +22,7 @@ def test_saved_real_buy_page_variants():
     pro_256 = [v for v in variants if v.title == "iPhone 18 Pro 256GB Silver"]
     assert len(pro_256) == 1
     assert pro_256[0].price == 164900 and pro_256[0].source == SourceType.HTML
+    assert pro_256[0].colour == "Silver"
     assert pro_256[0].seller == StoreName.APPLE_INDIA
     assert pro_256[0].external_product_id  # sku present
 

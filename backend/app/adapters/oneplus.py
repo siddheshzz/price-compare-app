@@ -40,6 +40,7 @@ def parse_goods_json(data: dict) -> list[Extraction]:
                     mrp=_int(sku.get("originalPrice")),
                     in_stock=bool(sku.get("hasStock")) if "hasStock" in sku else None,
                     seller=StoreName.ONEPLUS_INDIA,
+                    colour=(sku.get("color") or {}).get("optLabel"),
                     source=SourceType.PUBLIC_API,
                     product_url=url,
                     external_product_id=sku.get("skuCode"),

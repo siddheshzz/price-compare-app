@@ -13,6 +13,7 @@ class Extraction:
     mrp: int | None = None
     in_stock: bool | None = None
     seller: str | None = None
+    colour: str | None = None  # explicit when the source data carries it
     condition: str = Condition.NEW
     source: str = SourceType.HTML
     product_url: str = ""

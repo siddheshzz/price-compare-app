@@ -46,6 +46,12 @@ def test_parse_storage_before_colour_word():
     assert (p.model, p.storage_gb) == ("iPhone 18 Pro Max", 1024)
 
 
+def test_parse_colour_from_storage_first_parenthetical():
+    # Vijay-style titles: "(256GB Storage, Burgundy)" — colour is 2nd segment.
+    p = parse_title("Apple iPhone 18 Pro (256GB Storage, Burgundy)")
+    assert p.colour == "Burgundy" and p.storage_gb == 256
+
+
 def test_correct_product_accepted():
     assert validate(ex(), **S25_256).status == "accepted"
 

@@ -33,6 +33,7 @@ def parse_buy_page(html: str, url: str = BUY_PAGE_URL) -> list[Extraction]:
     out = []
     for m in _VARIANT_RE.finditer(html):
         sku, _part, price, name = m.groups()
+        colour_m = re.search(r"\b\d+\s*(?:GB|TB)\s+(.+)$", _clean(name))
         out.append(
             Extraction(
                 title=_clean(name),
@@ -40,6 +41,7 @@ def parse_buy_page(html: str, url: str = BUY_PAGE_URL) -> list[Extraction]:
                 mrp=None,
                 in_stock=True,
                 seller=StoreName.APPLE_INDIA,
+                colour=colour_m.group(1).strip() if colour_m else None,
                 source=SourceType.HTML,
                 product_url=url,
                 external_product_id=sku,

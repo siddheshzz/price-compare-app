@@ -59,7 +59,9 @@ class ListingRepository:
     def __init__(self, db):
         self.db = db
 
-    def get_or_create(self, *, variant_id, store_id, product_url, external_product_id=None):
+    def get_or_create(
+        self, *, variant_id, store_id, product_url, external_product_id=None, colour=None
+    ):
         listing = (
             self.db.query(Listing)
             .filter_by(variant_id=variant_id, store_id=store_id, product_url=product_url)
@@ -72,8 +74,11 @@ class ListingRepository:
                 product_url=product_url,
                 external_product_id=external_product_id,
             )
+            listing.colour = colour
             self.db.add(listing)
             self.db.flush()
+        elif colour and not listing.colour:
+            listing.colour = colour  # backfill on first coloured observation
         return listing
 
     def enabled(self, limit=20):
@@ -87,13 +92,14 @@ class ReadingRepository:
     def __init__(self, db):
         self.db = db
 
-    def add(self, *, listing_id, extraction, status, reason=None):
+    def add(self, *, listing_id, extraction, status, reason=None, colour=None):
         reading = Reading(
             listing_id=listing_id,
             price=extraction.price,
             mrp=extraction.mrp,
             in_stock=extraction.in_stock,
             seller=extraction.seller,
+            colour=colour,
             source=extraction.source,
             status=status,
             observed_at=extraction.observed_at,
@@ -126,6 +132,19 @@ class ReadingRepository:
             if latest:
                 pairs.append((listing, latest))
         return pairs
+
+    def list_for_listings(self, listing_ids, since=None):
+        """All readings for the given listings, oldest first (for history)."""
+        if not listing_ids:
+            return []
+        q = (
+            self.db.query(Reading)
+            .filter(Reading.listing_id.in_(listing_ids))
+            .order_by(Reading.observed_at.asc())
+        )
+        if since is not None:
+            q = q.filter(Reading.observed_at >= since)
+        return q.all()
 
 
 class CommunityRepository:

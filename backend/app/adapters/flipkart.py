@@ -141,6 +141,7 @@ def parse_product_html(html: str, url: str) -> Extraction:
         mrp=card_mrp,
         in_stock=True if availability.endswith("InStock") else (False if availability else None),
         seller=seller,
+        colour=product.get("color"),
         source=SourceType.HTML,
         product_url=url,
         external_product_id=product.get("sku"),
