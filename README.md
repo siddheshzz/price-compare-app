@@ -48,6 +48,30 @@ python3 scripts/run_amazon_live.py                                # live Amazon 
 See `ARCHITECTURE.md` for config env vars and how to add a retailer adapter
 (new adapter + one registry line; no service/router/UI changes).
 
+## Run with Docker (recommended)
+
+Requires Docker with the Compose plugin. One command builds and starts
+everything (frontend via nginx, which proxies `/api` to the backend):
+
+```bash
+docker compose up --build
+```
+
+| Service  | URL | Notes |
+|---|---|---|
+| Frontend | http://localhost:5173 | the clean price page |
+| Backend  | http://localhost:8000/docs | FastAPI (interactive API docs) |
+| Adminer  | http://localhost:8080 | DB admin: System **SQLite**, Server `/data/price_compare.db` (no username/password needed for SQLite) |
+
+- Data lives in the named Docker volume `db-data` (SQLite at `/data/price_compare.db`).
+  A fresh volume starts with the catalogue but **no prices** — populate with discovery calls, e.g.
+  `curl -X POST "http://localhost:8000/discover/Apple%20India" -H 'Content-Type: application/json' -d '{"query":"iPhone 18 Pro"}'`
+  (or copy an existing local DB in: `docker compose stop backend && docker compose cp backend/price_compare.db backend:/data/ && docker compose up -d backend`).
+- Stop: `docker compose down` (keeps data) · reset everything incl. data: `docker compose down -v`.
+- Tunables via `.env` or shell env: `ENABLE_SCHEDULER` (default `1`), `PRICE_REFRESH_HOURS` (default `6`).
+
+Revert point for the pre-Docker working version: git tag **`v1-working`**.
+
 No paid APIs, no proxies,
 no CAPTCHA/anti-bot bypass; robots.txt-disallowed paths are not used.
 Real, saved-response, mock and untested states are always labelled honestly.

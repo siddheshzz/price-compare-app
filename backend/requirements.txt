@@ -4,6 +4,6 @@ sqlalchemy>=2.0
 httpx
 beautifulsoup4
 lxml
-playwright
+playwright==1.66.0
 apscheduler
 pytest
