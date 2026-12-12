@@ -8,3 +8,6 @@ frontend/dist/
 .env
 .DS_Store
 .pytest_cache/
+# Regenerated browser/network captures may contain session tokens or IPs — never publish raw captures
+docs/feasibility/browser-spike-vendors.json
+*.bundle

@@ -2,7 +2,7 @@
 
 Usage:
   pip install -r backend/requirements.txt   # provides sqlalchemy + psycopg
-  DATABASE_URL=postgresql+psycopg://pricecompare:<set-in-local-env>@localhost:5432/pricecompare \
+  DATABASE_URL=postgresql+psycopg://<user>:<password>@localhost:5433/<db> \
       python3 scripts/migrate_sqlite_to_postgres.py --source backend/price_compare.db
 
 Copies every table in FK-dependency order, preserves ids, then resets the

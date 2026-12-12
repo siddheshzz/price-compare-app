@@ -9,7 +9,8 @@ import os
 from dataclasses import dataclass
 from functools import lru_cache
 
-DEFAULT_DATABASE_URL = "postgresql+psycopg://pricecompare:<set-in-local-env>@localhost:5432/pricecompare"
+# No password baked in: set DATABASE_URL (with credentials) in your environment / .env.
+DEFAULT_DATABASE_URL = "postgresql+psycopg://pricecompare@localhost:5432/pricecompare"
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"

@@ -94,7 +94,7 @@ refresh/discovery happen in the backend (worker process + API).
 
 | Var | Default | Meaning |
 |---|---|---|
-| `DATABASE_URL` | `postgresql+psycopg://pricecompare:…@localhost:5432/pricecompare` | storage (PostgreSQL; tests use temp SQLite) |
+| `DATABASE_URL` | `postgresql+psycopg://<user>:<password>@<host>:5432/<db>` (via env) | storage (PostgreSQL; tests use temp SQLite) |
 | `CORS_ORIGINS` | `http://localhost:5173` | allowed frontend origins |
 | `RETAILER_DELAY_S` / `RETAILER_TIMEOUT_S` | `1.0` / `25` | polite fetch pacing |
 | `PRICE_REFRESH_HOURS` / `REFRESH_MAX_LISTINGS` / `WORKER_RUN_ON_START` | `6` / `0`=all / `1` | worker timer (separate process) |

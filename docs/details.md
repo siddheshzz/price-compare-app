@@ -27,8 +27,8 @@ The important ones:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `DATABASE_URL` | `postgresql+psycopg://pricecompare:…@localhost:5432/pricecompare` | PostgreSQL connection (Docker Compose overrides host/port) |
-| `POSTGRES_USER/PASSWORD/DB` | `pricecompare` | Used by the Compose Postgres/Adminer services |
+| `DATABASE_URL` | `postgresql+psycopg://<user>:<password>@<host>:5432/<db>` (set via `.env` / environment) | PostgreSQL connection (Docker Compose overrides host/port) |
+| `POSTGRES_USER/PASSWORD/DB` | from your local `.env` | Used by the Compose Postgres/Adminer services |
 | `PRICE_REFRESH_HOURS` | `6` | Worker interval between refresh passes |
 | `REFRESH_MAX_LISTINGS` | `0` | `0` = refresh **all** listings; a number caps each pass |
 | `WORKER_RUN_ON_START` | `1` | Run one refresh immediately when the worker starts |
@@ -47,7 +47,7 @@ docker compose up --build
 | Frontend | http://localhost:5173 | the price page (nginx, also proxies `/api` to the backend) |
 | Backend | http://localhost:8000/docs | FastAPI with interactive API docs |
 | Worker | *(no port)* | background refresh process — see “How prices stay fresh” |
-| PostgreSQL | `localhost:5433` | database (`pricecompare` / `pricecompare` / `pricecompare`, local defaults) |
+| PostgreSQL | `localhost:5433` | credentials from your local `.env` (see `.env.example`) |
 | Adminer | http://localhost:8080 | database browser (System: PostgreSQL, prefilled) |
 | Metabase | http://localhost:3000 | optional analytics UI; after first-run setup, add Postgres as a data source (host `postgres`, port 5432) |
 
