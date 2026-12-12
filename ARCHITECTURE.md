@@ -8,7 +8,7 @@ the domain knows nothing about frameworks, databases or retailers.
 │ types.ts · lib/format.ts                                                         │
 │ api/        client (base URL) · catalogue · prices · community   (HTTP only)     │
 │ hooks/      useCatalogue · useCompare · useCommunity               (state/data)  │
-│ components/ Header · Filters · ComparisonTable · CommunityPanel · … (UI only)    │
+│ components/ PhoneSelector · ComparisonTable (UI only)                       │
 │ App.tsx     composition + filter/page state only                                  │
 └─────────────────────────────────────┬────────────────────────────────────────────┘
                                       │ HTTP/JSON (CORS from Settings)
@@ -80,10 +80,12 @@ health (`last_success_at`/`last_error`), one failure never kills the run.
 
 ## Frontend modules
 
-`types.ts` (contracts) · `lib/format.ts` (INR, source labels, dates) ·
-`api/` (one module per resource over a shared `client.ts`) · `hooks/`
-(data fetching/state) · `components/` (presentational; `ComparisonTable`
-store names link to the retailer listing) · `App.tsx` (composition only).
+`types.ts` (contracts) · `lib/format.ts` (INR/storage formatting) ·
+`api/` (catalogue/prices over a shared `client.ts`) · `hooks/`
+(data fetching/state) · `components/` (`PhoneSelector`, `ComparisonTable`:
+two columns — clickable store name and price, lowest highlighted on top) ·
+`App.tsx` (composition only). The page intentionally has no action buttons;
+refresh/discovery happen in the backend (scheduler + API).
 
 ## Configuration (env)
 

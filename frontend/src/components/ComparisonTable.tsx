@@ -1,48 +1,54 @@
 import { ReadingStatus } from "../lib/constants";
-import { fmtTime, inr } from "../lib/format";
+import { inr } from "../lib/format";
 import type { CompareRow } from "../types";
-import { SourceBadge } from "./SourceBadge";
 
 /**
- * The store/source name IS the link: clicking it opens that exact retailer
- * listing (product_url) in a new tab so the user can verify the price.
+ * Clean two-column comparison: store name (click → the retailer's listing)
+ * and price. Valid prices first, lowest on top and highlighted; anything
+ * flagged / unavailable / out of stock sinks below with a short note.
  */
-function StoreLink({ row }: { row: CompareRow }) {
-  if (!row.product_url) return <>{row.store}</>;
-  return (
-    <a className="store-link" href={row.product_url} target="_blank"
-       rel="noopener noreferrer"
-       title={`Open this ${row.store} listing in a new tab`}>
-      {row.store} <span aria-hidden="true">↗</span>
-    </a>
-  );
-}
-
 export function ComparisonTable({ rows }: { rows: CompareRow[] }) {
+  const sorted = [...rows].sort((a, b) => {
+    const rank = (r: CompareRow) => (r.status === ReadingStatus.ACCEPTED ? 0 : 1);
+    return rank(a) - rank(b) || (a.price ?? Infinity) - (b.price ?? Infinity);
+  });
+  const lowestAccepted = sorted.find((r) => r.status === ReadingStatus.ACCEPTED && r.price != null);
+
   return (
     <table>
-      <thead><tr><th>Store</th><th>Price</th><th>MRP</th><th>Availability</th>
-        <th>Last checked</th><th>Source</th><th>Seller</th></tr></thead>
+      <thead>
+        <tr><th>Store</th><th className="price-col">Price</th></tr>
+      </thead>
       <tbody>
-        {rows.map((r, i) => (
-          <tr key={i} className={r.status !== ReadingStatus.ACCEPTED ? "dim" : ""}>
-            <td><StoreLink row={r} /></td>
-            <td className="price">{inr(r.price)}{r.mrp && r.price
-              ? <span className="off"> ({Math.round((1 - r.price / r.mrp) * 100)}% off)</span> : ""}</td>
-            <td>{inr(r.mrp)}</td>
-            <td>{r.status === ReadingStatus.OUT_OF_STOCK ? "Out of stock"
-                : r.status === ReadingStatus.UNAVAILABLE ? `Unavailable${r.reason ? `: ${r.reason}` : ""}`
-                : r.in_stock ? "In stock" : "Unknown"}
-              {r.status === ReadingStatus.FLAGGED &&
-                <span className="flag" title={r.reason ?? ""}> ⚑ flagged{r.reason ? `: ${r.reason}` : ""}</span>}
-              {r.stale && <span className="stale"> stale (&gt;12h)</span>}</td>
-            <td>{fmtTime(r.observed_at)}</td>
-            <td><SourceBadge source={r.source} /></td>
-            <td>{r.seller ?? "—"}</td>
-          </tr>
-        ))}
-        {rows.length === 0 &&
-          <tr><td colSpan={7}>No readings yet for this variant (older than 48h are hidden). Run discovery above.</td></tr>}
+        {sorted.map((r, i) => {
+          const isLowest = r === lowestAccepted;
+          const note =
+            r.status === ReadingStatus.OUT_OF_STOCK ? "Out of stock"
+            : r.status === ReadingStatus.UNAVAILABLE ? (r.reason ?? "Unavailable")
+            : r.status === ReadingStatus.FLAGGED ? "Flagged — not confirmed"
+            : r.status === ReadingStatus.REJECTED ? "Rejected"
+            : r.stale ? "Stale" : null;
+          return (
+            <tr key={`${r.store}-${i}`} className={isLowest ? "lowest" : ""}>
+              <td>
+                {r.product_url ? (
+                  <a className="store-link" href={r.product_url} target="_blank"
+                     rel="noopener noreferrer" title={`Open this ${r.store} listing`}>
+                    {r.store} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : r.store}
+                {isLowest && <span className="lowest-badge">Lowest</span>}
+              </td>
+              <td className="price-col">
+                <span className="price">{inr(r.price)}</span>
+                {note && <span className="note">{note}</span>}
+              </td>
+            </tr>
+          );
+        })}
+        {sorted.length === 0 && (
+          <tr><td colSpan={2} className="empty">No prices yet for this phone.</td></tr>
+        )}
       </tbody>
     </table>
   );
