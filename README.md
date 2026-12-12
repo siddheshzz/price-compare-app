@@ -27,7 +27,7 @@ Built incrementally, one milestone per commit:
 - [x] M3 React comparison dashboard — filters, per-store lowest-valid table, source labels, stale flags, store-status page; build + live API check passed
 - [x] M4 Additional retailers — Flipkart live tested (₹91,499 S25 256GB); Vijay Sales GraphQL observed, browser spike still needed (not tested); Croma/Reliance remain Consensus-only (403)
 - [x] M5 Consensus Hybrid (community submissions) — form, dedupe, one-vote-per-contributor consensus/confidence/disputed/expiry; 7 tests + live API check with sample data
-- [x] M6 Basic automation (scheduler, store health, stale rules) — opt-in APScheduler (`ENABLE_SCHEDULER=1`), `POST /automate/refresh-now`, per-store health tracking; live refresh of 15 listings passed
+- [x] M6 Basic automation (store health, stale rules) — standalone **worker process** (`python -m app.worker`, Compose service `worker`) refreshes all enabled listings on a timer (one pass at startup, then every `PRICE_REFRESH_HOURS`); `POST /automate/refresh-now` for manual runs
 - [x] M7 Optional browser extension — `extension/` (MV3; syntax-validated, not yet loaded in a real browser — see its README)
 
 ## Backend (M1+)
@@ -38,7 +38,7 @@ bash scripts/check.sh                         # FULL GATE: ruff + pytest + eslin
 python3 -m playwright install chromium        # only needed for the Samsung India browser adapter
 python3 -m pytest backend/tests -q          # 53 tests (unit + saved-response + architecture)
 cd backend && uvicorn app.main:app --reload --port 8000   # needs a reachable Postgres (DATABASE_URL, see .env.example) or: docker compose up -d postgres
-# optional automation: ENABLE_SCHEDULER=1 PRICE_REFRESH_HOURS=6 uvicorn app.main:app --port 8000
+# background worker (separate terminal): python3 -m app.worker   # refreshes all listings on a timer
 # GET /health  GET /catalogue  GET /stores  POST /readings  GET /compare?variant_id=N
 # POST /discover/amazon | /discover/flipkart   POST /automate/refresh-now   /community/*
 npm install --prefix frontend && npm run dev --prefix frontend   # http://localhost:5173
@@ -71,7 +71,7 @@ docker compose up --build
   (or migrate an existing SQLite file in:
   `DATABASE_URL=postgresql+psycopg://pricecompare:<set-in-local-env>@localhost:5433/pricecompare python3 scripts/migrate_sqlite_to_postgres.py`).
 - Stop: `docker compose down` (keeps data) · reset everything incl. data: `docker compose down -v`.
-- Tunables via `.env` or shell env: `ENABLE_SCHEDULER` (default `1`), `PRICE_REFRESH_HOURS` (default `6`).
+- Tunables via `.env`: `PRICE_REFRESH_HOURS` (default `6`), `REFRESH_MAX_LISTINGS` (`0` = all), `WORKER_RUN_ON_START` (default `1`). The `worker` Compose service runs the timer; the web backend never schedules anything itself.
 
 Revert point for the pre-Docker working version: git tag **`v1-working`**.
 

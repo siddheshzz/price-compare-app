@@ -30,7 +30,7 @@ the domain knows nothing about frameworks, databases or retailers.
         │  wired in the composition root (api.dependencies / main.create_app)
 
 main.create_app(settings) = composition root: builds engine, seeds catalogue,
-mounts routers, CORS from Settings, opt-in scheduler.
+mounts routers, CORS from Settings. (The timer lives in the separate worker process.)
 ```
 
 ## Backend layers
@@ -61,9 +61,12 @@ stale >12h flagged, >48h hidden) ← PostgreSQL.
 (look-alikes skipped before extra requests) → capped `adapter.fetch_product`
 → `PriceService.record_extraction` (domain validation) → append-only reading.
 
-**Automation:** `ENABLE_SCHEDULER=1` → APScheduler job →
-`RefreshService` re-fetches enabled listings via the registry, updates store
-health (`last_success_at`/`last_error`), one failure never kills the run.
+**Automation:** the standalone **worker process** (`app/worker.py`, Compose
+service `worker`, same backend image, `python -m app.worker`) runs
+`RefreshService` on a timer — once at startup (configurable), then every
+`PRICE_REFRESH_HOURS` — re-fetching *all* enabled listings via the registry
+and updating store health (`last_success_at`/`last_error`); one failure
+never kills the run. The web process itself never schedules anything.
 
 ## Adding a retailer (the modular payoff)
 
@@ -85,7 +88,7 @@ health (`last_success_at`/`last_error`), one failure never kills the run.
 (data fetching/state) · `components/` (`PhoneSelector`, `ComparisonTable`:
 two columns — clickable store name and price, lowest highlighted on top) ·
 `App.tsx` (composition only). The page intentionally has no action buttons;
-refresh/discovery happen in the backend (scheduler + API).
+refresh/discovery happen in the backend (worker process + API).
 
 ## Configuration (env)
 
@@ -94,7 +97,7 @@ refresh/discovery happen in the backend (scheduler + API).
 | `DATABASE_URL` | `postgresql+psycopg://pricecompare:…@localhost:5432/pricecompare` | storage (PostgreSQL; tests use temp SQLite) |
 | `CORS_ORIGINS` | `http://localhost:5173` | allowed frontend origins |
 | `RETAILER_DELAY_S` / `RETAILER_TIMEOUT_S` | `1.0` / `25` | polite fetch pacing |
-| `ENABLE_SCHEDULER` / `PRICE_REFRESH_HOURS` | off / `6` | periodic refresh |
+| `PRICE_REFRESH_HOURS` / `REFRESH_MAX_LISTINGS` / `WORKER_RUN_ON_START` | `6` / `0`=all / `1` | worker timer (separate process) |
 
 ## Testing by layer
 
@@ -124,7 +127,8 @@ Run everything with `bash scripts/check.sh` (also in CI, `.github/workflows/ci.y
 
 ## Known POC limits (honest)
 
-Single-process scheduler (no distributed locking); PostgreSQL for runtime
+Worker is a separate process but still single-instance (no distributed
+locking — run only one worker); PostgreSQL for runtime
 data (the test suite uses throwaway SQLite files for speed). Eleven
 retailers have live adapters (see `docs/VENDOR-RESEARCH.md` for how each
 was unlocked — site search JSON APIs where they exist, SSR data, or a

@@ -23,8 +23,9 @@ class Settings:
     http_timeout_s: float = 25.0
     http_delay_s: float = 1.0  # minimum polite delay between retailer requests
     user_agent: str = DEFAULT_USER_AGENT
-    scheduler_enabled: bool = False
     refresh_hours: float = 6.0
+    refresh_max_listings: int = 0  # 0 = all enabled listings (worker default)
+    worker_run_on_start: bool = True
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -43,8 +44,9 @@ class Settings:
             ),
             http_delay_s=float(os.environ.get("RETAILER_DELAY_S", "1.0")),
             http_timeout_s=float(os.environ.get("RETAILER_TIMEOUT_S", "25")),
-            scheduler_enabled=os.environ.get("ENABLE_SCHEDULER") == "1",
             refresh_hours=float(os.environ.get("PRICE_REFRESH_HOURS", "6")),
+            refresh_max_listings=int(os.environ.get("REFRESH_MAX_LISTINGS", "0")),
+            worker_run_on_start=os.environ.get("WORKER_RUN_ON_START", "1") != "0",
         )
 
 

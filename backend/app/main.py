@@ -35,10 +35,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     for module in (health, catalogue, prices, discovery, community, automation):
         app.include_router(module.router)
 
-    if settings.scheduler_enabled:
-        from .application.refresh_service import start_scheduler
-
-        start_scheduler(settings)
+    # NOTE: periodic refreshing lives in the separate worker process
+    # (python -m app.worker), never in the web process.
     return app
 
 

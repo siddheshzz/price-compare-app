@@ -81,8 +81,9 @@ class ListingRepository:
             listing.colour = colour  # backfill on first coloured observation
         return listing
 
-    def enabled(self, limit=20):
-        return self.db.query(Listing).filter_by(enabled=True).limit(limit).all()
+    def enabled(self, limit=None):
+        q = self.db.query(Listing).filter_by(enabled=True)
+        return q.all() if limit is None else q.limit(limit).all()
 
     def for_variant(self, variant_id):
         return self.db.query(Listing).filter_by(variant_id=variant_id).all()

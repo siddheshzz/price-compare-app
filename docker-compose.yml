@@ -23,8 +23,7 @@ services:
       - "8000:8000"
     environment:
       DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:?<set-in-local-env>}:${POSTGRES_PASSWORD:?<set-in-local-env>}@postgres:5432/${POSTGRES_DB:?<set-in-local-env>}"
-      ENABLE_SCHEDULER: "${ENABLE_SCHEDULER:-1}"
-      PRICE_REFRESH_HOURS: "${PRICE_REFRESH_HOURS:-6}"
+      # NOTE: no scheduler here — periodic refresh runs in the separate `worker` service.
     depends_on:
       postgres:
         condition: service_healthy
@@ -34,6 +33,26 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+
+  # Background worker: refreshes every enabled listing on a timer (plus once at startup).
+  # Same image/code as the backend, different command — no web ports.
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:?<set-in-local-env>}:${POSTGRES_PASSWORD:?<set-in-local-env>}@postgres:5432/${POSTGRES_DB:?<set-in-local-env>}"
+      PRICE_REFRESH_HOURS: "${PRICE_REFRESH_HOURS:-6}"
+      REFRESH_MAX_LISTINGS: "${REFRESH_MAX_LISTINGS:-0}"
+      WORKER_RUN_ON_START: "${WORKER_RUN_ON_START:-1}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      # The worker serves no HTTP — override the image healthcheck with a process-alive check.
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
   frontend:
     build: ./frontend

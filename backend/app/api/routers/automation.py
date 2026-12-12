@@ -8,5 +8,8 @@ router = APIRouter(tags=["automation"])
 
 
 @router.post("/automate/refresh-now")
-def refresh_now(db: Session = Depends(get_db), registry=Depends(get_registry)):
-    return RefreshService(db, registry).refresh_listings()
+def refresh_now(
+    max_listings: int | None = None, db: Session = Depends(get_db), registry=Depends(get_registry)
+):
+    """Manual one-off refresh (the periodic worker does this on a timer)."""
+    return RefreshService(db, registry).refresh_listings(max_listings)

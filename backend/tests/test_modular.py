@@ -132,7 +132,7 @@ def test_settings_defaults_are_anchored(monkeypatch):
     monkeypatch.delenv("DATABASE_URL", raising=False)
     s = Settings.from_env()
     assert s.database_url.startswith("postgresql+psycopg://")
-    assert s.http_delay_s == 1.0 and s.scheduler_enabled is False
+    assert s.http_delay_s == 1.0 and s.refresh_max_listings == 0 and s.worker_run_on_start is True
 
 
 def test_settings_normalises_bare_postgres_urls(monkeypatch):
