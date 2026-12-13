@@ -10,7 +10,7 @@ import { ReadingStatus } from "./lib/constants";
 
 /** One clean page: pick a phone + storage, see store prices, lowest first. */
 export default function App() {
-  const { catalogue, error } = useCatalogue();
+  const { catalogue, state, error, retry } = useCatalogue();
   const [productKey, setProductKey] = useState("");
   const [storage, setStorage] = useState("");
   const [colour, setColour] = useState("");
@@ -70,10 +70,32 @@ export default function App() {
         onReset={resetFilters}
         canReset={canReset}
       />
-      {error && <p className="error">{error}</p>}
-      <ComparisonTable rows={rows} />
-      <PriceHistory series={history} defaultStore={lowestStore} />
-      <p className="hint">Click a store to open its listing and verify the price.</p>
+      {(state === "loading" || state === "waking") && (
+        <div className="notice" role="status" aria-live="polite">
+          <span className="spinner" aria-hidden="true" />
+          {state === "waking" ? (
+            <span>
+              Waking up the server… The free hosting tier sleeps when idle, so the first
+              load can take up to a minute.
+            </span>
+          ) : (
+            <span>Loading prices…</span>
+          )}
+        </div>
+      )}
+      {state === "error" && (
+        <div className="error-box" role="alert">
+          <p className="error">{error}</p>
+          <button type="button" className="retry" onClick={retry}>Try again</button>
+        </div>
+      )}
+      {state === "ready" && (
+        <>
+          <ComparisonTable rows={rows} />
+          <PriceHistory series={history} defaultStore={lowestStore} />
+          <p className="hint">Click a store to open its listing and verify the price.</p>
+        </>
+      )}
     </div>
   );
 }
