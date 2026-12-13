@@ -1,0 +1,56 @@
+name: Refresh prices
+
+# Runs the same one-shot refresh as the local worker (app.worker.run_refresh_once)
+# against the hosted database. Free on GitHub Actions; no always-on worker needed.
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours (UTC), off the hour to avoid the :00 rush
+  workflow_dispatch: # "Run workflow" button for a manual refresh
+
+concurrency:
+  group: refresh-prices
+  cancel-in-progress: false # never run two refreshes at once
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium  # Samsung adapter only
+
+      - name: Check the database secret is set
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Add the NEON_DATABASE_URL repository secret (direct Neon URL, no -pooler)."
+            exit 1
+          fi
+
+      - name: Refresh all enabled listings
+        run: |
+          python - <<'PY'
+          import json, logging, os
+          logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+          from app.config import get_settings
+          from app.worker import run_refresh_once
+
+          summary = run_refresh_once(get_settings())
+          print("summary:", summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("### Price refresh\n\n```json\n" + json.dumps(summary, indent=2) + "\n```\n")
+          PY
