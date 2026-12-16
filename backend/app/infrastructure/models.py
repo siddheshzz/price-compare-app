@@ -38,6 +38,8 @@ class Variant(Base):
     colour = Column(String, nullable=True)  # null = any/unverified
     # Optional reference (e.g. observed MRP) used only for anomaly flagging.
     reference_price = Column(Integer, nullable=True)
+    # values: domain.constants.CatalogueSource (NULL = seed/admin)
+    source = Column(String, nullable=True)
     product = relationship("Product", back_populates="variants")
 
 
@@ -113,3 +115,21 @@ class CommunitySubmission(Base):
     submitted_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
     # values: domain.constants.CommunityStatus
     status = Column(String, nullable=False, default=CommunityStatus.PENDING)
+
+
+class ProductRequest(Base):
+    """One user's request to add a phone that is not in the catalogue.
+    `requester` is a salted hash of the client IP (no raw IPs are stored)."""
+
+    __tablename__ = "product_requests"
+    __table_args__ = (Index("ix_product_requests_key", "request_key"),)
+    id = Column(Integer, primary_key=True)
+    request_key = Column(String, nullable=False)  # "brand|model", lower-case
+    brand = Column(String, nullable=False)
+    model = Column(String, nullable=False)
+    ram_gb = Column(Integer, nullable=True)
+    storage_gb = Column(Integer, nullable=True)
+    query = Column(String, nullable=True)  # what the user typed (trimmed)
+    requester = Column(String, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=True)  # set when added

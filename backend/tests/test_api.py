@@ -1,8 +1,24 @@
+import pytest
 from fastapi.testclient import TestClient
 
+from app.config import get_settings
 from app.main import app
 
 client = TestClient(app)
+ADMIN_KEY = "api-test-admin-key"
+
+
+@pytest.fixture(autouse=True)
+def admin_key(monkeypatch):
+    """POST /readings is admin-only now; GET endpoints stay public."""
+    monkeypatch.setenv("ADMIN_KEY", ADMIN_KEY)
+    get_settings.cache_clear()
+    client.headers.update({"X-Admin-Key": ADMIN_KEY})
+    yield
+    client.headers.pop("X-Admin-Key", None)
+    get_settings.cache_clear()
+
+
 TITLE = "Samsung Galaxy S25 5G Smartphone (Mint, 12GB RAM, 256GB Storage)"
 
 

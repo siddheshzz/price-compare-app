@@ -1,5 +1,5 @@
 import { ListingMatch } from "../lib/constants";
-import { inr, productName, storageLabel } from "../lib/format";
+import { inr, productName, variantLabel } from "../lib/format";
 import type { AdminListing } from "../types";
 import { StoreIcon } from "./StoreIcon";
 
@@ -36,8 +36,7 @@ export function ListingList({ listings, busyId, onApprove, onReject, empty }: Pr
             </div>
             <p className="listing-for">
               For: {l.brand && l.model ? productName(l.brand, l.model) : l.model}
-              {l.storage_gb != null ? ` · ${storageLabel(l.storage_gb)}` : ""}
-              {l.ram_gb != null ? ` · ${l.ram_gb} GB RAM` : ""}
+              {l.storage_gb != null ? ` · ${variantLabel(l.ram_gb, l.storage_gb)}` : ""}
             </p>
             <p className="listing-title">
               Store says: <a href={l.product_url} target="_blank" rel="noopener noreferrer">

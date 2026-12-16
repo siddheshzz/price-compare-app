@@ -3,13 +3,13 @@ from sqlalchemy.orm import Session
 
 from ...application.price_service import PriceService
 from ...domain.extraction import Extraction
-from ..dependencies import get_db
+from ..dependencies import get_db, require_admin
 from ..schemas import ReadingIn
 
 router = APIRouter(tags=["prices"])
 
 
-@router.post("/readings")
+@router.post("/readings", dependencies=[Depends(require_admin)])
 def create_reading(payload: ReadingIn, db: Session = Depends(get_db)):
     extraction = Extraction(
         title=payload.title,

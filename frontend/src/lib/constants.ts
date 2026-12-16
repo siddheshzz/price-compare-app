@@ -26,6 +26,14 @@ export const ListingMatch = {
   REJECTED: "rejected",
 } as const;
 
+/** Mirrors backend RequestStatus. */
+export const RequestStatus = {
+  RECORDED: "recorded",
+  ALREADY_REQUESTED: "already_requested",
+  ADDED: "added",
+  EXISTS: "exists",
+} as const;
+
 /** Mirrors backend CoverageReason, with the text shown to users. */
 export const COVERAGE_LABELS: Record<string, string> = {
   not_supported: "Not supported — blocks automated price checks",
@@ -41,8 +49,10 @@ export const ENDPOINTS = {
     `/compare?variant_id=${variantId}${colour ? `&colour=${encodeURIComponent(colour)}` : ""}`,
   colours: (variantId: number) => `/compare/colours?variant_id=${variantId}`,
   coverage: (variantId: number) => `/compare/coverage?variant_id=${variantId}`,
+  requests: "/requests",
   admin: {
     check: "/admin/check",
+    requests: "/admin/requests",
     products: "/admin/products",
     discover: (productId: number) => `/admin/products/${productId}/discover`,
     productListings: (productId: number) => `/admin/products/${productId}/listings`,

@@ -36,6 +36,9 @@ The important ones:
 | `ADMIN_KEY` | empty | Secret for `/admin` (add phones, verify listings). Empty = admin API **disabled** |
 | `DISCOVERY_SKIP_BROWSER` | `0` | `1` skips browser (Playwright) stores during discovery — set on small web instances (Render free) |
 | `DISCOVERY_MAX_PRODUCTS` | `12` | Product pages fetched per store per search |
+| `REQUEST_THRESHOLD` | `3` | Different people who must ask for a missing phone before it is added automatically |
+| `REQUEST_WINDOW_DAYS` | `30` | How long a request counts |
+| `REQUEST_SALT` | `ADMIN_KEY` | Salt for hashing requester IPs (raw IPs are never stored) |
 
 ### Option A — Docker (recommended, everything included)
 
@@ -151,6 +154,35 @@ Phones are no longer only the hard-coded seed. Open **`/admin`**, enter the
 Under the price table, **Other stores** explains every store without a price
 (not found, only look-alikes found, waiting for review, blocked, not supported).
 
+**RAM + storage variants.** A variant is a RAM + storage pair (e.g. 12 GB + 256 GB;
+RAM can be "any"). Admins add the pairs they know; when a store sells another
+pair of the *same exact model* (a real storage size, sane RAM, not an accessory
+or refurbished), discovery adds that variant automatically. If a title gives no
+RAM and the phone is sold in two RAM sizes for that storage, the title is
+treated as ambiguous and skipped instead of guessed.
+
+### Search and "add this phone" requests
+
+The search box suggests phones and sizes as you type ("pixel 10 12/256",
+"s25 512gb"). If nothing matches — or the size you typed is not listed — you
+can **ask for it** (`POST /requests`). Requests are counted once per person
+(salted hash of the IP, rate-limited to 10/hour); when `REQUEST_THRESHOLD`
+different people ask for the same phone within `REQUEST_WINDOW_DAYS`, it is
+added automatically and every store is searched. Admins see open requests on
+`/admin`. Only known phone brands and model names with a number are accepted
+("best phone" is refused), so the catalogue cannot fill with junk.
+
+### Reading the price table
+
+Each row shows when it was checked and, when the price isn't a confirmed one,
+why: **Stale** (checked > 12 h ago; hidden after 48 h), **Not confirmed**
+(validation flagged it — a big jump, no seller, above MRP), **Out of stock**,
+**Price not shown** (the page had no price — usually out of stock / coming
+soon), **Wrong listing**. The history chart (beside the table on wide screens)
+draws one step line per store, so price cuts are visible as steps down; hover
+or use the arrow keys for every store's price on a date, and the table under
+the chart lists each store's first and last confirmed price and the change.
+
 ### Keeping prices fresh: the worker
 
 The worker (`python -m app.worker`, Compose service `worker`) is a
@@ -182,9 +214,10 @@ The worker (`python -m app.worker`, Compose service `worker`) is a
 | `GET /compare?variant_id=&colour=` | Latest price per store, lowest valid first |
 | `GET /compare/colours?variant_id=` | Colours observed for a variant |
 | `GET /history?variant_id=&colour=&days=90` | Per-listing price series for charts |
-| `POST /readings` | Record one observation (extension/scripts/manual) |
-| `POST /discover/{store}` | Find & save listings for a query (also legacy `/discover/amazon`, `/discover/flipkart`) |
-| `POST /automate/refresh-now?max_listings=` | Manual refresh pass |
+| `POST /readings` | **Admin key.** Record one observation (extension/scripts/manual) |
+| `POST /discover/{store}` | **Admin key.** Find & save listings for a query (also legacy `/discover/amazon`, `/discover/flipkart`) |
+| `POST /automate/refresh-now?max_listings=` | **Admin key.** Manual refresh pass |
+| `POST /requests` | Ask for a phone that isn't listed (rate-limited) |
 | `POST/GET /community/*` | Community submissions + consensus calculation |
 | `GET /compare/coverage?variant_id=` | Stores without a price for a variant, and why |
 | `GET /admin/check` · `GET/POST /admin/products` | Admin (header `X-Admin-Key`): verify key, list/add phones |
@@ -205,9 +238,11 @@ Interactive docs: http://localhost:8000/docs
   per-listing claiming would be the fix; see Future scope.)
 - **Refresh is sequential.** All listings are checked one-by-one with
   polite delays; slow at 10×.
-- **Mostly no authentication or rate limiting.** Only `/admin/*` needs a key
-  (`ADMIN_KEY`); `/discover`, `/automate` and `/readings` are still open and
-  should be put behind the same key before a real launch.
+- **Write endpoints need `ADMIN_KEY`** (`/admin/*`, `/readings`, `/discover/*`,
+  `/automate/*`; send it as `X-Admin-Key`). Public writes (`/requests`,
+  `/community/submissions`) are rate-limited per IP **in memory**, i.e. per web
+  instance — with several instances use a shared store (Redis) instead. The
+  browser extension popup has a key field for `/readings`.
 - **Apple India** only knows the iPhone 18 Pro buy page; newly added Apple
   models are found through the other stores until that adapter learns more pages.
   Default Postgres credentials in Compose are for local development only.

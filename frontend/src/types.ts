@@ -46,5 +46,18 @@ export interface AdminListing {
 }
 
 export interface NewProduct {
-  brand: string; model: string; storages_gb: number[]; ram_gb: number | null;
+  brand: string; model: string; variants: { storage_gb: number; ram_gb: number | null }[];
+}
+
+/** Response of POST /requests ("add this phone"). */
+export interface RequestResult {
+  status: string; // recorded | already_requested | added | exists
+  brand: string; model: string; ram_gb: number | null; storage_gb: number | null;
+  count: number; threshold: number; product_id?: number;
+}
+
+export interface RequestSummary {
+  brand: string; model: string; people: number; threshold: number;
+  sizes: { storage_gb: number; ram_gb: number | null }[];
+  product_id: number | null; last_requested_at: string;
 }

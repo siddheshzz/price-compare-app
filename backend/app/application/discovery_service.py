@@ -54,11 +54,16 @@ class DiscoveryService:
         new_listing_ids: set = set()
         for card in cards:
             summary["candidates"] += 1
-            card_variant = self.prices.variant_for_title(card.title)
-            if card_variant is None:
+            card_key = self.prices.variant_key(card.title)
+            if card_key is None or not self.prices.is_known_or_new_variant(card.title):
                 summary["no_variant_match"] += 1
                 continue
-            if store and self._was_rejected(card_variant.id, store.id, card.product_url):
+            card_variant = self.prices.variant_for_title(card.title)
+            if (
+                store
+                and card_variant is not None
+                and self._was_rejected(card_variant.id, store.id, card.product_url)
+            ):
                 summary["skipped_rejected"] += 1
                 continue
             extractions, confirmed = [card], False
@@ -75,32 +80,28 @@ class DiscoveryService:
                     else:
                         fetched = adapter.fetch_product(card.product_url)
                         summary["product_pages_fetched"] += 1
-                        # Prefer the fetched page only when it is the SAME
-                        # variant as the card; otherwise (empty/multi-variant
-                        # pages) keep the card observation.
-                        fetched_variant = self.prices.variant_for_title(fetched.title)
-                        if (
-                            fetched_variant is not None
-                            and fetched_variant.id == card_variant.id
-                            and (fetched.price is not None or card.price is None)
+                        # Prefer the fetched page only when it shows the SAME
+                        # phone/size as the card; otherwise (empty or
+                        # multi-variant pages) keep the card observation.
+                        if self.prices.variant_key(fetched.title) == card_key and (
+                            fetched.price is not None or card.price is None
                         ):
                             extractions, confirmed = [fetched], True
                 except RetailerBlocked:
                     extractions = [card]  # fall back to the search-card observation
             for extraction in extractions:
-                parsed = self.prices.parse(extraction.title)
-                variant = self.prices.find_variant(parsed)
-                if variant is None:
+                key = self.prices.variant_key(extraction.title)
+                if key is None:
                     summary["no_variant_match"] += 1
                     continue
-                eff_colour = extraction.colour or parsed.colour
-                key = (variant.id, extraction.product_url, extraction.price, eff_colour)
-                if key in recorded:
+                eff_colour = extraction.colour or self.prices.parse(extraction.title).colour
+                dedupe = (key, extraction.product_url, extraction.price, eff_colour)
+                if dedupe in recorded:
                     continue
-                recorded.add(key)
+                recorded.add(dedupe)
                 try:
                     reading = self.prices.record_extraction(
-                        extraction, store_name, page_confirmed=confirmed
+                        extraction, store_name, page_confirmed=confirmed, allow_new_variant=True
                     )
                 except ListingRejected:
                     summary["skipped_rejected"] += 1

@@ -132,22 +132,35 @@ def add_product(
     *,
     brand: str,
     model: str,
-    storages_gb: list[int],
+    storages_gb: list[int] | None = None,
     ram_gb: int | None = None,
+    variants: list[tuple[int, int | None]] | None = None,
     category: str = Category.PHONE,
+    source: str = CatalogueSource.ADMIN,
+    allow_no_variants: bool = False,
 ) -> tuple[Product, list[Variant], bool]:
-    """Create a product (or extend an existing one) with storage variants.
+    """Create a product (or extend an existing one) with RAM/storage variants.
+
+    Variants come either as explicit (storage_gb, ram_gb) pairs, or as
+    storages_gb sharing one ram_gb (None = any RAM). With allow_no_variants
+    (user requests that named no size) the product starts empty and discovery
+    adds the sizes stores actually sell.
     Returns (product, newly_created_variants, product_was_created)."""
     brand, model = normalise_product_input(brand, model)
     if category != Category.PHONE:
         raise ValueError("only phones are supported for now")
-    storages = sorted({int(s) for s in storages_gb})
-    if not storages:
+    pairs = list(variants or []) + [(s, ram_gb) for s in (storages_gb or [])]
+    combos = sorted(
+        {(int(s), None if r in (None, "") else int(r)) for s, r in pairs},
+        key=lambda c: (c[0], c[1] or 0),
+    )
+    if not combos and not allow_no_variants:
         raise ValueError("pick at least one storage size")
-    if any(s not in ALLOWED_STORAGE_GB for s in storages):
-        raise ValueError("storage sizes must be between 8 GB and 4 TB")
-    if ram_gb is not None and not 1 <= ram_gb <= 64:
-        raise ValueError("RAM must be between 1 and 64 GB")
+    for storage, ram in combos:
+        if storage not in ALLOWED_STORAGE_GB:
+            raise ValueError("storage sizes must be between 8 GB and 4 TB")
+        if ram is not None and not 1 <= ram <= 64:
+            raise ValueError("RAM must be between 1 and 64 GB")
 
     created = False
     product = next(
@@ -163,7 +176,7 @@ def add_product(
             brand=brand,
             model=model,
             category=category,
-            source=CatalogueSource.ADMIN,
+            source=source,
             created_at=utcnow(),
         )
         db.add(product)
@@ -171,10 +184,12 @@ def add_product(
         created = True
     new_variants = []
     existing = {(v.storage_gb, v.ram_gb) for v in product.variants}
-    for storage in storages:
-        if (storage, ram_gb) in existing:
+    for storage, ram in combos:
+        if (storage, ram) in existing:
             continue
-        v = Variant(product_id=product.id, ram_gb=ram_gb, storage_gb=storage, colour=None)
+        v = Variant(
+            product_id=product.id, ram_gb=ram, storage_gb=storage, colour=None, source=source
+        )
         db.add(v)
         new_variants.append(v)
     product.discovery_state = DiscoveryState.QUEUED

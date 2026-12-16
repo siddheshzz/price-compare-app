@@ -29,6 +29,7 @@ _WANTED_COLUMNS = {
         ("discovery_updated_at", _TIMESTAMP),
     ],
     "stores": [("website", "VARCHAR")],
+    "variants": [("source", "VARCHAR")],
     "listings": [
         ("colour", "VARCHAR"),
         ("title", "VARCHAR"),

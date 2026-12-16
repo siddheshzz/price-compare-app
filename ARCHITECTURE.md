@@ -160,3 +160,19 @@ See `docs/FEASIBILITY.md` (M0 snapshot) and `docs/VENDOR-RESEARCH.md`.
   columns and indexes idempotently on startup (SQLite + PostgreSQL), including
   `readings(listing_id, observed_at)` and a unique `(variant_id, store_id, product_url)`
   index that makes `get_or_create` race-safe.
+
+## Variants, user requests, protection
+
+- Variants are RAM + storage pairs. `PriceService.new_variant_spec` decides
+  whether a store title shows a size of a catalogue phone we do not list yet
+  (exact model + brand, real storage size, sane RAM, no accessory/refurbished
+  words); discovery then creates it (`source=discovered`).
+  `VariantRepository.find_matching` refuses to guess when a title has no RAM
+  but two RAM sizes exist for that storage.
+- `domain/query_parse.py` (pure) turns a typed query into brand / model / RAM /
+  storage; `application/request_service.py` stores one request per person
+  (`product_requests`, salted IP hash) and calls `add_product` at the threshold
+  (`source=user_request`); `api/routers/requests.py` then queues discovery.
+- `api/ratelimit.py`: per-IP sliding-window limiter (in-process); the client IP
+  is the last `X-Forwarded-For` hop (the one the platform appended).
+- `require_admin` now also guards `/readings`, `/discover/*`, `/automate/*`.

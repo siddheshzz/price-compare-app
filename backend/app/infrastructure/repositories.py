@@ -33,7 +33,12 @@ class VariantRepository:
         return self.db.get(Variant, variant_id)
 
     def find_matching(self, parsed):
-        """Exact model+storage; RAM/colour wildcard when catalogue value is None."""
+        """Exact model+storage; RAM/colour wildcard when catalogue value is None.
+
+        If the title gives no RAM but the catalogue sells this storage in more
+        than one RAM size (8+256 and 12+256), the title is ambiguous: prefer a
+        RAM-agnostic variant, else return None rather than guess."""
+        candidates = []
         for v in self.db.query(Variant).filter(Variant.storage_gb == parsed.storage_gb).all():
             if v.product.model != parsed.model or v.product.brand != parsed.brand:
                 continue
@@ -41,8 +46,14 @@ class VariantRepository:
                 continue
             if v.colour and parsed.colour and v.colour.lower() != parsed.colour.lower():
                 continue
-            return v
-        return None
+            candidates.append(v)
+        if parsed.ram_gb is not None:
+            exact = [v for v in candidates if v.ram_gb == parsed.ram_gb]
+            if exact:
+                return exact[0]
+        if len({v.ram_gb for v in candidates}) > 1:
+            return next((v for v in candidates if v.ram_gb is None), None)
+        return candidates[0] if candidates else None
 
 
 class StoreRepository:

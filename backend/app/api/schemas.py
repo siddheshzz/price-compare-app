@@ -34,9 +34,22 @@ class CommunityIn(BaseModel):
     in_stock: bool = True
 
 
+class VariantIn(BaseModel):
+    storage_gb: int = Field(ge=8, le=4096)
+    ram_gb: int | None = Field(default=None, ge=1, le=64)
+
+
 class ProductIn(BaseModel):
+    """Either explicit RAM+storage pairs (`variants`) or `storages_gb` that all
+    share `ram_gb` (None = any RAM). At least one size is required."""
+
     brand: str = Field(min_length=1, max_length=60, examples=["Google"])
     model: str = Field(min_length=1, max_length=60, examples=["Pixel 10"])
-    storages_gb: list[int] = Field(min_length=1, max_length=8, examples=[[128, 256]])
+    storages_gb: list[int] = Field(default_factory=list, max_length=8, examples=[[128, 256]])
     ram_gb: int | None = Field(default=None, ge=1, le=64)
+    variants: list[VariantIn] = Field(default_factory=list, max_length=16)
     category: str = Category.PHONE
+
+
+class ProductRequestIn(BaseModel):
+    query: str = Field(min_length=3, max_length=80, examples=["Google Pixel 10 12GB 256GB"])

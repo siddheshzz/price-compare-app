@@ -9,10 +9,11 @@ import {
   searchAgain,
 } from "../api/admin";
 import { ApiError } from "../api/client";
+import { listRequests } from "../api/requests";
 import { useAdminKey } from "../hooks/useAdminKey";
 import { DiscoveryState } from "../lib/constants";
-import { productName, storageLabel } from "../lib/format";
-import type { AdminListing, AdminProduct } from "../types";
+import { productName, variantLabel } from "../lib/format";
+import type { AdminListing, AdminProduct, RequestSummary } from "../types";
 import { AddProductForm } from "./AddProductForm";
 import { ListingList } from "./ListingList";
 
@@ -44,6 +45,7 @@ export function AdminPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [products, setProducts] = useState<AdminProduct[]>([]);
   const [review, setReview] = useState<AdminListing[]>([]);
+  const [requests, setRequests] = useState<RequestSummary[]>([]);
   const [openProduct, setOpenProduct] = useState<number | null>(null);
   const [openListings, setOpenListings] = useState<AdminListing[]>([]);
   const [busyId, setBusyId] = useState<number | null>(null);
@@ -51,9 +53,10 @@ export function AdminPage() {
   const load = useCallback(async () => {
     if (!key) return;
     try {
-      const [p, r] = await Promise.all([listProducts(key), reviewQueue(key)]);
+      const [p, r, q] = await Promise.all([listProducts(key), reviewQueue(key), listRequests(key)]);
       setProducts(p);
       setReview(r);
+      setRequests(q);
       if (openProduct != null) setOpenListings(await productListings(key, openProduct));
     } catch (err) {
       setError(describe(err));
@@ -182,6 +185,33 @@ export function AdminPage() {
           </section>
 
           <section className="admin-section">
+            <h2>Requested by users</h2>
+            <p className="field-help">
+              Phones visitors searched for but couldn't find. One is added automatically once
+              enough different people ask for it.
+            </p>
+            {requests.length === 0 ? <p className="empty">No requests yet.</p> : (
+              <ul className="product-list">
+                {requests.map((r) => (
+                  <li key={`${r.brand}|${r.model}`} className="product-row">
+                    <div className="product-main">
+                      <strong>{productName(r.brand, r.model)}</strong>
+                      <span className="hint">
+                        {r.sizes.map((s) => variantLabel(s.ram_gb, s.storage_gb)).join(", ") || "any size"}
+                      </span>
+                    </div>
+                    <div className="product-meta">
+                      <span className={`pill ${r.product_id ? "pill-done" : "pill-queued"}`}>
+                        {r.product_id ? "Added" : `${r.people} of ${r.threshold} people`}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="admin-section">
             <h2>Phones</h2>
             <ul className="product-list">
               {products.map((p) => (
@@ -189,7 +219,9 @@ export function AdminPage() {
                   <div className="product-main">
                     <strong>{productName(p.brand, p.model)}</strong>
                     <span className="hint">
-                      {p.variants.map((v) => storageLabel(v.storage_gb)).join(", ")}
+                      {p.variants.length
+                        ? p.variants.map((v) => variantLabel(v.ram_gb, v.storage_gb)).join(", ")
+                        : "no sizes yet"}
                     </span>
                   </div>
                   <div className="product-meta">

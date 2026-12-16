@@ -3,12 +3,15 @@ from sqlalchemy.orm import Session
 
 from ...application.community_service import CommunityService
 from ..dependencies import get_db
+from ..ratelimit import rate_limit
 from ..schemas import CommunityIn
 
 router = APIRouter(tags=["community"])
 
 
-@router.post("/community/submissions")
+@router.post(
+    "/community/submissions", dependencies=[Depends(rate_limit("community-submissions", 20, 3600))]
+)
 def create_community_submission(payload: CommunityIn, db: Session = Depends(get_db)):
     try:
         s = CommunityService(db).submit(

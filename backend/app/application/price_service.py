@@ -4,10 +4,15 @@ Depends on domain (matching/validation) + infrastructure repositories.
 Knows nothing about HTTP frameworks or concrete retailers.
 """
 
+import re
 from datetime import UTC, datetime, timedelta
 
 from ..domain.consensus import as_utc
 from ..domain.constants import (
+    PHONE_RAM_RANGE_GB,
+    PHONE_STORAGE_SIZES_GB,
+    CatalogueSource,
+    Category,
     CoverageReason,
     DiscoveryState,
     ListingMatch,
@@ -15,10 +20,12 @@ from ..domain.constants import (
 )
 from ..domain.extraction import Extraction
 from ..domain.listing_match import assess_listing
+from ..domain.matching import ACCESSORY_WORDS, BAD_CONDITION_WORDS
 from ..domain.validation import validate
-from ..infrastructure.models import utcnow
+from ..infrastructure.models import Variant, utcnow
 from ..infrastructure.repositories import (
     ListingRepository,
+    ProductRepository,
     ReadingRepository,
     StoreRepository,
     VariantRepository,
@@ -55,8 +62,60 @@ class PriceService:
     def variant_for_title(self, title: str):
         return self.variants.find_matching(self.parse(title))
 
+    def new_variant_spec(self, parsed, title: str):
+        """(product, storage_gb, ram_gb) when a store title shows a size of a
+        catalogue phone that we do not list yet, else None. Strict: exact
+        catalogue model + brand, a real storage size, sane RAM, and no
+        accessory / refurbished wording."""
+        if parsed.model is None or parsed.storage_gb is None or not parsed.brand:
+            return None
+        product = ProductRepository(self.db).find(parsed.brand, parsed.model)
+        if product is None or (product.category or Category.PHONE) != Category.PHONE:
+            return None
+        if parsed.storage_gb not in PHONE_STORAGE_SIZES_GB:
+            return None
+        low, high = PHONE_RAM_RANGE_GB
+        if parsed.ram_gb is not None and not low <= parsed.ram_gb <= high:
+            return None
+        text = (title or "").lower()
+        if any(w in text for w in BAD_CONDITION_WORDS):
+            return None
+        if re.search(r"\b(" + "|".join(ACCESSORY_WORDS) + r")\b", text):
+            return None
+        return product, parsed.storage_gb, parsed.ram_gb
+
+    def is_known_or_new_variant(self, title: str) -> bool:
+        parsed = self.parse(title)
+        return (
+            self.variants.find_matching(parsed) is not None
+            or self.new_variant_spec(parsed, title) is not None
+        )
+
+    def variant_key(self, title: str):
+        """Comparable identity of the phone a title describes (for checking
+        that a product page shows the same variant as its search card)."""
+        p = self.parse(title)
+        return (p.brand, p.model, p.storage_gb, p.ram_gb) if p.model and p.storage_gb else None
+
+    def _create_variant(self, product, storage_gb, ram_gb):
+        variant = Variant(
+            product_id=product.id,
+            storage_gb=storage_gb,
+            ram_gb=ram_gb,
+            colour=None,
+            source=CatalogueSource.DISCOVERED,
+        )
+        self.db.add(variant)
+        self.db.commit()
+        return variant
+
     def record_extraction(
-        self, extraction: Extraction, store_name: str, *, page_confirmed: bool = False
+        self,
+        extraction: Extraction,
+        store_name: str,
+        *,
+        page_confirmed: bool = False,
+        allow_new_variant: bool = False,
     ):
         """Validate + append one reading. For a new (or still pending) listing,
         also score whether the page really is the catalogue product.
@@ -70,6 +129,12 @@ class PriceService:
         parsed = self.parse(extraction.title)
         colour = extraction.colour or parsed.colour
         variant = self.variants.find_matching(parsed)
+        if variant is None and allow_new_variant and extraction.price is not None:
+            # A store sells a RAM/storage combination we do not list yet
+            # (e.g. 16 GB + 512 GB): add it so users can pick it.
+            spec = self.new_variant_spec(parsed, extraction.title)
+            if spec is not None:
+                variant = self._create_variant(*spec)
         if variant is None:
             raise ValueError(f"no catalogue variant matches title: {extraction.title!r}")
 

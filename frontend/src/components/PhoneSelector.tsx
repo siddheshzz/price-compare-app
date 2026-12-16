@@ -1,26 +1,26 @@
-import { storageLabel } from "../lib/format";
+import { productName, variantLabel } from "../lib/format";
 import type { Product } from "../types";
 
 interface Props {
   catalogue: Product[];
   productKey: string; // "Brand|Model"
-  storage: string;
+  variantId: string;
   colours: string[];
   colour: string;
   onProduct: (key: string) => void;
-  onStorage: (storage: string) => void;
+  onVariant: (variantId: string) => void;
   onColour: (colour: string) => void;
   onReset: () => void;
   canReset: boolean;
 }
 
-/** The only controls on the page: phone, storage, colour. */
-export function PhoneSelector({ catalogue, productKey, storage, colours, colour,
-                                onProduct, onStorage, onColour, onReset, canReset }: Props) {
+/** Phone, RAM + storage, colour. */
+export function PhoneSelector({ catalogue, productKey, variantId, colours, colour,
+                                onProduct, onVariant, onColour, onReset, canReset }: Props) {
   const brands = Array.from(new Set(catalogue.map((p) => p.brand)));
   const product = catalogue.find((p) => `${p.brand}|${p.model}` === productKey);
-  const storages = Array.from(new Set((product?.variants ?? []).map((v) => v.storage_gb))).sort(
-    (a, b) => a - b);
+  const variants = [...(product?.variants ?? [])].sort(
+    (a, b) => a.storage_gb - b.storage_gb || (a.ram_gb ?? 0) - (b.ram_gb ?? 0));
 
   return (
     <section className="selector">
@@ -29,14 +29,16 @@ export function PhoneSelector({ catalogue, productKey, storage, colours, colour,
         {brands.map((brand) => (
           <optgroup key={brand} label={brand}>
             {catalogue.filter((p) => p.brand === brand).map((p) => (
-              <option key={p.id} value={`${p.brand}|${p.model}`}>{p.model}</option>
+              <option key={p.id} value={`${p.brand}|${p.model}`}>{productName(p.brand, p.model)}</option>
             ))}
           </optgroup>
         ))}
       </select>
-      <select value={storage} onChange={(e) => onStorage(e.target.value)} aria-label="Storage">
-        {storages.map((gb) => (
-          <option key={gb} value={gb}>{storageLabel(gb)}</option>
+      <select value={variantId} onChange={(e) => onVariant(e.target.value)} aria-label="RAM and storage"
+              disabled={variants.length === 0}>
+        {variants.length === 0 && <option value="">Sizes appear once stores are searched</option>}
+        {variants.map((v) => (
+          <option key={v.id} value={v.id}>{variantLabel(v.ram_gb, v.storage_gb)}</option>
         ))}
       </select>
       <select value={colour} onChange={(e) => onColour(e.target.value)} aria-label="Colour">

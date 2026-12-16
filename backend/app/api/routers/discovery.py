@@ -3,10 +3,11 @@ from sqlalchemy.orm import Session
 
 from ...application.discovery_service import DiscoveryService
 from ...domain.constants import StoreName
-from ..dependencies import get_db, get_registry
+from ..dependencies import get_db, get_registry, require_admin
 from ..schemas import DiscoverIn
 
-router = APIRouter(tags=["discovery"])
+# Discovery makes many outbound requests to stores: admin only.
+router = APIRouter(tags=["discovery"], dependencies=[Depends(require_admin)])
 
 
 @router.post("/discover/amazon")

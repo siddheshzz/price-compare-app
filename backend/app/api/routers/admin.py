@@ -43,7 +43,8 @@ def _product_dict(p, listings) -> dict:
         "discovery_note": p.discovery_note,
         "discovery_updated_at": p.discovery_updated_at,
         "variants": [
-            {"id": v.id, "storage_gb": v.storage_gb, "ram_gb": v.ram_gb} for v in p.variants
+            {"id": v.id, "storage_gb": v.storage_gb, "ram_gb": v.ram_gb}
+            for v in sorted(p.variants, key=lambda v: (v.storage_gb, v.ram_gb or 0))
         ],
         "listings": counts,
     }
@@ -113,6 +114,7 @@ def create_product(
             model=payload.model,
             storages_gb=payload.storages_gb,
             ram_gb=payload.ram_gb,
+            variants=[(v.storage_gb, v.ram_gb) for v in payload.variants],
             category=payload.category,
         )
     except ValueError as e:

@@ -85,6 +85,17 @@ class Category(StrEnum):
 class CatalogueSource(StrEnum):
     SEED = "seed"  # defined in code (catalogue_service.PRODUCTS)
     ADMIN = "admin"  # added at runtime through the admin API
+    USER_REQUEST = "user_request"  # auto-added after enough users asked for it
+    DISCOVERED = "discovered"  # variant (RAM/storage) found on a store page
+
+
+class RequestStatus(StrEnum):
+    """Outcome of one user's "add this phone" request."""
+
+    RECORDED = "recorded"  # counted; waiting for more people to ask
+    ALREADY_REQUESTED = "already_requested"  # this user already asked
+    ADDED = "added"  # this request reached the threshold: phone added now
+    EXISTS = "exists"  # the phone (and size) is already in the catalogue
 
 
 class ListingMatch(StrEnum):
@@ -112,6 +123,43 @@ class CoverageReason(StrEnum):
     NOT_FOUND = "not_found"  # searched, the store does not list this variant
     IN_REVIEW = "in_review"  # found, waiting for admin approval
     NO_RECENT_PRICE = "no_recent_price"  # listing exists, newest price > 48h old
+
+
+# Real phone storage sizes (GB). Anything else in a title is treated as noise
+# when deciding whether a store sells a variant we do not list yet.
+PHONE_STORAGE_SIZES_GB = (16, 32, 64, 128, 256, 512, 1024, 2048)
+PHONE_RAM_RANGE_GB = (2, 32)
+
+# Brands users may request. Lower-case lookup key -> display name. Model words
+# that imply a brand ("iphone" -> Apple) let "pixel 10" be understood too.
+KNOWN_PHONE_BRANDS = {
+    "apple": "Apple",
+    "samsung": "Samsung",
+    "oneplus": "OnePlus",
+    "google": "Google",
+    "xiaomi": "Xiaomi",
+    "redmi": "Redmi",
+    "poco": "Poco",
+    "realme": "Realme",
+    "vivo": "Vivo",
+    "iqoo": "iQOO",
+    "oppo": "Oppo",
+    "motorola": "Motorola",
+    "nothing": "Nothing",
+    "honor": "Honor",
+    "nokia": "Nokia",
+    "infinix": "Infinix",
+    "tecno": "Tecno",
+    "lava": "Lava",
+    "asus": "Asus",
+    "sony": "Sony",
+}
+BRAND_FROM_MODEL_WORD = {
+    "iphone": "Apple",
+    "galaxy": "Samsung",
+    "pixel": "Google",
+    "moto": "Motorola",
+}
 
 
 class Condition(StrEnum):

@@ -33,6 +33,11 @@ class Settings:
     # instance; cap product pages fetched per store per search.
     discovery_skip_browser: bool = False
     discovery_max_products: int = 12
+    # User "add this phone" requests: distinct people needed before auto-adding,
+    # and how long a request counts. Salt for hashing client IPs.
+    request_threshold: int = 3
+    request_window_days: int = 30
+    request_salt: str = ""
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -57,6 +62,10 @@ class Settings:
             admin_key=os.environ.get("ADMIN_KEY", "").strip(),
             discovery_skip_browser=os.environ.get("DISCOVERY_SKIP_BROWSER", "0") == "1",
             discovery_max_products=int(os.environ.get("DISCOVERY_MAX_PRODUCTS", "12")),
+            request_threshold=max(1, int(os.environ.get("REQUEST_THRESHOLD", "3"))),
+            request_window_days=int(os.environ.get("REQUEST_WINDOW_DAYS", "30")),
+            request_salt=os.environ.get("REQUEST_SALT", "").strip()
+            or os.environ.get("ADMIN_KEY", "").strip(),
         )
 
 

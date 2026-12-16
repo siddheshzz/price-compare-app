@@ -5,6 +5,8 @@ button{padding:6px 10px;cursor:pointer}</style></head>
 <body>
 <div id="info">Open an Amazon.in or Flipkart *product* page, then click Extract. (Search pages are not supported.)</div>
 <pre id="out"></pre>
+<label style="display:block;margin:6px 0;font-size:12px">Admin key (sent as X-Admin-Key; kept only while this popup is open)
+  <input id="key" type="password" style="width:100%;box-sizing:border-box" autocomplete="off" /></label>
 <button id="extract">Extract from this page</button>
 <button id="send" disabled>Send to local POC (:8000)</button>
 <div id="result"></div>

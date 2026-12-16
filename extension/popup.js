@@ -21,13 +21,17 @@ sendBtn.addEventListener("click", async () => {
   if (!current) return;
   try {
     const r = await fetch("http://localhost:8000/readings", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST",
+      // POST /readings is admin-only (ADMIN_KEY on the backend).
+      headers: { "Content-Type": "application/json", "X-Admin-Key": document.getElementById("key").value },
       body: JSON.stringify(current),
     });
     const body = await r.json();
     result.textContent = r.ok
       ? `Saved: status=${body.status} price=${body.price}`
-      : `Backend rejected (${r.status}): ${JSON.stringify(body)}`;
+      : r.status === 401 || r.status === 503
+        ? "Admin key missing or wrong (set ADMIN_KEY on the backend and enter it above)."
+        : `Backend rejected (${r.status}): ${JSON.stringify(body)}`;
   } catch (e) {
     result.textContent = "Could not reach backend at http://localhost:8000 — is it running?";
   }

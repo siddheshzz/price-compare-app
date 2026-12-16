@@ -2,9 +2,10 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from ...application.refresh_service import RefreshService
-from ..dependencies import get_db, get_registry
+from ..dependencies import get_db, get_registry, require_admin
 
-router = APIRouter(tags=["automation"])
+# A full refresh fetches every listing: admin only.
+router = APIRouter(tags=["automation"], dependencies=[Depends(require_admin)])
 
 
 @router.post("/automate/refresh-now")
