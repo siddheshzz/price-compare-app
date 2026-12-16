@@ -3,8 +3,10 @@ import { ReadingStatus } from "../lib/constants";
 import { inr, parseIso, shortDate } from "../lib/format";
 import type { HistorySeries } from "../types";
 
-// Validated categorical palette (fixed order, colour follows the store, never its rank).
+// Validated categorical palette (fixed order, colour follows the store, never
+// its rank); the dark set is the same hues stepped for the dark surface.
 const PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+const PALETTE_DARK = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
 const OTHER = "#8a8a8a";
 const W = 560;
 const H = 270;
@@ -17,7 +19,7 @@ interface Line { store: string; color: string; points: Point[]; lastT: number }
 
 /** One line per store: at each check, the store's lowest confirmed price across
  * its listings (colours of the same phone), held until the next change. */
-function buildLines(series: HistorySeries[]): Line[] {
+function buildLines(series: HistorySeries[], palette: string[]): Line[] {
   const stores = Array.from(new Set(series.map((s) => s.store))).sort();
   return stores.map((store, i) => {
     const events: { t: number; key: number; price: number }[] = [];
@@ -42,7 +44,7 @@ function buildLines(series: HistorySeries[]): Line[] {
     // Lines stop at the store's last confirmed check: a later "no price" check
     // must not look like the old price still holds.
     const lastT = events.length ? events[events.length - 1].t : 0;
-    return { store, color: i < PALETTE.length ? PALETTE[i] : OTHER, points, lastT };
+    return { store, color: i < palette.length ? palette[i] : OTHER, points, lastT };
   }).filter((l) => l.points.length > 0);
 }
 
@@ -66,8 +68,8 @@ const priceAt = (line: Line, t: number) => {
 const compactInr = (n: number) =>
   n >= 100000 ? `₹${(n / 100000).toFixed(n % 100000 === 0 ? 0 : 2)}L` : `₹${Math.round(n / 1000)}k`;
 
-export function PriceHistory({ series }: { series: HistorySeries[] }) {
-  const lines = useMemo(() => buildLines(series), [series]);
+export function PriceHistory({ series, dark = false }: { series: HistorySeries[]; dark?: boolean }) {
+  const lines = useMemo(() => buildLines(series, dark ? PALETTE_DARK : PALETTE), [series, dark]);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [hover, setHover] = useState<number | null>(null); // index into times
   const svgRef = useRef<SVGSVGElement>(null);
@@ -184,7 +186,7 @@ export function PriceHistory({ series }: { series: HistorySeries[] }) {
             <g key={l.store}>
               <path d={path(l)} fill="none" stroke={l.color} strokeWidth="2" strokeLinejoin="round" />
               {l.points.map((p) => (
-                <circle key={p.t} cx={x(p.t)} cy={y(p.price)} r="4" fill={l.color} stroke="#fff" strokeWidth="2" />
+                <circle key={p.t} cx={x(p.t)} cy={y(p.price)} r="4" fill={l.color} style={{ stroke: "var(--surface)" }} strokeWidth="2" />
               ))}
             </g>
           ))}

@@ -161,6 +161,16 @@ or refurbished), discovery adds that variant automatically. If a title gives no
 RAM and the phone is sold in two RAM sizes for that storage, the title is
 treated as ambiguous and skipped instead of guessed.
 
+### Live updates and dark mode
+
+The price page re-reads the phone list and prices every 60 s while it is open
+and visible (and immediately when you return to the tab), so phones added from
+other people's requests and price changes from the scheduled refresh appear
+without a reload; hidden tabs don't poll. While a new phone is being searched
+it polls every 15 s. A light/dark toggle sits in the header (remembered per
+browser; defaults to the OS setting); the chart uses the dark steps of the same
+validated palette.
+
 ### Search and "add this phone" requests
 
 The search box suggests phones and sizes as you type ("pixel 10 12/256",

@@ -56,8 +56,13 @@ export function explainRow(r: CompareRow): RowExplanation {
     case ReadingStatus.REJECTED:
       return { label: "Wrong listing", detail: `Not this phone${why ? `: ${why}` : ""}.` };
     default:
-      return r.stale
-        ? { label: "Stale", detail: `Last checked ${timeAgo(r.observed_at)} — the price may have changed.` }
-        : { label: null, detail: null };
+      if (!r.stale) return { label: null, detail: null };
+      return {
+        label: "Stale",
+        detail: `Last confirmed ${timeAgo(r.observed_at)} — the price may have changed.` +
+          (r.store_check_failed
+            ? " Our latest automatic check couldn't read this store (it blocks automated checks or changed its page)."
+            : ""),
+      };
   }
 }

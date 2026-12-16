@@ -216,6 +216,9 @@ class PriceService:
                 {
                     "store": store.name if store else None,
                     "store_website": store.website if store else None,
+                    # last automatic check of this store failed (blocked/changed
+                    # page): explains why a price is stale
+                    "store_check_failed": bool(store and store.last_error),
                     "price": latest.price,
                     "mrp": latest.mrp,
                     "in_stock": latest.in_stock,

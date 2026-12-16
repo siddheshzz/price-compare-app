@@ -19,7 +19,7 @@ export interface HistorySeries {
 }
 
 export interface CompareRow {
-  store: string; store_website?: string | null; price: number | null; mrp: number | null; in_stock: boolean | null;
+  store: string; store_website?: string | null; store_check_failed?: boolean; price: number | null; mrp: number | null; in_stock: boolean | null;
   seller: string | null; colour: string | null; source: string; status: string; reason: string | null;
   product_url: string; observed_at: string; stale: boolean;
 }

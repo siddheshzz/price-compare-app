@@ -7,8 +7,10 @@ import { StoreIcon } from "./StoreIcon";
 export function StoreCoverage({ rows }: { rows: CoverageRow[] }) {
   if (rows.length === 0) return null;
   return (
-    <section className="coverage" aria-labelledby="coverage-title">
-      <h2 id="coverage-title">Other stores</h2>
+    <details className="coverage">
+      <summary>
+        Other stores ({rows.length})<span className="hint">why they have no price</span>
+      </summary>
       <ul>
         {rows.map((r) => {
           const blocked = r.detail?.toLowerCase().includes("blocked");
@@ -25,6 +27,6 @@ export function StoreCoverage({ rows }: { rows: CoverageRow[] }) {
           );
         })}
       </ul>
-    </section>
+    </details>
   );
 }

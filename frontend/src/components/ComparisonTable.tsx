@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ReadingStatus } from "../lib/constants";
 import { inr, timeAgo } from "../lib/format";
 import { explainRow } from "../lib/statusText";
@@ -15,6 +16,12 @@ export function ComparisonTable({ rows, emptyText }: { rows: CompareRow[]; empty
     return rank(a) - rank(b) || (a.price ?? Infinity) - (b.price ?? Infinity);
   });
   const lowestAccepted = sorted.find((r) => r.status === ReadingStatus.ACCEPTED && r.price != null);
+  const [open, setOpen] = useState<Set<string>>(new Set());
+  const toggle = (key: string) => setOpen((cur) => {
+    const next = new Set(cur);
+    if (next.has(key)) next.delete(key); else next.add(key);
+    return next;
+  });
 
   return (
     <table>
@@ -26,6 +33,7 @@ export function ComparisonTable({ rows, emptyText }: { rows: CompareRow[]; empty
           const isLowest = r === lowestAccepted;
           const { label, detail } = explainRow(r);
           const confirmed = r.status === ReadingStatus.ACCEPTED;
+          const rowKey = `row-${r.store.replace(/\W+/g, "-")}-${i}`;
           return (
             <tr key={`${r.store}-${i}`} className={isLowest ? "lowest" : confirmed ? "" : "unconfirmed"}>
               <td>
@@ -37,8 +45,21 @@ export function ComparisonTable({ rows, emptyText }: { rows: CompareRow[]; empty
                   </a>
                 ) : r.store}
                 {isLowest && <span className="lowest-badge">Lowest</span>}
-                <span className="checked">Checked {timeAgo(r.observed_at)}</span>
-                {detail && <span className="row-detail">{detail}</span>}
+                <button type="button" className="info-btn" aria-expanded={open.has(rowKey)}
+                        aria-controls={`${rowKey}-info`} onClick={() => toggle(rowKey)}
+                        aria-label={`Details for ${r.store}`}>
+                  {open.has(rowKey) ? "Hide" : "Details"}
+                </button>
+                {open.has(rowKey) && (
+                  <span id={`${rowKey}-info`}>
+                    <span className="checked">
+                      Checked {timeAgo(r.observed_at)}
+                      {r.seller ? ` · sold by ${r.seller}` : ""}
+                      {r.colour ? ` · ${r.colour}` : ""}
+                    </span>
+                    {detail && <span className="row-detail">{detail}</span>}
+                  </span>
+                )}
               </td>
               <td className="price-col">
                 <span className={confirmed ? "price" : "price muted"}>

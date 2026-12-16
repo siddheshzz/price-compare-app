@@ -5,16 +5,20 @@ import { PhoneSelector } from "./components/PhoneSelector";
 import { PriceHistory } from "./components/PriceHistory";
 import { StatusLegend } from "./components/StatusLegend";
 import { StoreCoverage } from "./components/StoreCoverage";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { useAutoRefresh } from "./hooks/useAutoRefresh";
 import { useCatalogue } from "./hooks/useCatalogue";
 import { useColours } from "./hooks/useColours";
 import { useCompare } from "./hooks/useCompare";
 import { useCoverage } from "./hooks/useCoverage";
 import { useHistory } from "./hooks/useHistory";
+import { useTheme } from "./hooks/useTheme";
 import { DiscoveryState } from "./lib/constants";
-import { productName } from "./lib/format";
+import { productName, timeAgo } from "./lib/format";
 import type { Product } from "./types";
 
 const POLL_MS = 15_000; // while stores are being searched for a new phone
+const LIVE_MS = 60_000; // otherwise: new phones (user requests) and price changes
 
 /** The default variant of a phone: 256 GB if sold, else its smallest size. */
 function defaultVariantId(p: Product | undefined): string {
@@ -27,7 +31,10 @@ function defaultVariantId(p: Product | undefined): string {
 /** One page: find a phone, pick RAM + storage, compare store prices and history. */
 export default function App() {
   const { catalogue, state, error, retry, reload } = useCatalogue();
+  const { theme, toggle } = useTheme();
   const [version, setVersion] = useState(0);
+  const [updatedAt, setUpdatedAt] = useState(() => new Date().toISOString());
+  const [, setClock] = useState(0); // re-render the "updated … ago" note
   const [productKey, setProductKey] = useState("");
   const [variantId, setVariantId] = useState("");
   const [colour, setColour] = useState("");
@@ -79,6 +86,15 @@ export default function App() {
     if (product?.discovery_state === DiscoveryState.DONE) setVersion((n) => n + 1);
   }, [product?.discovery_state]);
 
+  // Live page: new phones from other people's requests and price changes from
+  // the scheduled refresh appear without pressing reload.
+  useAutoRefresh(() => {
+    reload();
+    setVersion((n) => n + 1);
+    setUpdatedAt(new Date().toISOString());
+  }, LIVE_MS, state === "ready");
+  useAutoRefresh(() => setClock((n) => n + 1), 20_000, state === "ready");
+
   const variantKey = variant?.id ?? null;
   const colours = useColours(variantKey, version);
   const { rows } = useCompare(variantKey, colour, version);
@@ -96,7 +112,13 @@ export default function App() {
     <div className="app wide">
       <header className="page-head">
         <h1>Phone prices</h1>
-        <a className="hint" href="/admin">Admin</a>
+        <div className="head-actions">
+          {state === "ready" && (
+            <span className="live-note" aria-live="off">Updates automatically · {timeAgo(updatedAt)}</span>
+          )}
+          <ThemeToggle theme={theme} onToggle={toggle} />
+          <a className="hint" href="/admin">Admin</a>
+        </div>
       </header>
       {state === "ready" && (
         <PhoneSearch
@@ -159,7 +181,7 @@ export default function App() {
             <p className="hint">Click a store to open its listing and verify the price.</p>
           </div>
           <div className="col-history">
-            <PriceHistory series={history} />
+            <PriceHistory series={history} dark={theme === "dark"} />
           </div>
         </div>
       )}

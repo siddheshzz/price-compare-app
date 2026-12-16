@@ -11,11 +11,14 @@ import {
 import { ApiError } from "../api/client";
 import { listRequests } from "../api/requests";
 import { useAdminKey } from "../hooks/useAdminKey";
+import { useAutoRefresh } from "../hooks/useAutoRefresh";
+import { useTheme } from "../hooks/useTheme";
 import { DiscoveryState } from "../lib/constants";
 import { productName, variantLabel } from "../lib/format";
 import type { AdminListing, AdminProduct, RequestSummary } from "../types";
 import { AddProductForm } from "./AddProductForm";
 import { ListingList } from "./ListingList";
+import { ThemeToggle } from "./ThemeToggle";
 
 const POLL_MS = 10_000;
 
@@ -38,6 +41,7 @@ function describe(err: unknown): string {
 /** /admin: add phones and confirm which store listings are the right product. */
 export function AdminPage() {
   const { key, setKey } = useAdminKey();
+  const { theme, toggle } = useTheme();
   const [draft, setDraft] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -84,6 +88,9 @@ export function AdminPage() {
     const t = setInterval(load, POLL_MS);
     return () => clearInterval(t);
   }, [unlocked, searching, load]);
+
+  // New requests / review items show up without a reload.
+  useAutoRefresh(load, 60_000, unlocked);
 
   async function unlock(e: React.FormEvent) {
     e.preventDefault();
@@ -136,7 +143,10 @@ export function AdminPage() {
 
   return (
     <div className="app admin">
-      <p className="back"><a href="/">← Back to prices</a></p>
+      <div className="page-head">
+        <p className="back"><a href="/">← Back to prices</a></p>
+        <ThemeToggle theme={theme} onToggle={toggle} />
+      </div>
       <h1>Admin</h1>
 
       {!unlocked && (
