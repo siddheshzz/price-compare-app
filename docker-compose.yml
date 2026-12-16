@@ -23,6 +23,7 @@ services:
       - "8000:8000"
     environment:
       DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:-pricecompare}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set - copy .env.example to .env}@postgres:5432/${POSTGRES_DB:-pricecompare}"
+      ADMIN_KEY: "${ADMIN_KEY:-}"
       # NOTE: no scheduler here — periodic refresh runs in the separate `worker` service.
     depends_on:
       postgres:

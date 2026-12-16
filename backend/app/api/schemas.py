@@ -3,7 +3,7 @@ beyond explicit mapping here/in the router."""
 
 from pydantic import BaseModel, Field
 
-from ..domain.constants import Condition, SourceType
+from ..domain.constants import Category, Condition, SourceType
 
 
 class ReadingIn(BaseModel):
@@ -32,3 +32,11 @@ class CommunityIn(BaseModel):
     product_url: str | None = None
     seller: str | None = None
     in_stock: bool = True
+
+
+class ProductIn(BaseModel):
+    brand: str = Field(min_length=1, max_length=60, examples=["Google"])
+    model: str = Field(min_length=1, max_length=60, examples=["Pixel 10"])
+    storages_gb: list[int] = Field(min_length=1, max_length=8, examples=[[128, 256]])
+    ram_gb: int | None = Field(default=None, ge=1, le=64)
+    category: str = Category.PHONE

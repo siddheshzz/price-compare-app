@@ -4,9 +4,22 @@ Application services talk to these instead of scattering `db.query(...)`
 calls. Swapping storage later means rewriting only this module.
 """
 
+from datetime import timedelta
+
+from sqlalchemy import or_
+from sqlalchemy.exc import IntegrityError
+
 from ..domain.consensus import as_utc
-from ..domain.constants import CommunityStatus, ReadingStatus
+from ..domain.constants import CommunityStatus, ListingMatch, ReadingStatus
 from .models import CommunitySubmission, Listing, Product, Reading, Store, Variant, utcnow
+
+# Listings shown to users and re-fetched by refresh. NULL = legacy row created
+# before match verification existed; those were curated by hand, so trusted.
+VISIBLE_MATCH = (ListingMatch.AUTO_APPROVED, ListingMatch.APPROVED)
+
+
+def _visible_filter():
+    return or_(Listing.match_status.is_(None), Listing.match_status.in_(VISIBLE_MATCH))
 
 
 class VariantRepository:
@@ -59,34 +72,90 @@ class ListingRepository:
     def __init__(self, db):
         self.db = db
 
-    def get_or_create(
-        self, *, variant_id, store_id, product_url, external_product_id=None, colour=None
-    ):
-        listing = (
+    def by_id(self, listing_id):
+        return self.db.get(Listing, listing_id)
+
+    def find(self, *, variant_id, store_id, product_url):
+        return (
             self.db.query(Listing)
             .filter_by(variant_id=variant_id, store_id=store_id, product_url=product_url)
             .first()
         )
-        if not listing:
-            listing = Listing(
-                variant_id=variant_id,
-                store_id=store_id,
-                product_url=product_url,
-                external_product_id=external_product_id,
-            )
-            listing.colour = colour
-            self.db.add(listing)
+
+    def get_or_create(
+        self,
+        *,
+        variant_id,
+        store_id,
+        product_url,
+        external_product_id=None,
+        colour=None,
+        title=None,
+    ):
+        """Return (listing, created). Race-safe: a unique index on
+        (variant_id, store_id, product_url) turns a concurrent duplicate insert
+        into an IntegrityError, after which the winner's row is re-read."""
+        listing = self.find(variant_id=variant_id, store_id=store_id, product_url=product_url)
+        if listing:
+            if colour and not listing.colour:
+                listing.colour = colour  # backfill on first coloured observation
+            if title:
+                listing.title = title
+            return listing, False
+        listing = Listing(
+            variant_id=variant_id,
+            store_id=store_id,
+            product_url=product_url,
+            external_product_id=external_product_id,
+            colour=colour,
+            title=title,
+        )
+        self.db.add(listing)
+        try:
             self.db.flush()
-        elif colour and not listing.colour:
-            listing.colour = colour  # backfill on first coloured observation
-        return listing
+        except IntegrityError:
+            # Another process inserted the same listing first. Nothing else is
+            # pending at this point (readings commit individually), so a plain
+            # rollback is safe and portable (SQLite savepoints are unreliable).
+            self.db.rollback()
+            listing = self.find(variant_id=variant_id, store_id=store_id, product_url=product_url)
+            return listing, False
+        return listing, True
+
+    def set_match(self, listing, status, score=None, reasons=None):
+        listing.match_status = status
+        if score is not None:
+            listing.match_score = score
+        if reasons is not None:
+            listing.match_reasons = str(reasons)[:500]
+        self.db.commit()
 
     def enabled(self, limit=None):
-        q = self.db.query(Listing).filter_by(enabled=True)
+        """Listings the refresh job re-fetches: enabled and verified."""
+        q = self.db.query(Listing).filter(Listing.enabled.is_(True), _visible_filter())
         return q.all() if limit is None else q.limit(limit).all()
 
-    def for_variant(self, variant_id):
-        return self.db.query(Listing).filter_by(variant_id=variant_id).all()
+    def for_variant(self, variant_id, visible_only=True):
+        q = self.db.query(Listing).filter_by(variant_id=variant_id)
+        if visible_only:
+            q = q.filter(_visible_filter())
+        return q.all()
+
+    def pending_review(self):
+        return (
+            self.db.query(Listing)
+            .filter_by(match_status=ListingMatch.PENDING_REVIEW)
+            .order_by(Listing.id.desc())
+            .all()
+        )
+
+    def for_product(self, product_id):
+        return (
+            self.db.query(Listing)
+            .join(Variant, Variant.id == Listing.variant_id)
+            .filter(Variant.product_id == product_id)
+            .all()
+        )
 
 
 class ReadingRepository:
@@ -120,6 +189,37 @@ class ReadingRepository:
             .first()
         )
         return row[0] if row else None
+
+    def peer_accepted_prices(self, *, variant_id, exclude_store_id, days=7):
+        """Newest accepted price of each *other* store's verified listing for
+        this variant (last `days` days): the cross-store sanity anchor."""
+        since = utcnow() - timedelta(days=days)
+        prices = []
+        listings = (
+            self.db.query(Listing)
+            .filter(Listing.variant_id == variant_id, Listing.store_id != exclude_store_id)
+            .filter(_visible_filter())
+            .all()
+        )
+        for listing in listings:
+            row = (
+                self.db.query(Reading.price, Reading.observed_at)
+                .filter_by(listing_id=listing.id, status=ReadingStatus.ACCEPTED)
+                .filter(Reading.price.isnot(None))
+                .order_by(Reading.observed_at.desc())
+                .first()
+            )
+            if row and as_utc(row[1]) >= since:
+                prices.append(row[0])
+        return prices
+
+    def latest(self, listing_id):
+        return (
+            self.db.query(Reading)
+            .filter_by(listing_id=listing_id)
+            .order_by(Reading.observed_at.desc())
+            .first()
+        )
 
     def latest_per_listing(self, listings, colour=None):
         pairs = []
@@ -213,4 +313,17 @@ class ProductRepository:
         self.db = db
 
     def all(self):
-        return self.db.query(Product).all()
+        return self.db.query(Product).order_by(Product.id).all()
+
+    def by_id(self, product_id):
+        return self.db.get(Product, product_id)
+
+    def find(self, brand, model):
+        brand, model = brand.strip().lower(), model.strip().lower()
+        for p in self.db.query(Product).all():
+            if p.brand.lower() == brand and p.model.lower() == model:
+                return p
+        return None
+
+    def brand_model_pairs(self):
+        return [(p.brand, p.model) for p in self.db.query(Product).all()]

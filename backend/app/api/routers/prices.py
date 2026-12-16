@@ -23,7 +23,9 @@ def create_reading(payload: ReadingIn, db: Session = Depends(get_db)):
         external_product_id=payload.external_product_id,
     )
     try:
-        reading = PriceService(db).record_extraction(extraction, payload.store)
+        # Readings posted here come from an open product page (browser
+        # extension / manual check), i.e. the product page itself.
+        reading = PriceService(db).record_extraction(extraction, payload.store, page_confirmed=True)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e)) from e
     return {
@@ -38,6 +40,13 @@ def create_reading(payload: ReadingIn, db: Session = Depends(get_db)):
 def compare(variant_id: int, colour: str | None = None, db: Session = Depends(get_db)):
     """Latest valid reading per store (stale>12h flagged, >48h hidden)."""
     return PriceService(db).get_compare(variant_id, colour=colour)
+
+
+@router.get("/compare/coverage")
+def compare_coverage(variant_id: int, db: Session = Depends(get_db)):
+    """Stores with no price row for this variant, and why (not found, blocked,
+    in review, not supported…)."""
+    return PriceService(db).get_coverage(variant_id)
 
 
 @router.get("/compare/colours")

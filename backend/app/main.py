@@ -10,7 +10,7 @@ the module-level `app`.
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .api.routers import automation, catalogue, community, discovery, health, prices
+from .api.routers import admin, automation, catalogue, community, discovery, health, prices
 from .application.catalogue_service import seed_catalogue
 from .config import Settings, get_settings
 from .infrastructure.database import SessionLocal, init_db
@@ -32,7 +32,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    for module in (health, catalogue, prices, discovery, community, automation):
+    for module in (health, catalogue, prices, discovery, community, automation, admin):
         app.include_router(module.router)
 
     # NOTE: periodic refreshing lives in the separate worker process

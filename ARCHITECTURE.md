@@ -135,3 +135,28 @@ was unlocked — site search JSON APIs where they exist, SSR data, or a
 browser-rendered adapter for Samsung). Croma/Reliance Digital remain
 Consensus/extension-only (403 + robots, Access Denied even in Chromium).
 See `docs/FEASIBILITY.md` (M0 snapshot) and `docs/VENDOR-RESEARCH.md`.
+
+
+## Runtime catalogue and listing verification
+
+- `domain/matching.py` — `build_patterns(products)` turns the live catalogue
+  into title patterns (most specific first) plus a generic look-alike guard
+  (a model followed by Pro/Max/Ultra/+/FE/… is a different phone).
+- `domain/listing_match.py` — pure confidence score for a new store listing
+  (model/storage exact, brand in title, RAM, product page confirmed, price vs
+  other stores' median). ≥ 75 → `auto_approved`, else `pending_review`;
+  validation rejection → `rejected` (sticky, never re-fetched).
+- `application/catalogue_matcher.py` — builds the patterns from the DB once
+  per service instance; used by price, discovery and refresh services.
+- `application/product_discovery_service.py` — searches every registered
+  store for one product (per-store isolation, product `discovery_state`).
+  Called by `POST /admin/products` (FastAPI background task) and by
+  `python -m app.worker discover` (daily GitHub Actions workflow).
+- `application/refresh_service.py` — refreshes only verified listings and
+  re-checks that each page still shows the listing's variant.
+- `api/routers/admin.py` — `X-Admin-Key` protected (`api/dependencies.require_admin`,
+  constant-time compare, disabled when `ADMIN_KEY` is empty).
+- Migrations: `infrastructure/database._add_missing_columns` adds the new
+  columns and indexes idempotently on startup (SQLite + PostgreSQL), including
+  `readings(listing_id, observed_at)` and a unique `(variant_id, store_id, product_url)`
+  index that makes `get_or_create` race-safe.

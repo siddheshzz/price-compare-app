@@ -1,5 +1,5 @@
 import { ENDPOINTS } from "../lib/constants";
-import type { CompareRow, HistorySeries } from "../types";
+import type { CompareRow, CoverageRow, HistorySeries } from "../types";
 import { getJson } from "./client";
 
 export const getCompare = (variantId: number, colour?: string) =>
@@ -10,3 +10,6 @@ export const getColours = (variantId: number) => getJson<string[]>(ENDPOINTS.col
 export const getHistory = (variantId: number, colour?: string) =>
   getJson<{ series: HistorySeries[] }>(ENDPOINTS.history(variantId, colour || undefined))
     .then((d) => d.series);
+
+export const getCoverage = (variantId: number) =>
+  getJson<CoverageRow[]>(ENDPOINTS.coverage(variantId));

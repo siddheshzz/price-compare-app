@@ -1,6 +1,7 @@
 import { ReadingStatus } from "../lib/constants";
 import { inr } from "../lib/format";
 import type { CompareRow } from "../types";
+import { StoreIcon } from "./StoreIcon";
 
 /**
  * Clean two-column comparison: store name (click → the retailer's listing)
@@ -31,6 +32,7 @@ export function ComparisonTable({ rows }: { rows: CompareRow[] }) {
           return (
             <tr key={`${r.store}-${i}`} className={isLowest ? "lowest" : ""}>
               <td>
+                <StoreIcon store={r.store} website={r.store_website} />
                 {r.product_url ? (
                   <a className="store-link" href={r.product_url} target="_blank"
                      rel="noopener noreferrer" title={`Open this ${r.store} listing`}>

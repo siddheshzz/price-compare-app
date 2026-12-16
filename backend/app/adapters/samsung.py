@@ -48,7 +48,8 @@ def _slug_variant(url_or_slug: str):
     colour_tokens = [
         t
         for t in colour_tokens
-        if t not in {"galaxy", "s25", "ultra", "fe", "edge", "plus", "s26", "z", "fold", "flip"}
+        if t not in {"galaxy", "ultra", "fe", "edge", "plus", "z", "fold", "flip"}
+        and not re.search(r"\d", t)  # model codes: s25, a56, m36…
     ]
     colour = " ".join(t.capitalize() for t in colour_tokens if t) or None
     return colour, storage

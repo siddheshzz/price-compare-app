@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, quote, urlparse
 
 from bs4 import BeautifulSoup
 
-from ..domain.constants import Brand, SourceType, StoreName
+from ..domain.constants import SourceType, StoreName
 from ..domain.extraction import Extraction
 from .http import HttpFetcher, fetch_html, parse_inr
 
@@ -40,7 +40,9 @@ def parse_search_cards(html: str) -> list[Extraction]:
             continue
         text = _clean(a.get_text(" "))
         text = re.sub(r"^Add to Compare\s*", "", text)
-        if not any(brand in text for brand in (Brand.SAMSUNG, Brand.APPLE, Brand.ONEPLUS)):
+        # Any brand: the catalogue matcher decides relevance later. Skip only
+        # link noise (image-only anchors, "View Details" style links).
+        if len(text) < 12 or not re.search(r"[A-Za-z]{3,}", text):
             continue
         seen.add(pid)
         path = urlparse(href).path

@@ -2,8 +2,10 @@
 
 Run as its own process (never inside the web server):
 
-    python -m app.worker            # local
+    python -m app.worker            # local: scheduler (refresh every N hours)
     docker compose up worker        # Docker (separate `worker` service)
+    python -m app.worker refresh    # one refresh pass, then exit (cron jobs)
+    python -m app.worker discover   # search every store for every product, then exit
 
 Behaviour:
 - runs one refresh immediately at startup (WORKER_RUN_ON_START, default on),
@@ -14,10 +16,13 @@ Behaviour:
 - Ctrl-C / SIGTERM shuts the scheduler down cleanly.
 """
 
+import json
 import logging
+import sys
 from datetime import UTC, datetime
 
 from .adapters.registry import build_registry
+from .application.product_discovery_service import discover_products
 from .application.refresh_service import RefreshService
 from .config import Settings, get_settings
 from .infrastructure.database import SessionLocal, init_db
@@ -38,6 +43,21 @@ def run_refresh_once(settings: Settings, session_factory=SessionLocal, registry=
         db.close()
 
 
+def run_discovery_once(
+    settings: Settings, session_factory=SessionLocal, registry=None, product_ids=None
+) -> list[dict]:
+    """Search every registered store for every catalogue product (or the given
+    ids): finds listings for new products and new sellers for old ones."""
+    adapters = registry if registry is not None else build_registry(settings)
+    return discover_products(
+        session_factory,
+        adapters,
+        product_ids=product_ids,
+        skip_browser=settings.discovery_skip_browser,
+        max_products=settings.discovery_max_products,
+    )
+
+
 def build_scheduler(settings: Settings, job):
     """BlockingScheduler with the refresh job; optionally fires once at startup."""
     from apscheduler.schedulers.blocking import BlockingScheduler
@@ -55,13 +75,22 @@ def build_scheduler(settings: Settings, job):
     return scheduler
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
+    argv = sys.argv[1:] if argv is None else argv
     settings = get_settings()
     init_db()
+    if argv and argv[0] == "refresh":
+        print(json.dumps(run_refresh_once(settings), default=str))
+        return
+    if argv and argv[0] == "discover":
+        ids = [int(x) for x in argv[1:]] or None
+        results = run_discovery_once(settings, product_ids=ids)
+        print(json.dumps([r.get("totals", r) for r in results], default=str))
+        return
     scheduler = build_scheduler(settings, lambda: run_refresh_once(settings))
     log.info(
         "worker started: refresh every %sh (run_on_start=%s, max_listings=%s)",

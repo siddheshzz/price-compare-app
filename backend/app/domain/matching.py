@@ -3,10 +3,23 @@
 Longest/most-specific model first so look-alikes win over the base model:
 the Ultra model must never match a plain base variant, and the Pro Max
 must never match the Pro.
+
+Models come from two places:
+- MODEL_PATTERNS below: the seeded phones plus their known look-alikes
+  (S25 FE/Edge/+), so look-alikes are named precisely in rejection reasons;
+- the live catalogue: `build_patterns(products)` turns any (brand, model)
+  added at runtime into a pattern, so new products need no code change.
+
+A generic look-alike guard covers models nobody listed: if a title continues
+the matched model with a variant word ("Pro", "Max", "Ultra", "+", "FE"…),
+it is a different phone and is reported as such (e.g. "Pixel 10 Pro" never
+matches catalogue model "Pixel 10").
 """
 
 import re
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 
 from .constants import Brand, Model
 
@@ -54,6 +67,79 @@ ACCESSORY_WORDS = (
 )
 
 
+# Words that, directly after a model name, mean "a different model of the
+# same family". "5G", colours and specs are deliberately NOT in this list.
+VARIANT_SUFFIXES = (
+    "pro max",
+    "pro",
+    "max",
+    "ultra",
+    "plus",
+    "+",
+    "fe",
+    "edge",
+    "lite",
+    "mini",
+    "neo",
+    "prime",
+    "fold",
+    "flip",
+    "air",
+    "slim",
+)
+_SUFFIX_RE = re.compile(
+    r"^[\s\-]*("
+    + "|".join(re.escape(x).replace(r"\ ", r"\s*") for x in VARIANT_SUFFIXES)
+    + r")(?![A-Za-z0-9])",
+    re.I,
+)
+
+
+@dataclass(frozen=True)
+class ModelPattern:
+    brand: str
+    model: str
+    regex: re.Pattern
+
+
+def model_regex(model: str) -> str:
+    """Model name -> tolerant regex: case-insensitive, optional space or hyphen
+    between letter/digit groups (Galaxy S25 = GALAXY S 25 = galaxy-s25), and
+    no letter/digit directly before or after (so S250 or S25R never match)."""
+    tokens = re.findall(r"[A-Za-z]+|\d+|\+", model)
+    body = r"[\s\-]*".join(r"\+" if t == "+" else re.escape(t) for t in tokens)
+    return rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9])"
+
+
+def _specificity(model: str) -> tuple[int, int]:
+    return (len(re.findall(r"[A-Za-z]+|\d+|\+", model)), len(model))
+
+
+def build_patterns(products: Iterable[tuple[str, str]]) -> list[ModelPattern]:
+    """Catalogue (brand, model) pairs + the known seed/look-alike patterns,
+    most specific first. Catalogue entries win over a duplicate seed entry."""
+    seen: dict[str, ModelPattern] = {}
+    for brand, model in products:
+        if brand and model and model.lower() not in seen:
+            seen[model.lower()] = ModelPattern(brand, model, re.compile(model_regex(model), re.I))
+    for brand, model, pattern in MODEL_PATTERNS:
+        if model.lower() not in seen:
+            seen[model.lower()] = ModelPattern(brand, model, re.compile(pattern, re.I))
+    return sorted(seen.values(), key=lambda p: _specificity(p.model), reverse=True)
+
+
+DEFAULT_PATTERNS: list[ModelPattern] = build_patterns([])
+
+
+@lru_cache(maxsize=256)
+def _brand_regex(brand: str) -> re.Pattern:
+    return re.compile(model_regex(brand), re.I)
+
+
+def _mentioned_brands(title: str, brands: Iterable[str]) -> set[str]:
+    return {b for b in brands if b and _brand_regex(b).search(title)}
+
+
 @dataclass
 class ParsedTitle:
     brand: str | None = None
@@ -68,12 +154,25 @@ def _to_gb(value: str, unit: str) -> int:
     return n * 1024 if unit.lower() == "tb" else n
 
 
-def parse_title(title: str) -> ParsedTitle:
+def parse_title(title: str, patterns: Sequence[ModelPattern] | None = None) -> ParsedTitle:
     p = ParsedTitle()
-    for brand, model, pattern in MODEL_PATTERNS:
-        if re.search(pattern, title, re.I):
-            p.brand, p.model = brand, model
-            break
+    patterns = DEFAULT_PATTERNS if patterns is None else patterns
+    for pat in patterns:
+        m = pat.regex.search(title)
+        if not m:
+            continue
+        p.brand, p.model = pat.brand, pat.model
+        suffix = _SUFFIX_RE.match(title[m.end() :])
+        if suffix:
+            # e.g. catalogue has only "Pixel 10" and the title says "Pixel 10
+            # Pro": a different phone. Name it so validation rejects it.
+            word = re.sub(r"\s+", " ", suffix.group(1)).title()
+            p.model = f"{pat.model} {word}"
+        # Another catalogue brand named instead of ours -> brand mismatch.
+        others = _mentioned_brands(title, {x.brand for x in patterns}) - {pat.brand}
+        if others and pat.brand not in _mentioned_brands(title, {pat.brand}):
+            p.brand = sorted(others)[0]
+        break
     m = re.search(r"(\d+)\s*GB\s*RAM", title, re.I)
     if m:
         p.ram_gb = int(m.group(1))

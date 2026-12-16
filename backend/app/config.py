@@ -27,6 +27,12 @@ class Settings:
     refresh_hours: float = 6.0
     refresh_max_listings: int = 0  # 0 = all enabled listings (worker default)
     worker_run_on_start: bool = True
+    # Admin API (add products, review listings). Empty = admin API disabled.
+    admin_key: str = ""
+    # Discovery: skip browser (Playwright) adapters, e.g. on a 512 MB web
+    # instance; cap product pages fetched per store per search.
+    discovery_skip_browser: bool = False
+    discovery_max_products: int = 12
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -48,6 +54,9 @@ class Settings:
             refresh_hours=float(os.environ.get("PRICE_REFRESH_HOURS", "6")),
             refresh_max_listings=int(os.environ.get("REFRESH_MAX_LISTINGS", "0")),
             worker_run_on_start=os.environ.get("WORKER_RUN_ON_START", "1") != "0",
+            admin_key=os.environ.get("ADMIN_KEY", "").strip(),
+            discovery_skip_browser=os.environ.get("DISCOVERY_SKIP_BROWSER", "0") == "1",
+            discovery_max_products=int(os.environ.get("DISCOVERY_MAX_PRODUCTS", "12")),
         )
 
 

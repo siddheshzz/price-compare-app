@@ -47,8 +47,10 @@ jobs:
           import json, logging, os
           logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
           from app.config import get_settings
+          from app.infrastructure.database import init_db
           from app.worker import run_refresh_once
 
+          init_db()  # applies additive migrations if the API has not yet
           summary = run_refresh_once(get_settings())
           print("summary:", summary)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:

@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 
 from .constants import Condition, ReadingStatus
 from .extraction import Extraction
-from .matching import ACCESSORY_WORDS, BAD_CONDITION_WORDS, parse_title
+from .matching import ACCESSORY_WORDS, BAD_CONDITION_WORDS, ModelPattern, parse_title
 
 
 @dataclass
@@ -31,9 +31,10 @@ def validate(
     variant_colour: str | None = None,
     reference_price: int | None = None,
     previous_price: int | None = None,
+    patterns: list[ModelPattern] | None = None,
 ) -> ValidationResult:
     reasons: list = []
-    parsed = parse_title(extraction.title)
+    parsed = parse_title(extraction.title, patterns)
     low = extraction.title.lower()
 
     if re.search(r"\b(" + "|".join(ACCESSORY_WORDS) + r")\b", low):

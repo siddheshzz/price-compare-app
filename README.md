@@ -33,6 +33,9 @@ The important ones:
 | `REFRESH_MAX_LISTINGS` | `0` | `0` = refresh **all** listings; a number caps each pass |
 | `WORKER_RUN_ON_START` | `1` | Run one refresh immediately when the worker starts |
 | `RETAILER_DELAY_S` / `RETAILER_TIMEOUT_S` | `1.0` / `25` | Polite delay / timeout for shop requests |
+| `ADMIN_KEY` | empty | Secret for `/admin` (add phones, verify listings). Empty = admin API **disabled** |
+| `DISCOVERY_SKIP_BROWSER` | `0` | `1` skips browser (Playwright) stores during discovery — set on small web instances (Render free) |
+| `DISCOVERY_MAX_PRODUCTS` | `12` | Product pages fetched per store per search |
 
 ### Option A — Docker (recommended, everything included)
 
@@ -121,6 +124,33 @@ Open http://localhost:5173.
    when it is the same variant and actually has a price.
 4. Each survivor goes through the same check-and-store funnel as refresh.
 
+### Adding phones at runtime (admin) and verifying listings
+
+Phones are no longer only the hard-coded seed. Open **`/admin`**, enter the
+`ADMIN_KEY`, and add a brand + model + storage sizes (e.g. Google / Pixel 10 /
+128 GB, 256 GB). What happens next:
+
+1. The product and its variants are saved; title matching is built from the
+   **live catalogue**, so no code change is needed (`domain/matching.build_patterns`).
+2. A **background search of every store** starts at once on the API instance
+   (browser-only stores are skipped there when `DISCOVERY_SKIP_BROWSER=1`).
+   The price page shows "Searching stores…" and fills in by itself.
+3. Every new store listing gets a **confidence score**
+   (`domain/listing_match.py`): exact model + storage, brand in the title, RAM,
+   whether the product page itself confirmed the variant, and whether the price
+   agrees with other stores (median) or the reference price.
+   - score ≥ 75 → **live automatically**
+   - lower → **Needs review** in `/admin` (hidden from users until approved)
+   - accessories, refurbished units, look-alikes (Pro/Max/Ultra/FE/+ of the same
+     family) → **rejected** and remembered, so later searches never re-fetch them.
+4. The scheduled **Discover products** workflow searches all stores for all
+   phones daily, so new sellers/stores are found over time; **Refresh prices**
+   updates verified listings every 6 h and sends a listing back to review if its
+   page starts showing a different product.
+
+Under the price table, **Other stores** explains every store without a price
+(not found, only look-alikes found, waiting for review, blocked, not supported).
+
 ### Keeping prices fresh: the worker
 
 The worker (`python -m app.worker`, Compose service `worker`) is a
@@ -156,6 +186,11 @@ The worker (`python -m app.worker`, Compose service `worker`) is a
 | `POST /discover/{store}` | Find & save listings for a query (also legacy `/discover/amazon`, `/discover/flipkart`) |
 | `POST /automate/refresh-now?max_listings=` | Manual refresh pass |
 | `POST/GET /community/*` | Community submissions + consensus calculation |
+| `GET /compare/coverage?variant_id=` | Stores without a price for a variant, and why |
+| `GET /admin/check` · `GET/POST /admin/products` | Admin (header `X-Admin-Key`): verify key, list/add phones |
+| `POST /admin/products/{id}/discover` | Search every store again for a phone |
+| `GET /admin/review` · `GET /admin/products/{id}/listings` | Listings waiting for review / all listings of a phone |
+| `POST /admin/listings/{id}/approve` · `/reject` | Confirm or reject a store listing |
 
 Interactive docs: http://localhost:8000/docs
 
@@ -170,7 +205,11 @@ Interactive docs: http://localhost:8000/docs
   per-listing claiming would be the fix; see Future scope.)
 - **Refresh is sequential.** All listings are checked one-by-one with
   polite delays; slow at 10×.
-- **No authentication or rate limiting** on the API; it is a local tool.
+- **Mostly no authentication or rate limiting.** Only `/admin/*` needs a key
+  (`ADMIN_KEY`); `/discover`, `/automate` and `/readings` are still open and
+  should be put behind the same key before a real launch.
+- **Apple India** only knows the iPhone 18 Pro buy page; newly added Apple
+  models are found through the other stores until that adapter learns more pages.
   Default Postgres credentials in Compose are for local development only.
 
 

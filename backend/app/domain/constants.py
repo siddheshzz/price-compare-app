@@ -75,6 +75,45 @@ class AcquisitionMethod(StrEnum):
     GRAPHQL_NEEDS_SPIKE = "graphql_observed_needs_browser_spike"
 
 
+class Category(StrEnum):
+    """Product category. Only phones today; the field exists so other
+    electronics can be added later without a schema change."""
+
+    PHONE = "phone"
+
+
+class CatalogueSource(StrEnum):
+    SEED = "seed"  # defined in code (catalogue_service.PRODUCTS)
+    ADMIN = "admin"  # added at runtime through the admin API
+
+
+class ListingMatch(StrEnum):
+    """Is this store listing really the catalogue product? Only AUTO_APPROVED
+    and APPROVED (and legacy NULL) listings are shown and refreshed."""
+
+    AUTO_APPROVED = "auto_approved"  # confidence score above the threshold
+    PENDING_REVIEW = "pending_review"  # doubtful: waits for an admin decision
+    APPROVED = "approved"  # an admin confirmed it (sticky)
+    REJECTED = "rejected"  # wrong product (sticky: discovery never re-adds it)
+
+
+class DiscoveryState(StrEnum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    DONE = "done"
+    FAILED = "failed"
+
+
+class CoverageReason(StrEnum):
+    """Why a store has no price row for a variant (shown under the table)."""
+
+    NOT_SUPPORTED = "not_supported"  # no adapter: store blocks automated access
+    NOT_SEARCHED = "not_searched"  # discovery has not run for this product yet
+    NOT_FOUND = "not_found"  # searched, the store does not list this variant
+    IN_REVIEW = "in_review"  # found, waiting for admin approval
+    NO_RECENT_PRICE = "no_recent_price"  # listing exists, newest price > 48h old
+
+
 class Condition(StrEnum):
     NEW = "new"
 

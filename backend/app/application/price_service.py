@@ -7,16 +7,28 @@ Knows nothing about HTTP frameworks or concrete retailers.
 from datetime import UTC, datetime, timedelta
 
 from ..domain.consensus import as_utc
-from ..domain.constants import ReadingStatus
+from ..domain.constants import (
+    CoverageReason,
+    DiscoveryState,
+    ListingMatch,
+    ReadingStatus,
+)
 from ..domain.extraction import Extraction
-from ..domain.matching import parse_title
+from ..domain.listing_match import assess_listing
 from ..domain.validation import validate
+from ..infrastructure.models import utcnow
 from ..infrastructure.repositories import (
     ListingRepository,
     ReadingRepository,
     StoreRepository,
     VariantRepository,
 )
+from .catalogue_matcher import CatalogueMatcher
+
+
+class ListingRejected(ValueError):
+    """The page was rejected as the wrong product (by validation or an admin);
+    no reading is recorded and discovery never re-adds it."""
 
 
 class PriceService:
@@ -26,27 +38,51 @@ class PriceService:
         self.stores = StoreRepository(db)
         self.listings = ListingRepository(db)
         self.readings = ReadingRepository(db)
+        self._matcher = None
+
+    @property
+    def matcher(self) -> CatalogueMatcher:
+        if self._matcher is None:
+            self._matcher = CatalogueMatcher(self.db)
+        return self._matcher
+
+    def parse(self, title: str):
+        return self.matcher.parse(title)
 
     def find_variant(self, parsed):
         return self.variants.find_matching(parsed)
 
-    def record_extraction(self, extraction: Extraction, store_name: str):
+    def variant_for_title(self, title: str):
+        return self.variants.find_matching(self.parse(title))
+
+    def record_extraction(
+        self, extraction: Extraction, store_name: str, *, page_confirmed: bool = False
+    ):
+        """Validate + append one reading. For a new (or still pending) listing,
+        also score whether the page really is the catalogue product.
+
+        page_confirmed: the data came from the product page itself (not only a
+        search-result card), which is stronger evidence of the exact variant.
+        """
         store = self.stores.by_name(store_name)
         if not store:
             raise ValueError(f"unknown store: {store_name}")
-        parsed = parse_title(extraction.title)
+        parsed = self.parse(extraction.title)
         colour = extraction.colour or parsed.colour
         variant = self.variants.find_matching(parsed)
         if variant is None:
             raise ValueError(f"no catalogue variant matches title: {extraction.title!r}")
 
-        listing = self.listings.get_or_create(
+        listing, created = self.listings.get_or_create(
             variant_id=variant.id,
             store_id=store.id,
             product_url=extraction.product_url,
             external_product_id=extraction.external_product_id,
             colour=colour,
+            title=extraction.title,
         )
+        if listing.match_status == ListingMatch.REJECTED:
+            raise ListingRejected(f"listing {listing.id} was rejected as the wrong product")
         result = validate(
             extraction,
             variant_brand=variant.product.brand,
@@ -56,14 +92,40 @@ class PriceService:
             variant_colour=variant.colour,
             reference_price=variant.reference_price,
             previous_price=self.readings.previous_accepted_price(listing.id),
+            patterns=self.matcher.patterns,
         )
-        return self.readings.add(
+        reading = self.readings.add(
             listing_id=listing.id,
             extraction=extraction,
             status=result.status,
             reason="; ".join(result.reasons) or None,
             colour=colour,
         )
+        listing.last_checked_at = utcnow()
+        # Score new listings (and pending ones, as more stores report prices).
+        # Legacy listings (match_status NULL, existed before this feature) keep
+        # their trusted status; admin decisions and auto-approvals are sticky.
+        if created or listing.match_status == ListingMatch.PENDING_REVIEW:
+            assessment = assess_listing(
+                reading_status=result.status,
+                validation_reasons=result.reasons,
+                brand_in_title=self.matcher.brand_in_title(extraction.title, variant.product.brand),
+                variant_ram_gb=variant.ram_gb,
+                title_ram_gb=parsed.ram_gb,
+                page_confirmed=page_confirmed,
+                price=extraction.price,
+                peer_prices=self.readings.peer_accepted_prices(
+                    variant_id=variant.id, exclude_store_id=store.id
+                ),
+                reference_price=variant.reference_price,
+            )
+            self.listings.set_match(
+                listing, assessment.status, assessment.score, assessment.reason_text
+            )
+        else:
+            self.db.commit()
+        reading.listing_match = listing.match_status  # transient, for summaries
+        return reading
 
     def get_compare(self, variant_id: int, colour: str | None = None, now=None) -> list[dict]:
         """One row per store: lowest valid (accepted) reading wins.
@@ -88,6 +150,7 @@ class PriceService:
             rows.append(
                 {
                     "store": store.name if store else None,
+                    "store_website": store.website if store else None,
                     "price": latest.price,
                     "mrp": latest.mrp,
                     "in_stock": latest.in_stock,
@@ -123,6 +186,57 @@ class PriceService:
                 r["price"] or 0,
             ),
         )
+
+    def get_coverage(self, variant_id: int, now=None) -> list[dict]:
+        """Every store WITHOUT a price row for this variant, with the reason,
+        so the UI can say "not found" / "blocked" instead of silently hiding it."""
+        now = now or datetime.now(UTC)
+        variant = self.variants.by_id(variant_id)
+        if variant is None:
+            return []
+        shown = {r["store"] for r in self.get_compare(variant_id, now=now)}
+        product = variant.product
+        searched = product.discovery_state in (DiscoveryState.DONE, DiscoveryState.FAILED)
+        searching = product.discovery_state in (DiscoveryState.QUEUED, DiscoveryState.RUNNING)
+        by_store: dict[int, list] = {}
+        for listing in self.listings.for_variant(variant_id, visible_only=False):
+            by_store.setdefault(listing.store_id, []).append(listing)
+        out = []
+        for store in self.stores.all():
+            if store.name in shown:
+                continue
+            listings = by_store.get(store.id, [])
+            statuses = {item.match_status for item in listings}
+            visible = [
+                item
+                for item in listings
+                if item.match_status in (None, ListingMatch.AUTO_APPROVED, ListingMatch.APPROVED)
+            ]
+            detail = None
+            if not store.automation_works:
+                reason = CoverageReason.NOT_SUPPORTED
+            elif ListingMatch.PENDING_REVIEW in statuses:
+                reason = CoverageReason.IN_REVIEW
+            elif visible:
+                reason = CoverageReason.NO_RECENT_PRICE
+                detail = store.last_error
+            elif searching or (not searched and not listings):
+                reason = CoverageReason.NOT_SEARCHED
+            else:
+                reason = CoverageReason.NOT_FOUND
+                if ListingMatch.REJECTED in statuses:
+                    detail = "only wrong products found (look-alikes, accessories, refurbished)"
+                elif store.last_error:
+                    detail = store.last_error
+            out.append(
+                {
+                    "store": store.name,
+                    "store_website": store.website,
+                    "reason": reason,
+                    "detail": (detail or "")[:160] or None,
+                }
+            )
+        return out
 
     def get_colours(self, variant_id: int, now=None) -> list[str]:
         """Distinct colours observed for this variant (recent readings first by count)."""
@@ -163,6 +277,7 @@ class PriceService:
                 key,
                 {
                     "store": key[0],
+                    "store_website": store.website if store else None,
                     "colour": effective_colour,
                     "product_url": listing.product_url,
                     "points": [],

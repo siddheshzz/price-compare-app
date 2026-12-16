@@ -1,0 +1,69 @@
+name: Discover products
+
+# Searches EVERY store for EVERY catalogue product (seeded + admin-added):
+# finds listings for newly added phones and new sellers/stores for old ones.
+# New listings are scored automatically; doubtful ones wait in /admin review.
+on:
+  schedule:
+    - cron: "43 20 * * *" # daily 20:43 UTC = 02:13 IST, quiet hours for the stores
+  workflow_dispatch:
+    inputs:
+      product_ids:
+        description: "Optional: space-separated product ids (empty = all products)"
+        required: false
+        default: ""
+
+concurrency:
+  group: discover-products
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+      PRODUCT_IDS: ${{ github.event.inputs.product_ids }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium  # Samsung adapter only
+
+      - name: Check the database secret is set
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Add the NEON_DATABASE_URL repository secret (direct Neon URL, no -pooler)."
+            exit 1
+          fi
+
+      - name: Search all stores
+        run: |
+          python - <<'PY'
+          import json, logging, os
+          logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+          from app.config import get_settings
+          from app.infrastructure.database import init_db
+          from app.worker import run_discovery_once
+
+          init_db()
+          ids = [int(x) for x in os.environ.get("PRODUCT_IDS", "").split()] or None
+          results = run_discovery_once(get_settings(), product_ids=ids)
+          lines = ["### Product discovery", "", "| Product | Result |", "|---|---|"]
+          for r in results:
+              lines.append(f"| {r.get('query', r.get('product_id'))} | {r.get('totals', r.get('error', r.get('skipped')))} |")
+          print("\n".join(lines))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("\n".join(lines) + "\n")
+          PY
